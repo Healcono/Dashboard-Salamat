@@ -1,0 +1,633 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>سالمندی سالم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/vazirmatn-400.woff2) format('woff2')}@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/vazirmatn-500.woff2) format('woff2')}@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/vazirmatn-700.woff2) format('woff2')}@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/vazirmatn-800.woff2) format('woff2')}
+/* Layout: one calm column, large type and large targets; palette from the center's logo: forest green (health, growth) + honey gold (late-life warmth), used on a soft sage ground */
+:root{
+  --fs:1; --bg:#FBF5EA; --surface:#FFFFFF; --ink:#2B2012; --muted:#6B5A3F; --line:#E8DAC0;
+  --logo-g:#1E6332; --logo-y:#C2921C;
+  --brand:#A35A00; --gold:#C2921C; --gold-ink:#7C5A0B; --honey:#F8EED0;
+  --accent:#A35A00; --accent-soft:#FBE9CC; --on-accent:#FFFFFF;
+  --good:#1C7437; --warn:#8F5600; --bad:#B3261E;
+  --good-soft:#DDF0E1; --warn-soft:#FBEBC6; --bad-soft:#FBE1DE;
+  --font:'BNazanin','B Nazanin',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1C150A; --surface:#2A2012; --ink:#FAF0DD; --muted:#CDB88F; --line:#4A3C22;
+  --logo-g:#66C482; --logo-y:#E2B54B;
+  --brand:#F2B14A; --gold:#E2B54B; --gold-ink:#E8BE5A; --honey:#3A2F12;
+  --accent:#F2B14A; --accent-soft:#44331A; --on-accent:#2A1700;
+  --good:#72D08C; --warn:#E8B04A; --bad:#F2877D;
+  --good-soft:#173A22; --warn-soft:#3A2E12; --bad-soft:#40201C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C150A; --surface:#2A2012; --ink:#FAF0DD; --muted:#CDB88F; --line:#4A3C22;
+  --logo-g:#66C482; --logo-y:#E2B54B;
+  --brand:#F2B14A; --gold:#E2B54B; --gold-ink:#E8BE5A; --honey:#3A2F12;
+  --accent:#F2B14A; --accent-soft:#44331A; --on-accent:#2A1700;
+  --good:#72D08C; --warn:#E8B04A; --bad:#F2877D;
+  --good-soft:#173A22; --warn-soft:#3A2E12; --bad-soft:#40201C; color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:calc(18px*var(--fs))}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.9;font-synthesis:none;
+  padding-block:0 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea,summary,a{font-family:var(--font)}
+.wrap{max-width:780px;margin-inline:auto}
+.ico{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.28em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 12px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.emb{width:60px;height:48px;flex:none}
+.bn{font-weight:800;font-size:1.3rem;line-height:1.3;color:var(--brand)}
+.bs{font-size:.78rem;color:var(--muted);line-height:1.4}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:.8rem;font-weight:500;color:var(--muted);min-width:44px;min-height:40px;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-top:18px}
+h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.45;margin:6px 0;font-weight:800;text-wrap:balance;color:var(--brand)}
+h2{font-size:1.2rem;line-height:1.6;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h3{font-size:1rem;margin:0;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+p{margin:0 0 10px}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.choice{all:unset;cursor:pointer;display:block;border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);min-width:0;min-height:64px}
+.choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.choice b{display:flex;gap:8px;align-items:center;color:var(--brand)}
+.choice span{color:var(--muted);font-size:.85rem}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+label,.lbl{font-weight:700;font-size:.95rem}
+input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0;min-height:56px}
+.hint{font-size:.82rem;color:var(--muted)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;min-height:58px;border-radius:14px;font-weight:700;background:var(--accent);color:var(--on-accent);text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:#1B1403}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+[dir=ltr] .btn.back .ico,[dir=rtl] .btn.fwd .ico{transform:scaleX(-1)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted);flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 14px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:62px;cursor:pointer;background:var(--bg);min-width:0}
+.opt input{accent-color:var(--accent);width:24px;height:24px;flex:none;margin:0}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.notice{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;font-size:.92rem;background:var(--honey);color:var(--ink);border:1.5px solid var(--line)}
+.notice .ico{color:var(--gold-ink);margin-top:5px}
+.words{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.words b{font-size:1.5rem;padding:10px 22px;border-radius:14px;background:var(--honey);color:var(--gold-ink);border:2px solid var(--gold)}
+.timer{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand);text-align:center;margin:10px 0}
+/* results */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+@media (max-width:540px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring text{font-family:var(--font);fill:var(--ink)}
+.verdict{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;font-weight:800;font-size:.95rem}
+.v-good{background:var(--good-soft);color:var(--good)}.v-warn{background:var(--warn-soft);color:var(--warn)}.v-bad{background:var(--bad-soft);color:var(--bad)}
+.doms{display:flex;flex-direction:column;gap:10px}
+.dom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.dom .ico{color:var(--brand)}
+.dom .st{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.dom .bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.dom .bar i{display:block;height:100%;border-radius:99px}
+@media (max-width:480px){.dom{grid-template-columns:auto minmax(0,1fr)}.dom .st{grid-column:1/-1;justify-self:start}}
+.rec{border-inline-start:5px solid var(--line);padding:6px 16px;margin-block:12px}
+.rec.bad{border-color:var(--bad)}.rec.warn{border-color:var(--warn)}.rec.good{border-color:var(--good)}
+.rec h3 .ico{color:var(--brand)}
+.rec ul{margin:6px 0 0;padding-inline-start:22px}.rec li{margin-bottom:6px}
+.src{font-size:.78rem;color:var(--muted)}.src a{color:var(--accent)}
+.loc{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--honey);color:var(--gold-ink);border:1px solid var(--gold);margin-inline-start:6px}
+details{border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+footer{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border-top:4px solid var(--gold)}
+@media (max-width:540px){.contact{grid-template-columns:1fr}}
+.clogo{width:100px;height:80px}
+.cname{font-weight:800;color:var(--brand)}
+.crow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.crow .ico{color:var(--gold-ink);align-self:center}
+.ck{color:var(--muted);font-size:.85rem}.cv{min-width:0;overflow-wrap:anywhere}
+.cp{all:unset;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--accent);border:1.5px solid var(--line);border-radius:10px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center}
+.fine{font-size:.8rem;color:var(--muted)}
+.kt{border:2px solid var(--gold);background:var(--honey);border-radius:16px;padding:16px 20px;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="emblem" viewBox="314 195 215 170">
+<path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(11.723328%, 38.627625%, 19.750977%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00108691 0.00149296 L -18.488388 0.552944 L -20.377402 2.743105 L -23.84646 -14.046822 L -29.583898 16.271257 L -33.240684 -0.815906 L -36.252155 3.646546 L -37.257282 0.552944 L -51.403372 0.552944 " transform="matrix(0.998785, 0, 0, -0.998785, 446.547961, 301.149929)"/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 435.710938 346.667969 C 435.710938 346.667969 456.058594 327.109375 505.84375 330.664062 L 500.3125 308.539062 C 500.3125 308.539062 503.277344 308.539062 505.84375 309.328125 L 515.921875 339.554688 C 515.921875 339.554688 482.335938 326.714844 435.710938 346.667969 M 508.28125 305.074219 C 505.21875 303.289062 498.582031 302.648438 498.582031 302.648438 L 497.046875 294.609375 C 463.347656 295.375 453.644531 311.203125 453.644531 311.203125 C 472.257812 298.265625 494.238281 299.96875 494.238281 299.96875 L 500.878906 325.246094 C 431.429688 324.480469 421.730469 358.691406 421.730469 358.691406 C 465.132812 328.820312 524.367188 346.691406 524.367188 346.691406 Z M 508.28125 305.074219 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 327.539062 339.554688 L 337.613281 309.328125 C 340.179688 308.539062 343.144531 308.539062 343.144531 308.539062 L 337.613281 330.667969 C 387.398438 327.109375 407.75 346.667969 407.75 346.667969 C 361.125 326.714844 327.539062 339.554688 327.539062 339.554688 M 319.089844 346.691406 C 319.089844 346.691406 378.324219 328.820312 421.730469 358.691406 C 421.730469 358.691406 412.027344 324.480469 342.578125 325.246094 L 349.21875 299.96875 C 349.21875 299.96875 371.199219 298.265625 389.8125 311.203125 C 389.8125 311.203125 380.113281 295.375 346.410156 294.609375 L 344.878906 302.648438 C 344.878906 302.648438 338.238281 303.289062 335.175781 305.074219 Z M 319.089844 346.691406 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 430.136719 336.988281 C 430.136719 336.988281 441.75 317.867188 459.816406 315.472656 C 459.816406 315.472656 443.59375 323.582031 430.136719 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 474.929688 317.867188 C 474.929688 317.867188 444.515625 319.34375 422.582031 351.234375 C 422.582031 351.234375 445.253906 325.609375 474.929688 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 413.320312 336.988281 C 413.320312 336.988281 401.707031 317.867188 383.640625 315.472656 C 383.640625 315.472656 399.863281 323.582031 413.320312 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 368.527344 317.867188 C 368.527344 317.867188 398.941406 319.34375 420.878906 351.234375 C 420.878906 351.234375 398.203125 325.609375 368.527344 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--logo-y)" fill-opacity="1" d="M 421.730469 212.03125 C 462.835938 212.03125 496.511719 242.6875 499.683594 281.632812 C 499.847656 279.648438 499.953125 277.648438 499.953125 275.621094 C 499.953125 233.863281 464.929688 200.011719 421.730469 200.011719 C 378.527344 200.011719 343.503906 233.863281 343.503906 275.621094 C 343.503906 277.648438 343.609375 279.648438 343.773438 281.632812 C 346.945312 242.6875 380.621094 212.03125 421.730469 212.03125 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 446.679688 271.289062 C 433.863281 260.496094 420.875 271.289062 420.875 271.289062 C 420.875 271.289062 407.890625 260.496094 395.074219 271.289062 C 382.253906 282.082031 390.351562 302.152344 390.351562 302.152344 C 390.351562 302.152344 394.902344 316.960938 414.804688 327.605469 C 414.804688 327.605469 392.878906 308.394531 393.050781 289.167969 C 393.21875 269.941406 412.277344 266.734375 420.875 277.53125 C 429.476562 266.734375 448.535156 269.941406 448.703125 289.167969 C 448.875 308.394531 426.949219 327.605469 426.949219 327.605469 C 446.851562 316.960938 451.402344 302.152344 451.402344 302.152344 C 451.402344 302.152344 459.5 282.082031 446.679688 271.289062 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 420.878906 267.542969 C 420.878906 267.542969 416.117188 253.9375 410.941406 251.160156 L 407.875 254.523438 C 407.875 254.523438 417.199219 259.28125 420.878906 267.542969 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 443.152344 243.019531 C 443.152344 243.019531 419.882812 239.566406 420.878906 262.765625 C 420.878906 262.765625 441.042969 267.367188 443.152344 243.019531 "/>
+</symbol>
+<symbol id="i-act" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+<symbol id="i-diet" viewBox="0 0 24 24"><path d="M12 7.5c-1.5-1.6-5-1.6-6.5 1.4-1.5 3 0 8 2.5 10.5 1.5 1.5 3 .6 4 .6s2.5.9 4-.6c2.5-2.5 4-7.5 2.5-10.5-1.5-3-5-3-6.5-1.4z"/><path d="M12 7.5c0-2 1-3.6 3-4.5"/></symbol>
+<symbol id="i-sleep" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-tob" viewBox="0 0 24 24"><rect x="3" y="14" width="13" height="4" rx=".6"/><path d="M19.5 14v4M22 14v4M4 4l17 17"/></symbol>
+<symbol id="i-alc" viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3zM12 14v7M8.5 21h7"/></symbol>
+<symbol id="i-mind" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-sed" viewBox="0 0 24 24"><path d="M7 3v9h10M7 12v9M17 12v9M7 17h10"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 9.5a4 4 0 0 1 8 0M12 9.5l2.2-2.4"/></symbol>
+<symbol id="i-quick" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-2 4-3 6-.8 1.6-.6 4-3 4-1.7 0-2.5-1.2-2.5-2.5"/><path d="M10 9a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></symbol>
+<symbol id="i-fall" viewBox="0 0 24 24"><circle cx="15" cy="5" r="2"/><path d="M3 20l6-5 3 1 3-6 5 3M9 15l1-5 4-1"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 9.5l5 5"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M12 8l-2 5 3 2v5M12 8l4 2 2 4M10 13l-3 6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4 3 3 0 0 0 5 2V6a2 2 0 0 0-2-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4 3 3 0 0 1-5 2V6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="emb" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+      <div><div class="bn" id="brandName"></div><div class="bs" id="brandSub"></div></div>
+    </div>
+    <div class="tools">
+      <a href="../index.html" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" style="display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);text-decoration:none"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg></a>
+      <div class="seg" id="sizeSeg" role="group" aria-label="Text size"></div>
+      <div class="seg" id="langSeg" role="group" aria-label="Language"></div>
+      <div class="seg" id="themeSeg" role="group" aria-label="Theme"></div>
+    </div>
+  </header>
+  <main id="app" class="stack"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+'use strict';
+// ====== Healthy Ageing screening: data (fa/en). Guidelines first (WHO ICOPE, CDC STEADI, WHO PA 2020, NSF, AGS Beers, WHO), local TMU evidence labelled separately ======
+const LANGS={fa:{n:'فارسی',dir:'rtl',loc:'fa-IR'},en:{n:'EN',dir:'ltr',loc:'en-US'},ar:{n:'العربية',dir:'rtl',loc:'ar-EG'}};
+const T=(fa,en)=>({fa,en});
+const O=(v,fa,en)=>({v,t:{fa,en}});
+const UI={
+ brand:T('سالمندی سالم','Healthy Ageing'),
+ sub:T('غربالگری ساده و راهنمای گام‌به‌گام برای سالمندی سالم','A simple check-up and step-by-step guide for healthy ageing'),
+ center:T('مرکز پژوهشی سلامت و سبک زندگی','Health and Lifestyle Research Center'),
+ kt:T('با پشتیبانی واحد ترجمان دانش دانشکده علوم پزشکی و مرکز پژوهشی سلامت و سبک زندگی، دانشگاه تربیت مدرس','Supported by the Knowledge Translation Unit of the Faculty of Medical Sciences and the Health and Lifestyle Research Center, Tarbiat Modares University'),
+ h1:T('سالمندی‌ات را سالم نگه دار','Keep your ageing healthy'),
+ lead:T('با ۲۳ پرسش کوتاه (حدود ۱۰ دقیقه) ببینید در ۱۱ حوزهٔ مهم سلامت سالمندی کجا هستید و اول چه کاری ارزش دارد. این ابزار بر پایهٔ راهنمای «مراقبت یکپارچه از سالمندان» سازمان جهانی بهداشت و راهنماهای معتبر دیگر ساخته شده است.','Answer 23 short questions (about 10 minutes) to see where you stand in 11 key areas of healthy ageing and what is worth doing first. It is built on the WHO Integrated Care for Older People (ICOPE) approach and other established guidelines.'),
+ notDx:T('این ابزار تشخیص پزشکی نیست؛ فقط نشان می‌دهد کجا بهتر است با پزشک یا پرستار صحبت کنید.','This is not a medical diagnosis. It only shows where it is worth talking to a doctor or nurse.'),
+ who:T('چه کسی پاسخ می‌دهد؟','Who is answering?'),
+ whoSelf:T('خودم','Myself'),whoHelp:T('همراه یا مراقب سالمند','A family member or carer'),
+ whoHelpNote:T('اگر پاسخ‌دهنده همراه است، پرسش‌ها دربارهٔ خود سالمند و ماه گذشته پاسخ داده شود. بهتر است خود سالمند هم کنار شما باشد.','If a helper answers, answer about the older person, ideally with them beside you.'),
+ ageL:T('سن (سال)','Age (years)'),ageHint:T('این ابزار برای ۶۰ سال و بالاتر است.','This tool is for people aged 60 and over.'),
+ ageNote:T('سن باید بین ۶۰ و ۱۱۰ سال باشد.','Age must be between 60 and 110.'),
+ dxMem:T('پزشک برای من (یا او) مشکل حافظه یا فراموشی تشخیص داده است','A doctor has diagnosed a memory problem for me (or them)'),
+ dxMemNote:T('در این حالت، حتماً همراه پاسخ دهد و نتیجهٔ بخش حافظه را با پزشک مرور کنید.','In this case a helper should answer, and the memory result should be reviewed with the doctor.'),
+ start:T('شروع','Start'),next:T('بعدی','Next'),prev:T('قبلی','Back'),finish:T('دیدن نتیجه','See my result'),
+ qOf:T('پرسش {a} از {b}','Question {a} of {b}'),
+ words:T('سه کلمه را به خاطر بسپارید','Remember these three words'),
+ wordsP:T('این سه کلمه را بخوانید و در ذهن تکرار کنید. چند پرسش بعد از شما می‌پرسیم یادتان هست یا نه. یادداشت نکنید.','Read these three words and repeat them in your head. A few questions later we will ask if you remember them. Do not write them down.'),
+ wordsList:{fa:['گل','در','برنج'],en:['Flower','Door','Rice']},
+ swStart:T('شروع زمان‌سنج','Start timer'),swStop:T('پایان','Stop'),swReset:T('از نو','Reset'),
+ swNote:T('صندلی محکم و بدون دسته را کنار دیوار بگذارید، دست‌ها را روی سینه بگذارید و ۵ بار پشت‌سرهم بنشینید و بلند شوید. اگر ناایمن است یا درد دارید، انجام ندهید.','Put a firm armless chair against a wall, cross your arms on your chest and stand up and sit down 5 times in a row. Skip it if it is unsafe or painful.'),
+ ringOf:T('از {n} حوزه در وضع مطلوب','of {n} areas in good shape'),
+ vGood:T('وضع کلی خوب','Overall good'),vWarn:T('چند حوزه نیاز به توجه دارد','A few areas need attention'),vBad:T('بهتر است به‌زودی با پزشک صحبت کنید','Best to talk to a doctor soon'),
+ vNote:T('نتیجه نشانهٔ «غربالگری» است نه تشخیص. اگر حوزه‌ای قرمز است، کمی نگران نشوید؛ بسیاری از این مشکلات با پیگیری بهتر می‌شوند.','This is a screening signal, not a diagnosis. A red area is a reason to check, not to panic: many of these problems improve with follow-up.'),
+ st:{ok:T('مطلوب','Good'),att:T('نیازمند توجه','Needs attention'),ref:T('با پزشک صحبت کنید','See a doctor'),na:T('بررسی نشد','Not checked')},
+ domsT:T('وضعیت ۱۱ حوزه','Your 11 areas'),
+ recT:T('پیشنهادها (مهم‌ترین اول)','Suggestions (most important first)'),
+ keepT:T('این‌ها را ادامه دهید','Keep these up'),
+ urgT:T('نکتهٔ فوری','Important'),
+ urgLife:T('گفته‌اید فکر کرده‌اید زندگی ارزش ادامه دادن ندارد. شما تنها نیستید و کمک وجود دارد. همین امروز با یک نفر مورد اعتماد (فرزند، دوست، پزشک) حرف بزنید. اگر احساس خطر فوری می‌کنید، با اورژانس ۱۱۵ یا اورژانس اجتماعی ۱۲۳ تماس بگیرید (یا شمارهٔ اورژانس محلی خود).','You said you have thought life is not worth living. You are not alone and help exists. Please talk to someone you trust (family, a friend, your doctor) today. If you feel in immediate danger call your local emergency number (in Iran: 115 medical emergency, 123 social emergency).'),
+ urgWt:T('کاهش وزن ناخواسته (بیش از ۳ کیلو در ۳ ماه) را حتماً در ۱–۲ هفتهٔ آینده به پزشک بگویید.','Unintentional weight loss (over 3 kg in 3 months) should be reported to a doctor within 1–2 weeks.'),
+ urgFall:T('زمین‌خوردن مکرر یا همراه با آسیب را زودتر به پزشک بگویید؛ بیشتر علت‌های آن قابل درمان است.','Repeated falls or a fall with injury should be reported to a doctor soon; most causes are treatable.'),
+ memNote:T('نتیجهٔ حافظه برای کسی که مشکل حافظهٔ تشخیص‌داده‌شده دارد معنای متفاوتی دارد؛ آن را با پزشک مرور کنید.','The memory result means something different when memory problems are already diagnosed; review it with the doctor.'),
+ helpNote:T('این پاسخ‌ها را همراه (مراقب) داده است؛ ممکن است با واقعیت کمی فرق کند.','These answers were given by a helper and may differ slightly from reality.'),
+ pdf:T('دریافت گزارش PDF (برای نشان دادن به پزشک)','Download PDF report (to show your doctor)'),
+ pdfBusy:T('در حال ساخت PDF…','Building PDF…'),pdfFail:T('ساخت یا ذخیره PDF ممکن نشد. دوباره تلاش کنید.','The PDF could not be built or saved. Try again.'),
+ dlFallback:T('دانلود مستقیم در این نمایش ممکن نیست. صفحه‌های گزارش را در زیر می‌بینید؛ روی هر صفحه نگه دارید یا راست‌کلیک کنید و ذخیره کنید. می‌توانید متن گزارش را هم کپی کنید.','Direct download is not available in this view. The report pages are below: long-press or right-click a page to save it. You can also copy the report text.'),
+ copyReport:T('کپی متن گزارش','Copy report text'),
+ again:T('شروع دوباره','Start again'),
+ methodT:T('روش، شواهد و محدودیت‌ها','Method, evidence and limits'),
+ methodP:T('دامنه‌ها و آستانه‌ها ابتدا از راهنماهای بین‌المللی گرفته شده‌اند: غربالگری گام‑۱ برنامهٔ ICOPE سازمان جهانی بهداشت (حافظه، تحرک، تغذیه، بینایی، شنوایی، خلق)، سه پرسش کلیدی و پرسش‌نامهٔ STEADI مرکز کنترل بیماری‌های آمریکا (زمین‌خوردن)، راهنمای فعالیت بدنی سازمان جهانی بهداشت ۲۰۲۰ (۶۵ سال به بالا)، توصیهٔ مدت خواب بنیاد ملی خواب آمریکا و معیارهای Beers انجمن سالمندشناسی آمریکا ۲۰۲۳ (دارو). پژوهش‌های بومی دانشگاه تربیت مدرس فقط برای «زمینه و ترجمان دانش» آمده‌اند و برای تعیین آستانه‌ها به کار نرفته‌اند.','Domains and thresholds come first from international guidelines: the WHO ICOPE Step‑1 screen (cognition, mobility, nutrition, vision, hearing, mood), the CDC STEADI key questions (falls), the WHO 2020 physical-activity guideline (65+), National Sleep Foundation sleep durations, and the 2023 AGS Beers Criteria (medicines). Local research from Tarbiat Modares University is used only for context and knowledge translation, not for setting thresholds.'),
+ limits:T('محدودیت‌ها: خودگزارشی است؛ ۱۱ حوزه وزن یکسان دارند و نمرهٔ واحدی «سلامت» نیست؛ آزمون حافظه فقط یک غربالگری خیلی ساده است؛ این ابزار در جمعیت ایرانی اعتبارسنجی نشده است؛ از این نتیجه برای شروع یا قطع دارو استفاده نکنید.','Limits: self-report; the 11 areas are equally weighted and the count is not a single “health score”; the memory check is only a very simple screen; the tool has not been validated in an Iranian population; never start or stop a medicine because of this result.'),
+ local:T('شواهد بومی (دانشگاه تربیت مدرس)','Local evidence (Tarbiat Modares University)'),
+ localNote:T('پژوهش کیفی؛ برای زمینه و ترجمان دانش، نه برای تعیین آستانه','Qualitative study: for context and knowledge translation, not for thresholds'),
+ src:T('منابع','Sources'),
+ disc:T('این ابزار جایگزین ویزیت پزشک نیست. در علائم ناگهانی (گیجی ناگهانی، ضعف یک طرف بدن، درد قفسهٔ سینه) فوراً با ۱۱۵ تماس بگیرید.','This tool does not replace a medical visit. For sudden symptoms (sudden confusion, one-sided weakness, chest pain) call emergency services (115 in Iran) at once.'),
+ contactT:T('ارتباط با ما','Contact us'),
+ builtBy:T('این اپ توسط گروه پژوهشی سبک زندگی سالم مرکز پژوهشی سلامت و سبک زندگی ساخته شده است.','This app was built by the Healthy Lifestyle research group of the Health and Lifestyle Research Center.'),
+ addrL:T('نشانی','Address'),addr:T('دانشکده علوم پزشکی، دانشگاه تربیت مدرس','Faculty of Medical Sciences, Tarbiat Modares University'),
+ emailL:T('ایمیل','Email'),telL:T('تلفن','Phone'),copy:T('کپی','Copy'),copied:T('کپی شد','Copied'),
+ theme:{light:T('روشن','Light'),dark:T('تیره','Dark')},
+ sizeL:T('اندازهٔ متن','Text size'),
+ yourAns:T('پاسخ شما','Your answer'),
+};
+// ---------- domains ----------
+// th: [attention>=, refer>=] of summed concern points
+const DOMS={
+ cog:{n:T('حافظه و تفکر','Memory & thinking'),i:'brain',th:[1,3]},
+ mob:{n:T('تحرک و قدرت پا','Mobility & leg strength'),i:'walk',th:[1,2]},
+ nut:{n:T('تغذیه و وزن','Nutrition & weight'),i:'diet',th:[1,2]},
+ vis:{n:T('بینایی','Vision'),i:'eye',th:[1,2]},
+ hea:{n:T('شنوایی','Hearing'),i:'ear',th:[1,2]},
+ moo:{n:T('خلق و روحیه','Mood'),i:'heart',th:[1,3]},
+ soc:{n:T('ارتباط اجتماعی و تنهایی','Social contact & loneliness'),i:'people',th:[1,3]},
+ fal:{n:T('زمین‌خوردن و تعادل','Falls & balance'),i:'fall',th:[1,3]},
+ act:{n:T('فعالیت بدنی','Physical activity'),i:'act',th:[1,3]},
+ sle:{n:T('خواب','Sleep'),i:'sleep',th:[1,2]},
+ med:{n:T('داروها','Medicines'),i:'pill',th:[1,3]},
+};
+// ---------- sources (all checked to exist; only these are cited) ----------
+const SRC={
+ icope:{t:'Ma L, Chhetri JK, Zhang Y, et al. Integrated Care for Older People Screening Tool for Measuring Intrinsic Capacity: Preliminary Findings From ICOPE Pilot in China. Front Med 2020;7:576079.',u:'https://doi.org/10.3389/fmed.2020.576079'},
+ steadi:{t:'CDC. STEADI – Older Adult Fall Prevention: Pocket guide (3 key questions).',u:'https://www.cdc.gov/steadi/media/pdfs/steadi-pocketguide-508.pdf'},
+ whopa:{t:'WHO. Guidelines on physical activity and sedentary behaviour. Geneva: WHO; 2020.',u:'https://www.who.int/publications/i/item/9789240015128'},
+ nsf:{t:'Hirshkowitz M, et al. National Sleep Foundation’s sleep time duration recommendations. Sleep Health 2015;1(1):40–43.',u:'https://doi.org/10.1016/j.sleh.2014.12.010'},
+ beers:{t:'2023 American Geriatrics Society Beers Criteria® Update Expert Panel. J Am Geriatr Soc 2023;71(7):2052–2081.',u:'https://doi.org/10.1111/jgs.18372'},
+ vision:{t:'WHO. World report on vision. Geneva: WHO; 2019.',u:'https://www.who.int/publications/i/item/9789241516570'},
+ hearing:{t:'WHO. World report on hearing. Geneva: WHO; 2021.',u:'https://www.who.int/publications/i/item/9789240020481'},
+ dep:{t:'WHO. Depression – fact sheet.',u:'https://www.who.int/news-room/fact-sheets/detail/depression'},
+ tmu1:{t:'Shamsikhani S, Ahmadi F, Kazemnejad A, Vaismoradi M. Typology of Family Support in Home Care for Iranian Older People: A Qualitative Study. Int J Environ Res Public Health 2021;18(12):6361. (Faculty of Medical Sciences, Tarbiat Modares University)',u:'https://doi.org/10.3390/ijerph18126361',local:true},
+};
+// ---------- questions ----------
+// opts v = concern points (-1 = could not be assessed)
+const QS=[
+ {id:'words',type:'words',dom:'cog'},
+ {id:'ori',dom:'cog',t:T('بدون نگاه کردن به تقویم: امروز چندم ماه است، چه ماهی و چه سالی؟ (بپرسید و بعد با تقویم چک کنید)','Without looking at a calendar: what is today’s date, month and year? (say it, then check a calendar)'),
+  o:[O(0,'هر سه را درست گفتم','All three correct'),O(1,'یکی غلط بود','One was wrong'),O(2,'دو یا سه مورد غلط بود','Two or three were wrong')]},
+ {id:'chair',dom:'mob',sw:true,t:T('آزمون نشستن و برخاستن ۵ بار از صندلی: چقدر طول کشید؟','Five chair stands: how long did it take?'),
+  o:[O(0,'۱۴ ثانیه یا کمتر','14 seconds or less'),O(1,'بیش از ۱۴ ثانیه','More than 14 seconds'),O(2,'نتوانستم انجام دهم','I could not do it'),O(-1,'انجام ندادم (ناایمن/دردناک)','I did not do it (unsafe/painful)')]},
+ {id:'walk',dom:'mob',t:T('در راه رفتن حدود ۴۰۰ متر (چند کوچه) یا بالا رفتن از یک طبقه پله چقدر مشکل دارید؟','How much difficulty do you have walking about 400 m or climbing one flight of stairs?'),
+  o:[O(0,'مشکلی ندارم','No difficulty'),O(1,'کمی مشکل دارم','Some difficulty'),O(2,'خیلی مشکل دارم یا نمی‌توانم','Much difficulty or unable')]},
+ {id:'wt',dom:'nut',t:T('در ۳ ماه گذشته بیش از ۳ کیلو بدون قصد (رژیم) وزن کم کرده‌اید؟','Have you lost more than 3 kg in the last 3 months without trying?'),
+  o:[O(0,'خیر','No'),O(2,'بله','Yes')]},
+ {id:'app',dom:'nut',t:T('آیا اشتهایتان کم شده است؟','Has your appetite decreased?'),o:[O(0,'خیر','No'),O(1,'بله','Yes')]},
+ {id:'rec',dom:'cog',type:'recall',t:T('کدام یک از سه کلمه‌ای را که در ابتدا دیدید یادتان هست؟','Which of the three words from the beginning do you remember?'),
+  o:[O(0,'هر سه','All three'),O(1,'دو کلمه','Two'),O(1,'یک کلمه','One'),O(2,'هیچ‌کدام','None')]},
+ {id:'see',dom:'vis',t:T('با عینک یا لنز (اگر دارید) دور یا نزدیک را دیدن (خواندن، تشخیص چهرهٔ آشنا) چقدر برایتان سخت است؟','Even with glasses, how hard is it to see far or read, or recognise a familiar face?'),
+  o:[O(0,'سخت نیست','Not hard'),O(1,'کمی سخت','A little hard'),O(2,'خیلی سخت','Very hard')]},
+ {id:'eye',dom:'vis',t:T('بیماری چشمی (آب‌مروارید، آب‌سیاه…) یا دیابت/فشار خون دارید و در دو سال گذشته معاینهٔ چشم نشده‌اید؟','Do you have an eye disease, diabetes or high blood pressure and have not had an eye examination in 2 years?'),
+  o:[O(0,'خیر','No'),O(1,'بله','Yes')]},
+ {id:'hear',dom:'hea',t:T('شنیدن صحبت در جمع یا جای شلوغ چقدر برایتان سخت است؟','How hard is it to follow a conversation in a group or a noisy place?'),
+  o:[O(0,'سخت نیست','Not hard'),O(1,'کمی سخت','A little hard'),O(2,'خیلی سخت','Very hard')]},
+ {id:'tv',dom:'hea',t:T('آیا اطرافیان می‌گویند صدای تلویزیون یا تلفن شما زیاد بلند است، یا مجبورند چند بار حرفشان را تکرار کنند؟','Do others say your TV/phone is too loud, or have to repeat themselves often?'),
+  o:[O(0,'خیر','No'),O(1,'بله','Yes')]},
+ {id:'low',dom:'moo',t:T('در دو هفتهٔ گذشته چقدر احساس غمگینی، ناامیدی یا افسردگی داشته‌اید؟','Over the last 2 weeks, how often have you felt down, depressed or hopeless?'),
+  o:[O(0,'اصلاً','Not at all'),O(1,'چند روز','Several days'),O(2,'بیش از نیمی از روزها','More than half the days'),O(3,'تقریباً هر روز','Nearly every day')]},
+ {id:'int',dom:'moo',t:T('در دو هفتهٔ گذشته چقدر به کارها علاقه یا لذت کمتری داشته‌اید؟','Over the last 2 weeks, how often have you had little interest or pleasure in doing things?'),
+  o:[O(0,'اصلاً','Not at all'),O(1,'چند روز','Several days'),O(2,'بیش از نیمی از روزها','More than half the days'),O(3,'تقریباً هر روز','Nearly every day')]},
+ {id:'life',dom:'moo',sens:true,t:T('(پرسش حساس؛ می‌توانید بدون پاسخ رد شوید) در دو هفتهٔ گذشته فکر کرده‌اید که بهتر بود زنده نباشید یا زندگی ارزش ادامه دادن ندارد؟','(Sensitive; you may skip) Over the last 2 weeks, have you thought you would be better off dead or that life is not worth living?'),
+  o:[O(0,'خیر','No'),O(3,'بعضی روزها','Some days'),O(3,'اغلب','Often'),O(-1,'ترجیح می‌دهم پاسخ ندهم','I prefer not to answer')]},
+ {id:'lone',dom:'soc',t:T('چقدر احساس تنهایی می‌کنید؟','How often do you feel lonely?'),
+  o:[O(0,'تقریباً هرگز','Hardly ever'),O(1,'گاهی','Sometimes'),O(2,'اغلب','Often')]},
+ {id:'cont',dom:'soc',t:T('آیا دست‌کم هفته‌ای یک بار با فرزندان، دوستان یا همسایه‌ها رودررو یا تلفنی گپ می‌زنید؟','Do you talk with family, friends or neighbours (in person or by phone) at least once a week?'),
+  o:[O(0,'بله','Yes'),O(1,'خیر','No')]},
+ {id:'fell',dom:'fal',t:T('در یک سال گذشته زمین خورده‌اید؟','Have you fallen in the past year?'),
+  o:[O(0,'خیر','No'),O(1,'یک بار، بدون آسیب','Once, no injury'),O(2,'دو بار یا بیشتر، یا با آسیب','Twice or more, or with an injury')]},
+ {id:'uns',dom:'fal',t:T('هنگام ایستادن یا راه رفتن احساس ناپایداری یا سرگیجه می‌کنید؟','Do you feel unsteady when standing or walking?'),o:[O(0,'خیر','No'),O(1,'بله','Yes')]},
+ {id:'wor',dom:'fal',t:T('از زمین خوردن نگران هستید؟','Do you worry about falling?'),o:[O(0,'خیر','No'),O(1,'بله','Yes')]},
+ {id:'mod',dom:'act',t:T('در هفتهٔ معمولی چند دقیقه فعالیت بدنی متوسط دارید (پیاده‌روی تند، باغبانی، کار سبک خانه)؟','In a typical week, how many minutes of moderate activity do you do (brisk walking, gardening, light housework)?'),
+  o:[O(0,'۱۵۰ دقیقه یا بیشتر','150 minutes or more'),O(1,'۶۰ تا ۱۴۹ دقیقه','60–149 minutes'),O(2,'کمتر از ۶۰ دقیقه','Less than 60 minutes')]},
+ {id:'str',dom:'act',t:T('در هفته چند روز حرکات تعادلی یا تقویتی عضلات (ایستادن روی یک پا، برخاستن از صندلی، کشش با کش) انجام می‌دهید؟','In a week, on how many days do you do balance or muscle-strengthening exercises (one-leg stand, chair stands, resistance bands)?'),
+  o:[O(0,'۳ روز یا بیشتر','3 days or more'),O(1,'۱ تا ۲ روز','1–2 days'),O(1,'هیچ','None')]},
+ {id:'sle',dom:'sle',t:T('در شبانه‌روز معمولاً چند ساعت می‌خوابید (شب و چرت روزانه)؟','About how many hours do you sleep in 24 hours (night and naps)?'),
+  o:[O(2,'کمتر از ۵ ساعت','Less than 5'),O(1,'۵ تا کمتر از ۷ ساعت','5 to under 7'),O(0,'۷ تا ۸ ساعت','7–8'),O(0,'بیش از ۸ تا ۹ ساعت','Over 8 to 9'),O(1,'بیش از ۹ ساعت','More than 9')]},
+ {id:'meds',dom:'med',t:T('چند نوع دارو (قرص، شربت، قطره، مکمل، گیاهی) مرتب مصرف می‌کنید؟','How many different medicines (pills, syrups, drops, supplements, herbals) do you take regularly?'),
+  o:[O(0,'۰ تا ۴ نوع','0–4'),O(1,'۵ تا ۹ نوع','5–9'),O(2,'۱۰ نوع یا بیشتر','10 or more')]},
+ {id:'meff',dom:'med',t:T('آیا بعد از مصرف دارو دچار سرگیجه، خواب‌آلودگی یا گیجی می‌شوید؟','Do you feel dizzy, drowsy or confused after taking your medicines?'),
+  o:[O(0,'خیر','No'),O(1,'گاهی','Sometimes'),O(2,'اغلب','Often')]},
+];
+// ---------- recommendations: imp = shown when attention/refer; keep = when ok ----------
+const R_=(imp,keep,src)=>({imp,keep,src});
+const REC={
+ cog:R_({fa:['با پزشک خانواده دربارهٔ حافظه صحبت کنید؛ ارزیابی ساده و علت‌یابی (کم‌خونی، کم‌کاری تیروئید، کمبود B12، افسردگی، اثر دارو) می‌تواند کمک کند.','هر روز ذهن را فعال نگه دارید: مطالعه، جدول، گفت‌وگو، یادگیری یک مهارت تازه.','کارهای مهم را در تقویم یا دفترچه یادداشت کنید و داروها را با جعبهٔ هفتگی منظم کنید.'],en:['Talk to your family doctor about memory; simple assessment and checking causes (anaemia, thyroid, vitamin B12, depression, medicines) can help.','Keep the mind active daily: reading, puzzles, conversation, learning a new skill.','Write important tasks in a calendar or notebook and use a weekly pill box.']},
+  T('حافظه و جهت‌یابی در این غربالگری ساده مشکلی نشان نداد؛ ذهن را فعال نگه دارید.','No concern on this simple memory check; keep the mind active.'),['icope']),
+ mob:R_({fa:['کار با فیزیوتراپیست یا پزشک برای برنامهٔ تمرین قدرتی و تعادلی ایمن توصیه می‌شود.','هر روز چند بار از صندلی بلند شوید و بنشینید (با پشتیبانی)؛ پیاده‌روی کوتاه را به‌تدریج بیشتر کنید.','کفش راحت و ضدلغزش بپوشید و در صورت نیاز از عصا یا واکر مناسب (با نظر متخصص) استفاده کنید.'],en:['See a physiotherapist or doctor for a safe strength and balance programme.','Stand up from a chair several times a day (with support); build short walks gradually.','Wear comfortable non-slip shoes and use a cane or walker if advised by a professional.']},
+  T('قدرت پا و تحرک خوب است؛ فعال بمانید.','Leg strength and mobility look good; stay active.'),['icope','whopa']),
+ nut:R_({fa:['کاهش وزن ناخواسته را حتماً به پزشک بگویید؛ علت‌ها (دندان، بیماری، افسردگی، دارو) قابل بررسی‌اند.','وعده‌های کوچک‌تر ولی بیشتر، با پروتئین (تخم‌مرغ، ماست، حبوبات، مرغ و ماهی) و میوه و سبزی در هر وعده.','وضعیت دندان‌ها و دندان مصنوعی را بررسی کنید؛ اگر جویدن سخت است، غذا را نرم‌تر کنید. هر ماه وزن کنید.'],en:['Report unintentional weight loss to a doctor; causes (teeth, illness, depression, medicines) can be checked.','Smaller, more frequent meals with protein (eggs, yoghurt, pulses, chicken, fish) plus fruit and vegetables.','Check teeth and dentures; soften food if chewing is hard. Weigh yourself monthly.']},
+  T('تغذیه و وزن پایدار به نظر می‌رسد؛ ماهی یک بار وزن کنید.','Nutrition and weight look stable; weigh yourself monthly.'),['icope']),
+ vis:R_({fa:['معاینهٔ چشم نزد چشم‌پزشک یا اپتومتریست؛ بسیاری از مشکلات (آب‌مروارید) قابل درمان‌اند.','عینک مناسب بزنید، نور کافی در خانه داشته باشید و پله‌ها را مشخص کنید.','اگر دیابت یا فشار خون دارید، معاینهٔ چشم را سالی یک بار انجام دهید.'],en:['Have an eye examination; many problems (e.g. cataract) are treatable.','Use suitable glasses, good lighting at home and mark steps clearly.','If you have diabetes or high blood pressure, have your eyes checked yearly.']},
+  T('بینایی خوب به نظر می‌رسد؛ هر ۱–۲ سال معاینه کنید.','Vision looks good; have it checked every 1–2 years.'),['icope','vision']),
+ hea:R_({fa:['برای ارزیابی شنوایی به شنوایی‌شناس یا پزشک مراجعه کنید؛ سمعک می‌تواند ارتباط و خلق را بهتر کند.','هنگام صحبت رو در رو شوید، آهسته و واضح صحبت کنید و محیط شلوغ را کم‌صداتر کنید.','موم گوش را فقط با روش‌های ایمن و توسط پزشک پاک کنید.'],en:['See an audiologist or doctor for a hearing test; hearing aids can improve communication and mood.','Face people when talking, ask them to speak slowly and clearly and reduce background noise.','Have earwax removed by a doctor, not with sharp objects.']},
+  T('شنوایی مشکل مهمی نشان نداد.','No important hearing concern.'),['icope','hearing']),
+ moo:R_({fa:['با یک فرد مورد اعتماد و پزشک دربارهٔ حال‌تان صحبت کنید؛ افسردگی در سالمندی شایع و قابل درمان است.','هر روز یک فعالیت لذت‌بخش و کمی پیاده‌روی در نور روز داشته باشید.','اگر بی‌علاقگی یا غم بیش از دو هفته ادامه دارد، حتماً ارزیابی بگیرید.'],en:['Talk with someone you trust and with a doctor; depression in later life is common and treatable.','Do one enjoyable activity a day and a short walk in daylight.','If low mood or loss of interest lasts more than 2 weeks, ask for an assessment.']},
+  T('خلق شما در دو هفتهٔ گذشته خوب بوده است.','Your mood has been good over the last 2 weeks.'),['icope','dep']),
+ soc:R_({fa:['هفته‌ای چند بار با خانواده و دوستان تماس بگیرید؛ پیوستن به مسجد، فرهنگسرا، کانون سالمندان یا گروه پیاده‌روی کمک می‌کند.','به خانواده بگویید چه نوع حمایتی را ترجیح می‌دهید (حضور، رفت‌وآمد، کمک در کار روزانه، همراهی در مراجعه به پزشک).','اگر مراقب هستید: به‌جای تصمیم‌گیری به‌جای سالمند، با او گفت‌وگو و ترجیحاتش را در نظر بگیرید.'],en:['Contact family and friends several times a week; join a community centre, mosque, seniors’ club or walking group.','Tell your family what kind of support you prefer (company, visits, help with daily tasks, going with you to appointments).','If you are a carer: talk with the older person and respect their preferences instead of deciding for them.']},
+  T('ارتباط اجتماعی شما خوب است؛ ادامه دهید.','Your social contact is good; keep it up.'),['icope','tmu1']),
+ fal:R_({fa:['نتیجه را با پزشک مرور کنید؛ فشار خون هنگام برخاستن، دارو، بینایی و پا بررسی شود.','تمرین تعادل (مثلاً ایستادن روی یک پا کنار میز، تای‌چی) را چند بار در هفته انجام دهید.','خانه را ایمن کنید: برداشتن فرش‌های لغزنده، نور شبانه، دستگیره در حمام، کفش ضدلغزش.'],en:['Review this with a doctor; blood pressure on standing, medicines, vision and feet should be checked.','Do balance exercises (e.g. one-leg stand beside a table, tai chi) several times a week.','Make the home safe: remove loose rugs, add night lights, grab bars in the bathroom, non-slip shoes.']},
+  T('خطر زمین‌خوردن کم به نظر می‌رسد؛ تمرین تعادل را ادامه دهید.','Fall risk looks low; keep doing balance exercises.'),['steadi','whopa']),
+ act:R_({fa:['هدف: دست‌کم ۱۵۰ دقیقه فعالیت متوسط در هفته (مثلاً ۳۰ دقیقه، ۵ روز)، و در صورت توان بیشتر؛ اگر نمی‌توانید، هر مقدار که توان‌تان اجازه می‌دهد.','حداقل ۳ روز در هفته تمرین تعادل و تقویت عضلات.','نشستن طولانی را با برخاستن و چند قدم راه رفتن هر ۳۰ دقیقه بشکنید.'],en:['Aim for at least 150 minutes of moderate activity a week (e.g. 30 min, 5 days), more if able; if not, do what your abilities allow.','Do balance and strengthening exercises on at least 3 days a week.','Break up long sitting with a stand and a few steps every 30 minutes.']},
+  T('فعالیت بدنی شما با توصیهٔ سازمان جهانی بهداشت هم‌خوان است.','Your activity matches WHO recommendations.'),['whopa']),
+ sle:R_({fa:['زمان خواب و بیداری ثابت داشته باشید؛ چرت روزانه را کوتاه (کمتر از ۳۰ دقیقه) کنید.','کافئین بعدازظهر و صفحهٔ روشن قبل از خواب را کم کنید؛ در نور روز بیرون بروید.','اگر بی‌خوابی بیش از یک ماه ادامه دارد یا خروپف همراه با وقفهٔ نفس دارید، به پزشک بگویید.'],en:['Keep regular sleep and wake times; keep naps short (under 30 minutes).','Reduce afternoon caffeine and bright screens before bed; get outside in daylight.','If insomnia lasts over a month or you snore with breathing pauses, tell your doctor.']},
+  T('مدت خواب شما در محدودهٔ توصیه‌شده است (۷–۸ ساعت برای ۶۵ سال به بالا).','Your sleep is within the recommended range (7–8 h for 65+).'),['nsf']),
+ med:R_({fa:['فهرست همهٔ داروها (شامل مکمل و گیاهی) را به ویزیت ببرید و از پزشک یا داروساز بخواهید مرور کنند.','هیچ داروی را خودسرانه قطع یا شروع نکنید.','سرگیجه یا خواب‌آلودگی بعد از دارو را به پزشک بگویید؛ برخی داروها در سالمندی مناسب نیستند.'],en:['Bring a list of all medicines (including supplements and herbals) to the visit and ask your doctor or pharmacist to review it.','Never stop or start a medicine on your own.','Report dizziness or drowsiness after medicines; some medicines are not suitable in later life.']},
+  T('تعداد داروها و عوارض آن‌ها قابل‌قبول است؛ سالی یک بار فهرست دارو را مرور کنید.','Medicine load looks acceptable; review your list yearly.'),['beers']),
+};
+const AR={"Healthy Ageing": "الشيخوخة الصحية", "A simple check-up and step-by-step guide for healthy ageing": "فحص بسيط ودليل خطوة بخطوة لشيخوخة صحية", "Health and Lifestyle Research Center": "مركز أبحاث الصحة ونمط الحياة", "Supported by the Knowledge Translation Unit of the Faculty of Medical Sciences and the Health and Lifestyle Research Center, Tarbiat Modares University": "بدعم من وحدة ترجمة المعرفة في كلية العلوم الطبية ومركز أبحاث الصحة ونمط الحياة، جامعة تربية مدرس", "Keep your ageing healthy": "حافظ على صحة شيخوختك", "Answer 23 short questions (about 10 minutes) to see where you stand in 11 key areas of healthy ageing and what is worth doing first. It is built on the WHO Integrated Care for Older People (ICOPE) approach and other established guidelines.": "أجب عن ٢٣ سؤالاً قصيراً (نحو ١٠ دقائق) لتعرف أين تقف في ١١ مجالاً رئيسياً من الشيخوخة الصحية وما الذي يستحق البدء به أولاً. بُنيت الأداة على نهج منظمة الصحة العالمية «الرعاية المتكاملة لكبار السن» (ICOPE) وعلى إرشادات معتمدة أخرى.", "This is not a medical diagnosis. It only shows where it is worth talking to a doctor or nurse.": "هذا ليس تشخيصاً طبياً. إنه يبيّن فقط أين يستحق الأمر مراجعة طبيب أو ممرض.", "Who is answering?": "من يجيب؟", "Myself": "أنا بنفسي", "A family member or carer": "أحد أفراد الأسرة أو مقدّم رعاية", "If a helper answers, answer about the older person, ideally with them beside you.": "إذا كان مساعد هو من يجيب، فليُجب عن حال كبير السن، ويُفضَّل أن يكون بجانبه.", "Age (years)": "العمر (بالسنوات)", "This tool is for people aged 60 and over.": "هذه الأداة لمن بلغ ٦٠ عاماً فأكثر.", "Age must be between 60 and 110.": "يجب أن يكون العمر بين ٦٠ و١١٠ أعوام.", "A doctor has diagnosed a memory problem for me (or them)": "شخّص لي (أو له) الطبيب مشكلة في الذاكرة", "In this case a helper should answer, and the memory result should be reviewed with the doctor.": "في هذه الحالة يجيب مساعد، وتُراجَع نتيجة الذاكرة مع الطبيب.", "Start": "ابدأ", "Next": "التالي", "Back": "السابق", "See my result": "عرض نتيجتي", "Question {a} of {b}": "السؤال {a} من {b}", "Remember these three words": "تذكّر هذه الكلمات الثلاث", "Read these three words and repeat them in your head. A few questions later we will ask if you remember them. Do not write them down.": "اقرأ هذه الكلمات الثلاث وكرّرها في ذهنك. بعد بضعة أسئلة سنسألك إن كنت تتذكرها. لا تكتبها.", "Flower": "زهرة", "Door": "باب", "Rice": "أرز", "Start timer": "ابدأ المؤقت", "Stop": "إيقاف", "Reset": "إعادة ضبط", "Put a firm armless chair against a wall, cross your arms on your chest and stand up and sit down 5 times in a row. Skip it if it is unsafe or painful.": "ضع كرسياً ثابتاً بلا مساند للذراعين إلى الحائط، واعقد ذراعيك على صدرك، وقف واجلس ٥ مرات متتالية. تجاوز هذا الاختبار إذا كان غير آمن أو مؤلماً.", "of {n} areas in good shape": "من أصل {n} مجالات في حالة جيدة", "Overall good": "الحالة العامة جيدة", "A few areas need attention": "بعض المجالات تحتاج إلى انتباه", "Best to talk to a doctor soon": "الأفضل مراجعة الطبيب قريباً", "This is a screening signal, not a diagnosis. A red area is a reason to check, not to panic: many of these problems improve with follow-up.": "هذه إشارة فحص أولي وليست تشخيصاً. المجال الأحمر سبب للتحقق لا للذعر؛ فكثير من هذه المشكلات تتحسن بالمتابعة.", "Good": "جيد", "Needs attention": "يحتاج إلى انتباه", "See a doctor": "راجع الطبيب", "Not checked": "لم يُفحص", "Your 11 areas": "مجالاتك الـ١١", "Suggestions (most important first)": "الاقتراحات (الأهم أولاً)", "Keep these up": "واصل هذه العادات", "Important": "مهم", "You said you have thought life is not worth living. You are not alone and help exists. Please talk to someone you trust (family, a friend, your doctor) today. If you feel in immediate danger call your local emergency number (in Iran: 115 medical emergency, 123 social emergency).": "ذكرتَ أنك فكرت بأن الحياة لا تستحق أن تُعاش. أنت لست وحدك والمساعدة متاحة. تحدّث اليوم إلى شخص تثق به (أحد أفراد الأسرة أو صديق أو طبيبك). وإذا شعرت بخطر فوري فاتصل برقم الطوارئ المحلي (في إيران: ١١٥ للطوارئ الطبية، ١٢٣ للطوارئ الاجتماعية).", "Unintentional weight loss (over 3 kg in 3 months) should be reported to a doctor within 1–2 weeks.": "يجب إبلاغ الطبيب عن فقدان الوزن غير المقصود (أكثر من ٣ كغ خلال ٣ أشهر) خلال أسبوع إلى أسبوعين.", "Repeated falls or a fall with injury should be reported to a doctor soon; most causes are treatable.": "يجب إبلاغ الطبيب قريباً عن السقوط المتكرر أو السقوط المصحوب بإصابة؛ فمعظم أسبابه قابلة للعلاج.", "The memory result means something different when memory problems are already diagnosed; review it with the doctor.": "تختلف دلالة نتيجة الذاكرة عندما تكون مشكلات الذاكرة مشخَّصة سابقاً؛ راجعها مع الطبيب.", "These answers were given by a helper and may differ slightly from reality.": "أجاب مساعد عن هذه الأسئلة، وقد تختلف قليلاً عن الواقع.", "Download PDF report (to show your doctor)": "تنزيل تقرير PDF (لعرضه على طبيبك)", "Building PDF…": "جارٍ إنشاء PDF…", "The PDF could not be built or saved. Try again.": "تعذّر إنشاء PDF أو حفظه. حاول مرة أخرى.", "Direct download is not available in this view. The report pages are below: long-press or right-click a page to save it. You can also copy the report text.": "التنزيل المباشر غير متاح في هذا العرض. صفحات التقرير أدناه: اضغط مطولاً أو انقر بزر الفأرة الأيمن على الصفحة لحفظها. يمكنك أيضاً نسخ نص التقرير.", "Copy report text": "نسخ نص التقرير", "Start again": "ابدأ من جديد", "Method, evidence and limits": "المنهج والأدلة والحدود", "Domains and thresholds come first from international guidelines: the WHO ICOPE Step‑1 screen (cognition, mobility, nutrition, vision, hearing, mood), the CDC STEADI key questions (falls), the WHO 2020 physical-activity guideline (65+), National Sleep Foundation sleep durations, and the 2023 AGS Beers Criteria (medicines). Local research from Tarbiat Modares University is used only for context and knowledge translation, not for setting thresholds.": "المجالات وحدود الفصل مستمدة أولاً من الإرشادات الدولية: فحص الخطوة الأولى في ICOPE (الإدراك، الحركة، التغذية، البصر، السمع، المزاج)، وأسئلة CDC STEADI الرئيسية (السقوط)، وإرشادات منظمة الصحة العالمية ٢٠٢٠ للنشاط البدني (٦٥ فأكثر)، ومدد النوم الموصى بها من المؤسسة الوطنية للنوم، ومعايير بيرز ٢٠٢٣ للجمعية الأمريكية لطب الشيخوخة (الأدوية). أما الأبحاث المحلية من جامعة تربية مدرس فتُستخدم للسياق ولترجمة المعرفة فقط، لا لتحديد الحدود.", "Limits: self-report; the 11 areas are equally weighted and the count is not a single “health score”; the memory check is only a very simple screen; the tool has not been validated in an Iranian population; never start or stop a medicine because of this result.": "الحدود: تقرير ذاتي؛ المجالات الـ١١ متساوية الوزن والعدد ليس «درجة صحة» واحدة؛ فحص الذاكرة بسيط جداً؛ لم يُتحقق من الأداة في عيّنة إيرانية؛ لا تبدأ دواءً ولا توقفه بسبب هذه النتيجة.", "Local evidence (Tarbiat Modares University)": "أدلة محلية (جامعة تربية مدرس)", "Qualitative study: for context and knowledge translation, not for thresholds": "دراسة نوعية: للسياق ولترجمة المعرفة، لا لتحديد الحدود", "Sources": "المصادر", "This tool does not replace a medical visit. For sudden symptoms (sudden confusion, one-sided weakness, chest pain) call emergency services (115 in Iran) at once.": "لا تغني هذه الأداة عن زيارة الطبيب. عند ظهور أعراض مفاجئة (تشوش مفاجئ، ضعف في جانب واحد، ألم في الصدر) اتصل بالطوارئ فوراً (١١٥ في إيران).", "Contact us": "اتصل بنا", "This app was built by the Healthy Lifestyle research group of the Health and Lifestyle Research Center.": "أعدّ هذا التطبيق فريق أبحاث نمط الحياة الصحي في مركز أبحاث الصحة ونمط الحياة.", "Address": "العنوان", "Faculty of Medical Sciences, Tarbiat Modares University": "كلية العلوم الطبية، جامعة تربية مدرس", "Email": "البريد", "Phone": "الهاتف", "Copy": "نسخ", "Copied": "تم النسخ", "Light": "فاتح", "Dark": "داكن", "Text size": "حجم النص", "Your answer": "إجابتك", "Memory & thinking": "الذاكرة والتفكير", "Mobility & leg strength": "الحركة وقوة الساقين", "Nutrition & weight": "التغذية والوزن", "Vision": "البصر", "Hearing": "السمع", "Mood": "المزاج", "Social contact & loneliness": "التواصل الاجتماعي والوحدة", "Falls & balance": "السقوط والتوازن", "Physical activity": "النشاط البدني", "Sleep": "النوم", "Medicines": "الأدوية", "Talk to your family doctor about memory; simple assessment and checking causes (anaemia, thyroid, vitamin B12, depression, medicines) can help.": "تحدّث إلى طبيب الأسرة عن الذاكرة؛ فالتقييم البسيط والبحث عن الأسباب (فقر الدم، الغدة الدرقية، نقص B12، الاكتئاب، الأدوية) قد يفيد.", "Keep the mind active daily: reading, puzzles, conversation, learning a new skill.": "أبقِ الذهن نشطاً كل يوم: القراءة، الألغاز، الحوار، تعلّم مهارة جديدة.", "Write important tasks in a calendar or notebook and use a weekly pill box.": "دوّن المهام المهمة في تقويم أو دفتر، واستخدم علبة أدوية أسبوعية.", "No concern on this simple memory check; keep the mind active.": "لا مشكلة في فحص الذاكرة البسيط هذا؛ أبقِ الذهن نشطاً.", "See a physiotherapist or doctor for a safe strength and balance programme.": "راجع أخصائي علاج طبيعي أو طبيباً لبرنامج آمن لتقوية العضلات والتوازن.", "Stand up from a chair several times a day (with support); build short walks gradually.": "انهض من الكرسي عدة مرات يومياً (مع الاستناد)، وزد المشي القصير تدريجياً.", "Wear comfortable non-slip shoes and use a cane or walker if advised by a professional.": "ارتدِ حذاءً مريحاً غير زلق، واستخدم عصا أو مشاية إذا نصح بذلك مختص.", "Leg strength and mobility look good; stay active.": "قوة الساقين والحركة جيدتان؛ حافظ على نشاطك.", "Report unintentional weight loss to a doctor; causes (teeth, illness, depression, medicines) can be checked.": "أبلغ الطبيب عن فقدان الوزن غير المقصود؛ يمكن فحص الأسباب (الأسنان، المرض، الاكتئاب، الأدوية).", "Smaller, more frequent meals with protein (eggs, yoghurt, pulses, chicken, fish) plus fruit and vegetables.": "وجبات أصغر وأكثر تكراراً مع البروتين (البيض، اللبن، البقول، الدجاج، السمك) والفواكه والخضروات.", "Check teeth and dentures; soften food if chewing is hard. Weigh yourself monthly.": "افحص الأسنان وأطقمها؛ ولين الطعام إذا كان المضغ صعباً. زِن نفسك شهرياً.", "Nutrition and weight look stable; weigh yourself monthly.": "التغذية والوزن مستقران؛ زِن نفسك شهرياً.", "Have an eye examination; many problems (e.g. cataract) are treatable.": "أجرِ فحصاً للعين؛ فكثير من المشكلات (كالساد) قابل للعلاج.", "Use suitable glasses, good lighting at home and mark steps clearly.": "استخدم نظارات مناسبة وإضاءة جيدة في المنزل وعلّم الدرجات بوضوح.", "If you have diabetes or high blood pressure, have your eyes checked yearly.": "إذا كنت مصاباً بالسكري أو ارتفاع ضغط الدم فافحص عينيك سنوياً.", "Vision looks good; have it checked every 1–2 years.": "البصر جيد؛ افحصه كل سنة إلى سنتين.", "See an audiologist or doctor for a hearing test; hearing aids can improve communication and mood.": "راجع أخصائي سمعيات أو طبيباً لإجراء اختبار سمع؛ فقد تحسّن المعينات السمعية التواصل والمزاج.", "Face people when talking, ask them to speak slowly and clearly and reduce background noise.": "واجه الناس عند الحديث، واطلب منهم التحدث ببطء ووضوح، وقلّل الضوضاء الخلفية.", "Have earwax removed by a doctor, not with sharp objects.": "اطلب من الطبيب إزالة شمع الأذن، ولا تستخدم أدوات حادة.", "No important hearing concern.": "لا توجد مشكلة سمعية مهمة.", "Talk with someone you trust and with a doctor; depression in later life is common and treatable.": "تحدّث إلى شخص تثق به وإلى طبيب؛ فالاكتئاب في المراحل المتقدمة من العمر شائع وقابل للعلاج.", "Do one enjoyable activity a day and a short walk in daylight.": "قم بنشاط ممتع واحد يومياً ومشي قصير في ضوء النهار.", "If low mood or loss of interest lasts more than 2 weeks, ask for an assessment.": "إذا استمر انخفاض المزاج أو فقدان الاهتمام أكثر من أسبوعين فاطلب تقييماً.", "Your mood has been good over the last 2 weeks.": "كان مزاجك جيداً خلال الأسبوعين الماضيين.", "Contact family and friends several times a week; join a community centre, mosque, seniors’ club or walking group.": "تواصل مع الأسرة والأصدقاء عدة مرات أسبوعياً؛ وانضم إلى مركز مجتمعي أو مسجد أو نادٍ لكبار السن أو مجموعة مشي.", "Tell your family what kind of support you prefer (company, visits, help with daily tasks, going with you to appointments).": "أخبر أسرتك بنوع الدعم الذي تفضله (المرافقة، الزيارات، المساعدة في المهام اليومية، مرافقتك إلى المواعيد).", "If you are a carer: talk with the older person and respect their preferences instead of deciding for them.": "إذا كنت مقدّم رعاية: تحدّث مع كبير السن واحترم تفضيلاته بدلاً من أن تقرر عنه.", "Your social contact is good; keep it up.": "تواصلك الاجتماعي جيد؛ واصل ذلك.", "Review this with a doctor; blood pressure on standing, medicines, vision and feet should be checked.": "راجع هذا مع الطبيب؛ ينبغي فحص ضغط الدم عند الوقوف والأدوية والبصر والقدمين.", "Do balance exercises (e.g. one-leg stand beside a table, tai chi) several times a week.": "قم بتمارين توازن (مثل الوقوف على ساق واحدة بجانب طاولة، أو التاي تشي) عدة مرات أسبوعياً.", "Make the home safe: remove loose rugs, add night lights, grab bars in the bathroom, non-slip shoes.": "اجعل المنزل آمناً: أزل السجاد غير المثبت، وأضف إضاءة ليلية ومقابض في الحمام، وارتدِ حذاءً غير زلق.", "Fall risk looks low; keep doing balance exercises.": "خطر السقوط يبدو منخفضاً؛ واصل تمارين التوازن.", "Aim for at least 150 minutes of moderate activity a week (e.g. 30 min, 5 days), more if able; if not, do what your abilities allow.": "استهدف ١٥٠ دقيقة على الأقل من النشاط المعتدل أسبوعياً (مثلاً ٣٠ دقيقة، ٥ أيام) وأكثر إن استطعت؛ وإن لم تستطع فافعل ما تسمح به قدراتك.", "Do balance and strengthening exercises on at least 3 days a week.": "قم بتمارين التوازن والتقوية ٣ أيام على الأقل في الأسبوع.", "Break up long sitting with a stand and a few steps every 30 minutes.": "اقطع الجلوس الطويل بالوقوف وبضع خطوات كل ٣٠ دقيقة.", "Your activity matches WHO recommendations.": "نشاطك يوافق توصيات منظمة الصحة العالمية.", "Keep regular sleep and wake times; keep naps short (under 30 minutes).": "حافظ على مواعيد نوم واستيقاظ منتظمة؛ واجعل القيلولة قصيرة (أقل من ٣٠ دقيقة).", "Reduce afternoon caffeine and bright screens before bed; get outside in daylight.": "قلّل كافيين العصر والشاشات الساطعة قبل النوم؛ واخرج إلى ضوء النهار.", "If insomnia lasts over a month or you snore with breathing pauses, tell your doctor.": "إذا استمر الأرق أكثر من شهر أو كنت تشخر مع توقف في التنفس فأخبر طبيبك.", "Your sleep is within the recommended range (7–8 h for 65+).": "نومك ضمن المدى الموصى به (٧–٨ ساعات لمن بلغ ٦٥ فأكثر).", "Bring a list of all medicines (including supplements and herbals) to the visit and ask your doctor or pharmacist to review it.": "أحضر قائمة بجميع أدويتك (بما فيها المكملات والأعشاب) إلى الزيارة واطلب من طبيبك أو الصيدلي مراجعتها.", "Never stop or start a medicine on your own.": "لا توقف دواءً ولا تبدأ آخر من تلقاء نفسك.", "Report dizziness or drowsiness after medicines; some medicines are not suitable in later life.": "أبلغ عن الدوخة أو النعاس بعد الأدوية؛ فبعض الأدوية لا تناسب المراحل المتقدمة من العمر.", "Medicine load looks acceptable; review your list yearly.": "عبء الأدوية مقبول؛ راجع قائمتك سنوياً.", "Without looking at a calendar: what is today’s date, month and year? (say it, then check a calendar)": "دون النظر إلى التقويم: ما تاريخ اليوم وما الشهر وما السنة؟ (قلها ثم تحقق من التقويم)", "All three correct": "الثلاث صحيحة", "One was wrong": "واحدة خاطئة", "Two or three were wrong": "اثنتان أو ثلاث خاطئة", "Five chair stands: how long did it take?": "خمس مرات وقوف من الكرسي: كم استغرقت؟", "14 seconds or less": "١٤ ثانية أو أقل", "More than 14 seconds": "أكثر من ١٤ ثانية", "I could not do it": "لم أستطع", "I did not do it (unsafe/painful)": "لم أقم بها (غير آمن/مؤلم)", "How much difficulty do you have walking about 400 m or climbing one flight of stairs?": "ما مقدار الصعوبة التي تواجهها في المشي نحو ٤٠٠ متر أو صعود طابق من الدرج؟", "No difficulty": "لا صعوبة", "Some difficulty": "بعض الصعوبة", "Much difficulty or unable": "صعوبة كبيرة أو عدم القدرة", "Have you lost more than 3 kg in the last 3 months without trying?": "هل فقدت أكثر من ٣ كغ خلال الأشهر الثلاثة الماضية دون قصد؟", "No": "لا", "Yes": "نعم", "Has your appetite decreased?": "هل قلّت شهيتك؟", "Which of the three words from the beginning do you remember?": "أي الكلمات الثلاث التي رأيتها في البداية تتذكر؟", "All three": "الثلاث", "Two": "اثنتان", "One": "واحدة", "None": "لا شيء", "Even with glasses, how hard is it to see far or read, or recognise a familiar face?": "حتى مع النظارة، ما مدى صعوبة الرؤية عن بعد أو القراءة أو التعرف على وجه مألوف؟", "Not hard": "ليس صعباً", "A little hard": "صعب قليلاً", "Very hard": "صعب جداً", "Do you have an eye disease, diabetes or high blood pressure and have not had an eye examination in 2 years?": "هل لديك مرض في العين أو سكري أو ارتفاع ضغط الدم ولم تفحص عينيك منذ سنتين؟", "How hard is it to follow a conversation in a group or a noisy place?": "ما مدى صعوبة متابعة حديث في مجموعة أو في مكان مزدحم؟", "Do others say your TV/phone is too loud, or have to repeat themselves often?": "هل يقول المحيطون إن صوت التلفاز أو الهاتف لديك مرتفع جداً، أو يضطرون لتكرار كلامهم كثيراً؟", "Over the last 2 weeks, how often have you felt down, depressed or hopeless?": "خلال الأسبوعين الماضيين، كم مرة شعرت بالحزن أو الاكتئاب أو اليأس؟", "Not at all": "أبداً", "Several days": "عدة أيام", "More than half the days": "أكثر من نصف الأيام", "Nearly every day": "تقريباً كل يوم", "Over the last 2 weeks, how often have you had little interest or pleasure in doing things?": "خلال الأسبوعين الماضيين، كم مرة كان اهتمامك أو متعتك قليلة في فعل الأشياء؟", "(Sensitive; you may skip) Over the last 2 weeks, have you thought you would be better off dead or that life is not worth living?": "(سؤال حساس؛ يمكنك تخطيه) خلال الأسبوعين الماضيين، هل فكرت بأنه من الأفضل لو لم تكن موجوداً أو أن الحياة لا تستحق أن تُعاش؟", "Some days": "بعض الأيام", "Often": "كثيراً", "I prefer not to answer": "أفضّل عدم الإجابة", "How often do you feel lonely?": "كم مرة تشعر بالوحدة؟", "Hardly ever": "نادراً", "Sometimes": "أحياناً", "Do you talk with family, friends or neighbours (in person or by phone) at least once a week?": "هل تتحدث مع الأسرة أو الأصدقاء أو الجيران (وجهاً لوجه أو بالهاتف) مرة في الأسبوع على الأقل؟", "Have you fallen in the past year?": "هل سقطت خلال السنة الماضية؟", "Once, no injury": "مرة واحدة دون إصابة", "Twice or more, or with an injury": "مرتين أو أكثر، أو مع إصابة", "Do you feel unsteady when standing or walking?": "هل تشعر بعدم الثبات عند الوقوف أو المشي؟", "Do you worry about falling?": "هل أنت قلق من السقوط؟", "In a typical week, how many minutes of moderate activity do you do (brisk walking, gardening, light housework)?": "في أسبوع عادي، كم دقيقة من النشاط البدني المعتدل تمارس (مشي سريع، عمل في الحديقة، أعمال منزلية خفيفة)؟", "150 minutes or more": "١٥٠ دقيقة أو أكثر", "60–149 minutes": "٦٠–١٤٩ دقيقة", "Less than 60 minutes": "أقل من ٦٠ دقيقة", "In a week, on how many days do you do balance or muscle-strengthening exercises (one-leg stand, chair stands, resistance bands)?": "في الأسبوع، كم يوماً تقوم بتمارين التوازن أو تقوية العضلات (الوقوف على ساق واحدة، الوقوف من الكرسي، أربطة المقاومة)؟", "3 days or more": "٣ أيام أو أكثر", "1–2 days": "١–٢ يوم", "About how many hours do you sleep in 24 hours (night and naps)?": "كم ساعة تنام تقريباً في ٢٤ ساعة (ليلاً وقيلولة)؟", "Less than 5": "أقل من ٥", "5 to under 7": "من ٥ إلى أقل من ٧", "7–8": "٧–٨", "Over 8 to 9": "أكثر من ٨ إلى ٩", "More than 9": "أكثر من ٩", "How many different medicines (pills, syrups, drops, supplements, herbals) do you take regularly?": "كم نوعاً مختلفاً من الأدوية (حبوب، أشربة، قطرات، مكملات، أعشاب) تتناول بانتظام؟", "0–4": "٠–٤", "5–9": "٥–٩", "10 or more": "١٠ أو أكثر", "Do you feel dizzy, drowsy or confused after taking your medicines?": "هل تشعر بدوخة أو نعاس أو تشوش بعد تناول أدويتك؟"};
+(function w(o){if(o&&typeof o==='object'){if(typeof o.en==='string'&&typeof o.fa==='string')o.ar=AR[o.en]||o.en;else if(Array.isArray(o.en)&&Array.isArray(o.fa))o.ar=o.en.map(x=>AR[x]||x);else for(const k in o)w(o[k]);}})([UI,DOMS,REC,QS]);
+// ====== logic ======
+const CONTACT={email:'hhlrctmu@gmail.com',tel:'02182883550'};
+const FS=[1,1.15,1.3];
+let S={lang:'fa',step:'intro',qi:0,age:'',who:'self',dxMem:false,fs:0,ans:{},sw:{run:false,ms:0,t0:0,id:0}};
+let theme='auto';
+const L=o=>o[S.lang];
+const fmt=n=>new Intl.NumberFormat(LANGS[S.lang].loc,{maximumFractionDigits:0}).format(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const $=s=>document.querySelector(s);
+const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const NQ=QS.filter(q=>q.type!=='words').length;
+const qNum=i=>QS.slice(0,i+1).filter(q=>q.type!=='words').length;
+const answered=q=>q.type==='words'||S.ans[q.id]!==undefined;
+const val=q=>{const i=S.ans[q.id];return i===undefined?undefined:q.o[i].v;};
+function compute(){
+  const D={};
+  for(const k of Object.keys(DOMS)){
+    let sum=0,n=0;
+    for(const q of QS){if(q.dom!==k||q.type==='words')continue;const v=val(q);if(v===undefined||v<0)continue;sum+=v;n++;}
+    const th=DOMS[k].th;
+    D[k]={sum,n,st:n===0?'na':sum>=th[1]?'ref':sum>=th[0]?'att':'ok'};
+  }
+  const ks=Object.keys(D),okN=ks.filter(k=>D[k].st==='ok').length,assessed=ks.filter(k=>D[k].st!=='na').length;
+  const R=ks.filter(k=>D[k].st==='ref').length,A=ks.filter(k=>D[k].st==='att').length;
+  const fl={life:val(QS.find(q=>q.id==='life'))===3,wt:val(QS.find(q=>q.id==='wt'))===2,fall:val(QS.find(q=>q.id==='fell'))===2};
+  const vk=(R>=2||fl.life)?'vBad':(R===1||A>=3)?'vWarn':'vGood';
+  const order=[...ks.filter(k=>D[k].st==='ref'),...ks.filter(k=>D[k].st==='att')];
+  return {D,okN,assessed,R,A,vk,fl,order,ok:ks.filter(k=>D[k].st==='ok')};
+}
+const vcls=vk=>({vGood:'good',vWarn:'warn',vBad:'bad'}[vk]);
+const stcls=s=>({ok:'good',att:'warn',ref:'bad',na:'muted'}[s]);
+const sticon=s=>({ok:'ok',att:'alert',ref:'alert',na:'info'}[s]);
+const ageOk=()=>{const a=Number(S.age);return Number.isInteger(a)&&a>=60&&a<=110;};
+// ====== views ======
+function footerHtml(){
+  return `<div class="kt"><b>${esc(L(UI.kt))}</b></div>
+  <section class="card contact" id="contact" aria-labelledby="ct"><svg class="clogo" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+  <div class="stack" style="gap:8px;min-width:0"><h2 id="ct" style="margin:0">${esc(L(UI.contactT))}</h2>
+  <div class="cname">${esc(L(UI.center))}</div><p class="hint" style="margin:0">${esc(L(UI.builtBy))}</p>
+  <div class="crow">${ic('pin')}<span class="ck">${esc(L(UI.addrL))}</span><span class="cv">${esc(L(UI.addr))}</span><span></span></div>
+  <div class="crow">${ic('mail')}<span class="ck">${esc(L(UI.emailL))}</span><a class="cv" dir="ltr" style="text-align:start" href="mailto:${CONTACT.email}">${CONTACT.email}</a><button type="button" class="cp" data-act="copy" data-v="email">${esc(L(UI.copy))}</button></div>
+  <div class="crow">${ic('phone')}<span class="ck">${esc(L(UI.telL))}</span><a class="cv" dir="ltr" style="text-align:start" href="tel:${CONTACT.tel}">021-82883550</a><button type="button" class="cp" data-act="copy" data-v="tel">${esc(L(UI.copy))}</button></div>
+  </div></section><p class="fine">${esc(L(UI.disc))}</p>`;
+}
+function chrome(){
+  const d=document.documentElement;d.setAttribute('lang',S.lang);d.setAttribute('dir',LANGS[S.lang].dir);
+  d.style.setProperty('--fs',FS[S.fs]);
+  if(theme==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',theme);
+  $('#brandName').textContent=L(UI.brand);$('#brandSub').textContent=L(UI.center);document.title=L(UI.brand);
+  $('#sizeSeg').setAttribute('aria-label',L(UI.sizeL));
+  $('#sizeSeg').innerHTML=['A','A+','A++'].map((t,i)=>`<button type="button" data-act="fs" data-v="${i}" aria-pressed="${i===S.fs}" aria-label="${esc(L(UI.sizeL))} ${i+1}" dir="ltr">${t}</button>`).join('');
+  $('#langSeg').innerHTML=Object.keys(LANGS).map(k=>`<button type="button" data-act="lang" data-v="${k}" aria-pressed="${k===S.lang}" lang="${k}">${LANGS[k].n}</button>`).join('');
+  const isDark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+  $('#themeSeg').innerHTML=['light','dark'].map(k=>`<button type="button" data-act="theme" data-v="${k}" aria-pressed="${(k==='dark')===isDark}">${L(UI.theme[k])}</button>`).join('');
+  $('#foot').innerHTML=footerHtml();
+}
+const FROMQ={
+ words:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ ori:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ rec:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ chair:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ wt:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ app:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ see:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ hear:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ low:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ int:{fa:"برگرفته از: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران، ۲۰۲۰)",en:"Source: WHO ICOPE screening tool (Ma et al., 2020)",ar:"المصدر: أداة الفحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون، ٢٠٢٠)"},
+ walk:{fa:"برگرفته از: حوزهٔ تحرک در ICOPE (Ma و همکاران، ۲۰۲۰)؛ گویه را تیم برنامه تدوین کرده است",en:"Source: mobility domain of ICOPE (Ma et al., 2020); the item was written by the app team",ar:"المصدر: مجال الحركة في ICOPE (Ma وآخرون، ٢٠٢٠)؛ صاغ فريق التطبيق هذا البند"},
+ eye:{fa:"برگرفته از: گزارش جهانی بینایی WHO (۲۰۱۹)؛ گویه را تیم برنامه تدوین کرده است",en:"Source: WHO World report on vision (2019); the item was written by the app team",ar:"المصدر: تقرير منظمة الصحة العالمية العالمي عن البصر (٢٠١٩)؛ صاغ فريق التطبيق هذا البند"},
+ tv:{fa:"برگرفته از: گزارش جهانی شنوایی WHO (۲۰۲۱)؛ گویه را تیم برنامه تدوین کرده است",en:"Source: WHO World report on hearing (2021); the item was written by the app team",ar:"المصدر: تقرير منظمة الصحة العالمية العالمي عن السمع (٢٠٢١)؛ صاغ فريق التطبيق هذا البند"},
+ life:{fa:"برگرفته از: گویهٔ ۹ پرسشنامهٔ PHQ-9 (Kroenke و همکاران، ۲۰۰۱)، ساده‌شده",en:"Source: item 9 of the PHQ-9 (Kroenke et al., 2001), simplified",ar:"المصدر: البند ٩ من PHQ-9 (Kroenke وآخرون، ٢٠٠١)، مبسَّط"},
+ lone:{fa:"گویه را تیم برنامه تدوین کرده است و پرسشنامهٔ استاندارد نیست",en:"The item was written by the app team and is not a standard questionnaire",ar:"صاغ فريق التطبيق هذا البند وهو ليس استبياناً معيارياً"},
+ cont:{fa:"گویه را تیم برنامه تدوین کرده است و پرسشنامهٔ استاندارد نیست",en:"The item was written by the app team and is not a standard questionnaire",ar:"صاغ فريق التطبيق هذا البند وهو ليس استبياناً معيارياً"},
+ fell:{fa:"برگرفته از: سه پرسش کلیدی STEADI مرکز کنترل و پیشگیری بیماری‌های آمریکا (CDC)",en:"Source: the three key questions of CDC STEADI",ar:"المصدر: الأسئلة الرئيسية الثلاثة في STEADI من مراكز مكافحة الأمراض الأمريكية (CDC)"},
+ uns:{fa:"برگرفته از: سه پرسش کلیدی STEADI مرکز کنترل و پیشگیری بیماری‌های آمریکا (CDC)",en:"Source: the three key questions of CDC STEADI",ar:"المصدر: الأسئلة الرئيسية الثلاثة في STEADI من مراكز مكافحة الأمراض الأمريكية (CDC)"},
+ wor:{fa:"برگرفته از: سه پرسش کلیدی STEADI مرکز کنترل و پیشگیری بیماری‌های آمریکا (CDC)",en:"Source: the three key questions of CDC STEADI",ar:"المصدر: الأسئلة الرئيسية الثلاثة في STEADI من مراكز مكافحة الأمراض الأمريكية (CDC)"},
+ mod:{fa:"برگرفته از: راهنمای فعالیت بدنی سازمان جهانی بهداشت (۲۰۲۰)؛ گویه را تیم برنامه بر پایهٔ آن تدوین کرده است",en:"Source: WHO guidelines on physical activity (2020); the item was written by the app team from it",ar:"المصدر: إرشادات منظمة الصحة العالمية للنشاط البدني (٢٠٢٠)؛ صاغ فريق التطبيق هذا البند استناداً إليها"},
+ str:{fa:"برگرفته از: راهنمای فعالیت بدنی سازمان جهانی بهداشت (۲۰۲۰)؛ گویه را تیم برنامه بر پایهٔ آن تدوین کرده است",en:"Source: WHO guidelines on physical activity (2020); the item was written by the app team from it",ar:"المصدر: إرشادات منظمة الصحة العالمية للنشاط البدني (٢٠٢٠)؛ صاغ فريق التطبيق هذا البند استناداً إليها"},
+ sle:{fa:"برگرفته از: مدت خواب توصیه‌شدهٔ بنیاد ملی خواب آمریکا NSF (Hirshkowitz و همکاران، ۲۰۱۵)؛ گویه را تیم برنامه تدوین کرده است",en:"Source: National Sleep Foundation sleep durations (Hirshkowitz et al., 2015); the item was written by the app team",ar:"المصدر: مدد النوم الموصى بها من المؤسسة الوطنية للنوم NSF (Hirshkowitz وآخرون، ٢٠١٥)؛ صاغ فريق التطبيق هذا البند"},
+ meds:{fa:"برگرفته از: معیارهای بیرز ۲۰۲۳ انجمن سالمندشناسی آمریکا (AGS)؛ گویه را تیم برنامه تدوین کرده است",en:"Source: 2023 AGS Beers Criteria; the item was written by the app team",ar:"المصدر: معايير بيرز ٢٠٢٣ للجمعية الأمريكية لطب الشيخوخة (AGS)؛ صاغ فريق التطبيق هذا البند"},
+ meff:{fa:"برگرفته از: معیارهای بیرز ۲۰۲۳ انجمن سالمندشناسی آمریکا (AGS)؛ گویه را تیم برنامه تدوین کرده است",en:"Source: 2023 AGS Beers Criteria; the item was written by the app team",ar:"المصدر: معايير بيرز ٢٠٢٣ للجمعية الأمريكية لطب الشيخوخة (AGS)؛ صاغ فريق التطبيق هذا البند"}};
+const fromTxt=q=>{const o=FROMQ[q.id];return o?L(o):'';};
+const usedTxt=()=>L({fa:"ابزارها و منابع پرسش‌ها: غربالگری ICOPE سازمان جهانی بهداشت (Ma و همکاران ۲۰۲۰)، سه پرسش کلیدی CDC STEADI، راهنمای فعالیت بدنی WHO ۲۰۲۰، مدت خواب NSF ۲۰۱۵ و معیارهای بیرز ۲۰۲۳. گویه‌های تنهایی و ارتباط اجتماعی و چند گویهٔ تکمیلی را تیم برنامه تدوین کرده و پرسشنامهٔ استاندارد نیستند.",en:"Instruments and sources of the questions: WHO ICOPE screening (Ma et al. 2020), the CDC STEADI key questions, WHO 2020 physical-activity guidelines, NSF 2015 sleep durations and the 2023 Beers Criteria. The loneliness and social-contact items and a few supplementary items were written by the app team and are not standard questionnaires.",ar:"الأدوات ومصادر الأسئلة: فحص ICOPE لمنظمة الصحة العالمية (Ma وآخرون ٢٠٢٠)، والأسئلة الرئيسية في CDC STEADI، وإرشادات منظمة الصحة العالمية ٢٠٢٠ للنشاط البدني، ومدد النوم من NSF ٢٠١٥، ومعايير بيرز ٢٠٢٣. أما بنود الوحدة والتواصل الاجتماعي وبعض البنود التكميلية فصاغها فريق التطبيق وهي ليست استبيانات معيارية."});
+function introView(){
+  $('#app').innerHTML=`<section class="stack"><h1>${esc(L(UI.h1))}</h1><p class="lead">${esc(L(UI.lead))}</p>
+  <div class="notice">${ic('info')}<span>${esc(L(UI.notDx))}</span></div></section>
+  <section class="card stack"><div class="lbl" id="whol">${esc(L(UI.who))}</div>
+  <div class="grid2" role="group" aria-labelledby="whol">
+   <button type="button" class="choice" data-act="who" data-v="self" aria-pressed="${S.who==='self'}"><b>${ic('people')}${esc(L(UI.whoSelf))}</b></button>
+   <button type="button" class="choice" data-act="who" data-v="help" aria-pressed="${S.who==='help'}"><b>${ic('heart')}${esc(L(UI.whoHelp))}</b><span>${esc(L(UI.whoHelpNote))}</span></button></div>
+  <div class="field"><label for="age">${esc(L(UI.ageL))}</label><input id="age" type="number" inputmode="numeric" min="60" max="110" value="${esc(S.age)}" autocomplete="off"><div class="hint" id="ageHint">${esc(S.age!==''&&!ageOk()?L(UI.ageNote):L(UI.ageHint))}</div></div>
+  <label class="opt ${S.dxMem?'on':''}"><input type="checkbox" id="dxMem" ${S.dxMem?'checked':''}><span>${esc(L(UI.dxMem))}</span></label>
+  ${S.dxMem?`<div class="notice">${ic('info')}<span>${esc(L(UI.dxMemNote))}</span></div>`:''}
+  <div class="row"><button type="button" class="btn fwd" id="startBtn" data-act="start" ${ageOk()?'':'disabled'}>${esc(L(UI.start))}${ic('arrow')}</button></div></section>`;
+}
+function swText(){const ms=S.sw.ms,s=Math.floor(ms/1000),t=Math.floor(ms%1000/100);return fmt(s)+(S.lang!=='en'?'٫':'.')+fmt(t);}
+function qView(){
+  const q=QS[S.qi],last=S.qi===QS.length-1,pct=Math.round(100*S.qi/QS.length);
+  let body='';
+  if(q.type==='words'){
+    body=`<p class="hint" style="margin:0 0 6px">${esc(fromTxt(q))}</p><h2 id="qh" tabindex="-1">${esc(L(UI.words))}</h2><p>${esc(L(UI.wordsP))}</p><div class="words" dir="auto">${L(UI.wordsList).map(w=>`<b>${esc(w)}</b>`).join('')}</div>`;
+  }else{
+    body=`<div class="meta"><span class="chip">${ic(DOMS[q.dom].i)}${esc(L(DOMS[q.dom].n))}</span><span>${esc(fill(L(UI.qOf),{a:fmt(qNum(S.qi)),b:fmt(NQ)}))}</span></div>
+    <p class="hint" style="margin:8px 0 0">${esc(fromTxt(q))}</p>
+    <h2 id="qh" tabindex="-1" style="margin-top:12px">${esc(L(q.t))}</h2>`;
+    if(q.sw)body+=`<div class="notice">${ic('info')}<span>${esc(L(UI.swNote))}</span></div><div class="timer" id="swt" aria-live="off">${swText()}</div>
+      <div class="row" style="justify-content:center"><button type="button" class="btn gold" data-act="sw" data-v="${S.sw.run?'stop':'start'}" id="swBtn">${esc(L(S.sw.run?UI.swStop:UI.swStart))}</button><button type="button" class="btn ghost" data-act="sw" data-v="reset">${esc(L(UI.swReset))}</button></div>`;
+    body+=`<div class="opts" role="radiogroup" aria-labelledby="qh">${q.o.map((o,i)=>`<label class="opt ${S.ans[q.id]===i?'on':''}"><input type="radio" name="q" value="${i}" ${S.ans[q.id]===i?'checked':''}><span>${esc(L(o.t))}</span></label>`).join('')}</div>`;
+  }
+  $('#app').innerHTML=`<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+  <section class="card">${body}</section>
+  <div class="row between"><button type="button" class="btn ghost back" data-act="prev">${ic('arrow')}${esc(L(UI.prev))}</button>
+  <button type="button" class="btn fwd" id="nextBtn" data-act="next" ${answered(q)?'':'disabled'}>${esc(L(last?UI.finish:UI.next))}${ic('arrow')}</button></div>`;
+}
+function ringSvg(R){
+  const r=54,c=2*Math.PI*r,col=`var(--${vcls(R.vk)})`,f=R.assessed?R.okN/R.assessed:0;
+  return `<svg class="ring" viewBox="0 0 140 140" width="160" height="160" role="img" aria-label="${esc(fmt(R.okN))} / ${esc(fmt(R.assessed))}"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" transform="rotate(-90 70 70)"/><text x="70" y="74" text-anchor="middle" font-size="36" font-weight="800">${esc(fmt(R.okN))}</text><text x="70" y="98" text-anchor="middle" font-size="13" style="fill:var(--muted)">/ ${esc(fmt(R.assessed))}</text></svg>`;
+}
+const srcLinks=keys=>`<div class="src">${esc(L(UI.src))}: ${[...new Set(keys)].map(k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(SRC[k].t.split('.')[0].split(',')[0])} — ${esc(SRC[k].t.split(/\. /).slice(0,2).join('. ').slice(0,70))}…</a>${SRC[k].local?`<span class="loc">${esc(L(UI.local))}</span>`:''}`).join(' · ')}</div>`;
+const TMU_TXT=T('پژوهشی کیفی در دانشکده علوم پزشکی دانشگاه تربیت مدرس (۲۱ سالمند ساکن خانه و ۴ فرزند) شش جنبه از حمایت خانواده در مراقبت خانگی سالمند ایرانی را شناسایی کرده است، ازجمله «حمایت بر پایهٔ ترجیحات اجتماعی سالمند». یعنی بهتر است نوع حمایت با خواست خود سالمند هماهنگ شود.','A qualitative study from the Faculty of Medical Sciences, Tarbiat Modares University (21 home-living older adults and 4 of their children) identified six aspects of family support in home care of Iranian older people, including support based on the older person’s social preferences: support works best when matched to what the older person wants.');
+TMU_TXT.ar="شملت دراسة نوعية من كلية العلوم الطبية بجامعة تربية مدرس (٢١ مسناً يعيشون في منازلهم و٤ من أبنائهم) ستة جوانب لدعم الأسرة في الرعاية المنزلية لكبار السن الإيرانيين، منها الدعم القائم على التفضيلات الاجتماعية للمسن؛ أي أن الدعم يكون أفضل عندما يتوافق مع ما يريده المسن.";
+function resultView(){
+  const R=compute();window.__R=R;
+  const urg=[];
+  if(R.fl.life)urg.push(L(UI.urgLife));if(R.fl.wt)urg.push(L(UI.urgWt));if(R.fl.fall)urg.push(L(UI.urgFall));
+  const notes=[];if(S.dxMem)notes.push(L(UI.memNote));if(S.who==='help')notes.push(L(UI.helpNote));
+  const recs=R.order.map(k=>{const d=DOMS[k],r=REC[k],cls=R.D[k].st==='ref'?'bad':'warn';
+    return `<article class="rec ${cls}"><h3>${ic(d.i)}${esc(L(d.n))} <span class="verdict v-${cls}">${ic(sticon(R.D[k].st))}${esc(L(UI.st[R.D[k].st]))}</span></h3>
+    <ul>${L(r.imp).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    ${k==='soc'?`<p class="src" style="margin-top:8px"><span class="loc">${esc(L(UI.local))}</span> ${esc(L(TMU_TXT))}</p>`:''}
+    ${srcLinks(r.src)}</article>`;}).join('');
+  const keeps=R.ok.map(k=>`<li><b>${esc(L(DOMS[k].n))}:</b> ${esc(L(REC[k].keep))}</li>`).join('');
+  $('#app').innerHTML=`<section class="card"><div class="hero">${ringSvg(R)}<div><div class="lbl" style="color:var(--muted)">${esc(fill(L(UI.ringOf),{n:fmt(R.assessed)}))}</div>
+   <div class="verdict v-${vcls(R.vk)}" style="margin-block:8px">${ic(R.vk==='vGood'?'ok':'alert')}${esc(L(UI[R.vk]))}</div><p class="hint" style="margin:0">${esc(L(UI.vNote))}</p></div></div></section>
+  ${urg.map(t=>`<div class="notice" style="border-color:var(--bad)" role="alert">${ic('alert')}<span><b>${esc(L(UI.urgT))}:</b> ${esc(t)}</span></div>`).join('')}
+  ${notes.map(t=>`<div class="notice">${ic('info')}<span>${esc(t)}</span></div>`).join('')}
+  <section class="card stack"><h2 style="margin:0">${esc(L(UI.domsT))}</h2><p class="hint" style="margin:0">${esc(usedTxt())}</p><div class="doms">${Object.keys(DOMS).map(k=>{const s=R.D[k].st,c=stcls(s),pct=s==='na'?0:s==='ok'?100:s==='att'?60:25;
+   return `<div class="dom">${ic(DOMS[k].i)}<b>${esc(L(DOMS[k].n))}</b><span class="st v-${c==='muted'?'warn':c}" ${c==='muted'?'style="background:var(--line);color:var(--muted)"':''}>${ic(sticon(s))}${esc(L(UI.st[s]))}</span><div class="bar"><i style="width:${pct}%;background:var(--${c==='muted'?'line':c})"></i></div></div>`;}).join('')}</div></section>
+  ${recs?`<section class="card"><h2>${esc(L(UI.recT))}</h2>${recs}</section>`:''}
+  ${keeps?`<section class="card"><h2>${ic('ok')} ${esc(L(UI.keepT))}</h2><ul style="margin:0;padding-inline-start:22px">${keeps}</ul></section>`:''}
+  <section class="card stack"><div id="pdfMsg" aria-live="polite" class="hint"></div><div class="row"><button type="button" class="btn gold" id="pdfBtn" data-act="pdf">${ic('dl')}${esc(L(UI.pdf))}</button><button type="button" class="btn ghost" data-act="again">${ic('redo')}${esc(L(UI.again))}</button></div></section>
+  <details><summary>${ic('info')}&nbsp;${esc(L(UI.methodT))}</summary><p style="margin-top:12px">${esc(L(UI.methodP))}</p><p>${esc(L(UI.limits))}</p>
+   <h3 style="margin-top:10px">${esc(L(UI.src))}</h3><ol class="src" style="padding-inline-start:22px">${Object.keys(SRC).map(k=>`<li><span dir="ltr">${esc(SRC[k].t)}</span> <a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(SRC[k].u)}</a>${SRC[k].local?` <span class="loc">${esc(L(UI.local))}</span> <i>${esc(L(UI.localNote))}</i>`:''}</li>`).join('')}</ol></details>`;
+}
+function render(){chrome();if(S.step==='intro')introView();else if(S.step==='q')qView();else resultView();}
+// ====== PDF ======
+function makePdf(jpegs,wpx,hpx,title,lang){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length;};
+  const obj=(n,head,stream)=>{offs[n]=len;push(n+' 0 obj\n'+head+'\n');if(stream){push('stream\n');push(stream);push('\nendstream\n');}push('endobj\n');};
+  const N=jpegs.length;
+  push('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R /Lang ('+lang+') >>');
+  obj(2,'<< /Type /Pages /Kids ['+jpegs.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+N+' >>');
+  jpegs.forEach((j,i)=>{const pg=3+3*i,ct=pg+1,im=pg+2,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(pg,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+ct+' 0 R >>');
+    obj(ct,'<< /Length '+cs.length+' >>',enc.encode(cs));
+    obj(im,'<< /Type /XObject /Subtype /Image /Width '+wpx+' /Height '+hpx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.length+' >>',j);});
+  const hex=t=>'FEFF'+[...t].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+  obj(3+3*N,'<< /Title <'+hex(title)+'> >>');const total=4+3*N,xr=len;
+  push('xref\n0 '+total+'\n0000000000 65535 f \n');
+  for(let n=1;n<total;n++)push(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  push('trailer\n<< /Size '+total+' /Root 1 0 R /Info '+(3+3*N)+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  const out=new Uint8Array(len);let p=0;for(const u of parts){out.set(u,p);p+=u.length;}
+  return out.buffer;
+}
+async function buildPdf(){
+  const R=window.__R||compute(),rtl=LANGS[S.lang].dir==='rtl',W=1240,H=1754,M=90,F='Vazirmatn, Tahoma, sans-serif';
+  await Promise.all(['400','700','800'].map(w=>document.fonts.load(`${w} 24px Vazirmatn`,'ابجد abc 123')));
+  const pages=[];let cv,ctx,y;
+  const newPage=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;ctx=cv.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);pages.push(cv);y=M;};
+  const col={ok:'#1C7437',att:'#8F5600',ref:'#B3261E',na:'#4D6252'};
+  function text(str,o={}){
+    const size=o.size||26,weight=o.weight||400,color=o.color||'#13261A',r=o.rtl===undefined?rtl:o.rtl,lh=size*1.65,ind=o.indent||0;
+    ctx.font=`${weight} ${size}px ${F}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';
+    const maxW=W-2*M-ind,x=r?W-M-ind:M+ind,lines=[];let cur='';
+    for(const word of String(str).split(' ')){let w=word;
+      while(ctx.measureText(w).width>maxW){let i=w.length;while(i>1&&ctx.measureText(w.slice(0,i)).width>maxW)i--;if(cur){lines.push(cur);cur='';}lines.push(w.slice(0,i));w=w.slice(i);}
+      const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}
+    if(cur)lines.push(cur);
+    for(const ln of lines){if(y+lh>H-M){newPage();ctx.font=`${weight} ${size}px ${F}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';}
+      ctx.fillText(ln,x,y+size);y+=lh;}
+    y+=o.gap||0;
+  }
+  newPage();
+  try{
+    const raw=document.getElementById('emblem').innerHTML.replace(/var\(--logo-g\)/g,'#1E6332').replace(/var\(--logo-y\)/g,'#C2921C');
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 195 215 170" width="430" height="340">${raw}</svg>`;
+    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+    ctx.drawImage(img,rtl?W-M-150:M,y,150,119);y+=134;
+  }catch(e){}
+  text(L(UI.center),{size:24,weight:700,color:'#C2921C',gap:4});
+  ctx.fillStyle='#C2921C';ctx.fillRect(M,y,W-2*M,3);y+=20;
+  text(L(UI.brand),{size:46,weight:800,color:'#A35A00',gap:4});
+  text(new Date().toLocaleDateString(LANGS[S.lang].loc,{year:'numeric',month:'long',day:'numeric'})+' · '+L(S.who==='help'?UI.whoHelp:UI.whoSelf)+' · '+L(UI.ageL)+': '+fmt(Number(S.age)),{size:22,color:'#4D6252',gap:20});
+  text(fill(L(UI.ringOf),{n:fmt(R.assessed)}),{size:24,color:'#4D6252'});
+  text(`${fmt(R.okN)} / ${fmt(R.assessed)}`,{size:78,weight:800,color:col[R.vk==='vGood'?'ok':R.vk==='vWarn'?'att':'ref']});
+  text(L(UI[R.vk]),{size:32,weight:700,color:col[R.vk==='vGood'?'ok':R.vk==='vWarn'?'att':'ref'],gap:4});
+  text(L(UI.vNote),{size:21,color:'#4D6252',gap:16});
+  if(R.fl.life)text('! '+L(UI.urgLife),{size:22,weight:700,color:'#B3261E',gap:8});
+  if(R.fl.wt)text('! '+L(UI.urgWt),{size:22,weight:700,color:'#B3261E',gap:8});
+  if(R.fl.fall)text('! '+L(UI.urgFall),{size:22,weight:700,color:'#B3261E',gap:8});
+  text(L(UI.domsT),{size:32,weight:800,gap:6});text(usedTxt(),{size:19,color:'#4D6252',gap:10});
+  for(const k of Object.keys(DOMS)){const s=R.D[k].st;
+    if(y+60>H-M)newPage();
+    ctx.font=`700 25px ${F}`;ctx.fillStyle='#13261A';ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left';ctx.fillText(L(DOMS[k].n),rtl?W-M:M,y+25);
+    ctx.fillStyle=col[s];ctx.textAlign=rtl?'left':'right';ctx.fillText(L(UI.st[s]),rtl?M:W-M,y+25);y+=48;}
+  y+=14;text(L(UI.recT),{size:32,weight:800,gap:8});
+  for(const k of R.order){
+    text(`${L(DOMS[k].n)} — ${L(UI.st[R.D[k].st])}`,{size:27,weight:800,color:col[R.D[k].st]});
+    for(const t of L(REC[k].imp))text('• '+t,{size:23,gap:4});
+    if(k==='soc')text(L(UI.local)+': '+L(TMU_TXT),{size:20,color:'#7C5A0B',gap:4});
+    for(const s of new Set(REC[k].src)){text(SRC[s].t,{size:17,color:'#4D6252',rtl:false});text(SRC[s].u,{size:17,color:'#A35A00',rtl:false,gap:4});}
+    y+=10;}
+  y+=10;text(L(UI.methodT),{size:28,weight:800});text(L(UI.methodP),{size:20,color:'#4D6252',gap:6});text(L(UI.limits),{size:20,color:'#4D6252',gap:10});
+  text(L(UI.disc),{size:21,weight:700,gap:18});
+  text(L(UI.kt),{size:21,weight:700,color:'#A35A00',gap:10});
+  text(L(UI.contactT),{size:28,weight:800,color:'#A35A00'});
+  text(L(UI.center),{size:23,weight:700});text(L(UI.builtBy),{size:20,color:'#4D6252'});
+  text(`${L(UI.addrL)}: ${L(UI.addr)}`,{size:21});
+  text(`${L(UI.emailL)}: ${CONTACT.email}`,{size:21,rtl:false});text(`${L(UI.telL)}: ${CONTACT.tel}`,{size:21,rtl:false});
+  window.__pages=pages;
+  const jpegs=pages.map(c=>{const b=atob(c.toDataURL('image/jpeg',0.9).split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;});
+  return makePdf(jpegs,W,H,L(UI.brand),S.lang);
+}
+function reportText(){
+  const R=window.__R||compute(),o=[L(UI.brand)+' · '+L(UI.center),fmt(R.okN)+' / '+fmt(R.assessed)+' — '+L(UI[R.vk])];
+  for(const k of Object.keys(DOMS))o.push('- '+L(DOMS[k].n)+': '+L(UI.st[R.D[k].st]));
+  o.push('');for(const k of R.order){o.push(L(DOMS[k].n));L(REC[k].imp).forEach(t=>o.push('• '+t));[...new Set(REC[k].src)].forEach(x=>o.push('  '+SRC[x].t+' — '+SRC[x].u));o.push('');}
+  o.push(L(UI.disc));return o.join('\n');
+}
+function showFallback(msg){
+  const imgs=(window.__pages||[]).map((c,i)=>'<img alt="'+esc(L(UI.brand))+' '+(i+1)+'" src="'+c.toDataURL('image/jpeg',0.85)+'" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px">').join('');
+  msg.innerHTML='<div class="notice">'+ic('info')+'<span>'+esc(L(UI.dlFallback))+'</span></div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost" data-act="copyreport">'+esc(L(UI.copyReport))+'</button></div>'
+   +'<textarea id="rtext" readonly rows="6" dir="auto" style="width:100%;margin-top:10px;font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px">'+esc(reportText())+'</textarea>'+imgs;
+}
+async function doPdf(){
+  const msg=$('#pdfMsg'),btn=$('#pdfBtn');btn.disabled=true;msg.textContent=L(UI.pdfBusy);
+  try{
+    const dl=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);
+    const buf=await buildPdf(),name='healthy-ageing-report-'+new Date().toISOString().slice(0,10)+'.pdf';
+    if(!dl&&!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='';return;}
+    if(dl){try{await dl.save({filename:name,data:buf});msg.textContent='';return;}catch(e){if(e&&e.code==='declined'){msg.textContent='';return;}}}
+    showFallback(msg);
+  }catch(e){msg.textContent=L(UI.pdfFail)+' ['+String((e&&(e.code||e.message))||e).slice(0,70)+']';}
+  finally{btn.disabled=false;}
+}
+// ====== events ======
+function swStop(){clearInterval(S.sw.id);S.sw.run=false;}
+function go(step){swStop();S.step=step;render();try{window.scrollTo(0,0);}catch(e){}const h=$('#qh');if(h)h.focus({preventScroll:true});}
+const save=(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==='lang'){S.lang=v;save('ha_lang',v);render();}
+  else if(a==='theme'){theme=v;save('ha_theme',v);render();}
+  else if(a==='fs'){S.fs=Number(v);save('ha_fs',v);render();}
+  else if(a==='who'){S.who=v;render();}
+  else if(a==='start'){S.qi=0;go('q');}
+  else if(a==='prev'){if(S.qi===0)go('intro');else{S.qi--;go('q');}}
+  else if(a==='next'){if(S.qi===QS.length-1)go('result');else{S.qi++;go('q');}}
+  else if(a==='again'){S.ans={};S.qi=0;S.sw={run:false,ms:0,t0:0,id:0};go('intro');}
+  else if(a==='sw'){
+    if(v==='start'){S.sw.run=true;S.sw.t0=performance.now()-S.sw.ms;S.sw.id=setInterval(()=>{S.sw.ms=performance.now()-S.sw.t0;const t=$('#swt');if(t)t.textContent=swText();},100);}
+    else if(v==='stop'){S.sw.ms=performance.now()-S.sw.t0;swStop();}
+    else{swStop();S.sw.ms=0;}
+    render();
+  }
+  else if(a==='pdf')doPdf();
+  else if(a==='copyreport'){Promise.resolve().then(()=>navigator.clipboard.writeText(reportText())).then(()=>{b.textContent=L(UI.copied);}).catch(()=>{const t=$('#rtext');if(t){t.focus();t.select();}});}
+  else if(a==='copy'){const txt=CONTACT[v];Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>{b.textContent=L(UI.copy);},1500);}).catch(()=>{});}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='q'){const q=QS[S.qi];S.ans[q.id]=Number(t.value);document.querySelectorAll('.opt').forEach(l=>l.classList.toggle('on',l.contains(t)));$('#nextBtn').disabled=false;}
+  else if(t.id==='dxMem'){S.dxMem=t.checked;render();}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='age'){S.age=t.value;$('#startBtn').disabled=!ageOk();$('#ageHint').textContent=(S.age!==''&&!ageOk())?L(UI.ageNote):L(UI.ageHint);}
+});
+try{const l=localStorage.getItem('ha_lang');if(l&&LANGS[l])S.lang=l;const f=Number(localStorage.getItem('ha_fs'));if(f>=0&&f<3)S.fs=f;const th=localStorage.getItem('ha_theme');if(th==='light'||th==='dark')theme=th;}catch(_){}
+render();
+
+</script>
+
+<script src="../assets/bridge.js" data-tool="ageing"></script>
+</body></html>
