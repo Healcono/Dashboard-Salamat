@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1D6FB8">
+<title>ریسک دیابت</title>
+<style>
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:100 900;font-display:swap;src:url(../assets/fonts/vazirmatn-var.woff2) format('woff2')}
+/* Identity: logo green + gold stay fixed (header, footer, emblem). Accent of THIS app = diabetes blue. */
+:root{
+  color-scheme:light;
+  --bg:#F3F7FB; --surface:#FFFFFF; --ink:#10202F; --muted:#566B7C; --line:#D9E3EC;
+  --brand:#1E6332; --gold:#C2921C; --gold-soft:#F8EFD6;
+  --accent:#1D6FB8; --accent-soft:#EAF3FC; --on-accent:#FFFFFF;
+  --r0:#2B7A3D; --r1:#5E7007; --r2:#9C5C00; --r3:#B53A08; --r4:#B3261E;
+  --r0s:#E1F1E5; --r1s:#EEF2D3; --r2s:#FBEBD0; --r3s:#FBE1D5; --r4s:#FBE4E1; --onc:#FFFFFF;
+  --font:'BNazanin','B Nazanin',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0D1620; --surface:#132231; --ink:#E6EEF6; --muted:#93A9BC; --line:#223548;
+  --brand:#5DBB78; --gold:#E2B54B; --gold-soft:#3A2F12;
+  --accent:#5BA8E8; --accent-soft:#14304A; --on-accent:#071B2E;
+  --r0:#6CCB86; --r1:#B5CC4A; --r2:#E3A945; --r3:#F08A5D; --r4:#EE7F72;
+  --r0s:#163523; --r1s:#2B3312; --r2s:#3A2E12; --r3s:#3E2418; --r4s:#3E1D19; --onc:#0D1620}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0D1620; --surface:#132231; --ink:#E6EEF6; --muted:#93A9BC; --line:#223548;
+  --brand:#5DBB78; --gold:#E2B54B; --gold-soft:#3A2F12;
+  --accent:#5BA8E8; --accent-soft:#14304A; --on-accent:#071B2E;
+  --r0:#6CCB86; --r1:#B5CC4A; --r2:#E3A945; --r3:#F08A5D; --r4:#EE7F72;
+  --r0s:#163523; --r1s:#2B3312; --r2s:#3A2E12; --r3s:#3E2418; --r4s:#3E1D19; --onc:#0D1620}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.75;font-synthesis:none;
+  padding-block:env(safe-area-inset-top,0px) 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+[hidden]{display:none!important}
+button,input,select,textarea,summary,a{font-family:var(--font)}
+.wrap{max-width:760px;margin-inline:auto}
+.ico{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 12px;border-bottom:2px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.emb{width:54px;height:43px;flex:none}
+.bn{font-weight:800;font-size:19px;line-height:1.3;color:var(--brand)}
+.bs{font-size:12.5px;color:var(--muted);line-height:1.4}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{all:unset;cursor:pointer;padding:5px 12px;font-size:13px;font-weight:500;color:var(--muted);min-width:40px;text-align:center}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.seg.big button{padding:9px 22px;font-size:14.5px;min-width:76px}
+.seg button:focus-visible,.btn:focus-visible,.opt:focus-within,input:focus-visible,.cp:focus-visible,.mode:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-top:18px}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.45;margin:6px 0 6px;font-weight:800;text-wrap:balance;color:var(--accent)}
+h2{font-size:19px;line-height:1.5;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h3{font-size:16px;margin:0;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+p{margin:0 0 10px}
+.lead{color:var(--muted);max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+label,.lbl{font-weight:700;font-size:14px}
+input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.hint{font-size:12.5px;color:var(--muted)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:11px;font-weight:700;background:var(--accent);color:var(--on-accent);text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+[dir=ltr] .btn.back .ico,[dir=rtl] .btn.fwd .ico{transform:scaleX(-1)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 12px;border-radius:99px;font-size:12.5px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;cursor:pointer;background:var(--bg);min-width:0}
+.opt input{accent-color:var(--accent);width:18px;height:18px;flex:none;margin:0}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.src{font-size:12px;color:var(--muted)}
+.src a{color:var(--accent)}
+.notice{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;font-size:13.5px;background:var(--gold-soft);color:var(--ink);border:1px solid var(--line)}
+.notice .ico{color:var(--gold);margin-top:3px}
+.notice.alert{background:var(--r4s);border-color:var(--r4)}
+.notice.alert .ico{color:var(--r4)}
+/* result */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+@media (max-width:520px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring text{font-family:var(--font);fill:var(--ink)}
+.verdict{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:800;font-size:14.5px;background:var(--cs);color:var(--c)}
+.scale{position:relative;padding-top:18px}
+.bands{display:flex;gap:3px;height:30px}
+.band{border-radius:6px;background:var(--cs);color:var(--c);border:1.5px solid var(--c);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;min-width:0}
+.band.on{background:var(--c);color:var(--onc)}
+.mk{position:absolute;top:0;width:0;height:0;border-inline:7px solid transparent;border-top:11px solid var(--ink);transform:translateX(-50%)}
+[dir=rtl] .mk{transform:translateX(50%)}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.lg{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 10px;align-items:baseline;font-size:13.5px;padding:4px 8px;border-radius:8px}
+.lg i{width:12px;height:12px;border-radius:4px;background:var(--c);align-self:center}
+.lg.on{background:var(--cs);font-weight:700}
+.lg.on span{color:var(--ink)}
+.dims{display:flex;flex-direction:column;gap:12px}
+.dim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.dn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.dn .ico{color:var(--accent)}
+.dim .bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.dim .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.dim.fixed .bar i{background:var(--muted)}
+.dim .n{font-variant-numeric:tabular-nums;font-weight:800;text-align:end}
+.tag{font-size:11.5px;font-weight:700;padding:0 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.m{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.rec{border-inline-start:4px solid var(--accent);padding:4px 14px;margin-block:10px}
+.rec h3 .ico{color:var(--accent)}
+.rec ul{margin:6px 0 0;padding-inline-start:20px}
+.rec li{margin-bottom:4px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--surface)}
+summary{cursor:pointer;font-weight:700}
+footer{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border-top:3px solid var(--gold)}
+@media (max-width:520px){.contact{grid-template-columns:1fr}}
+.clogo{width:96px;height:76px}
+.cname{font-weight:800;color:var(--brand);font-size:16px}
+.crow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.crow .ico{color:var(--gold);align-self:center}
+.ck{color:var(--muted);font-size:13px}
+.cv{min-width:0;overflow-wrap:anywhere}
+.cp{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:1px 10px}
+.fine{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  body{background:#fff;padding:0}
+  .tools,.btns,#pdfMsg,.no-print{display:none!important}
+  .card,details{break-inside:avoid;border-color:#bbb}
+  .band.on{background:var(--c)!important;color:var(--onc)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="emblem" viewBox="314 195 215 170">
+<path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="var(--brand)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00108691 0.00149296 L -18.488388 0.552944 L -20.377402 2.743105 L -23.84646 -14.046822 L -29.583898 16.271257 L -33.240684 -0.815906 L -36.252155 3.646546 L -37.257282 0.552944 L -51.403372 0.552944 " transform="matrix(0.998785, 0, 0, -0.998785, 446.547961, 301.149929)"/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 435.710938 346.667969 C 435.710938 346.667969 456.058594 327.109375 505.84375 330.664062 L 500.3125 308.539062 C 500.3125 308.539062 503.277344 308.539062 505.84375 309.328125 L 515.921875 339.554688 C 515.921875 339.554688 482.335938 326.714844 435.710938 346.667969 M 508.28125 305.074219 C 505.21875 303.289062 498.582031 302.648438 498.582031 302.648438 L 497.046875 294.609375 C 463.347656 295.375 453.644531 311.203125 453.644531 311.203125 C 472.257812 298.265625 494.238281 299.96875 494.238281 299.96875 L 500.878906 325.246094 C 431.429688 324.480469 421.730469 358.691406 421.730469 358.691406 C 465.132812 328.820312 524.367188 346.691406 524.367188 346.691406 Z M 508.28125 305.074219 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 327.539062 339.554688 L 337.613281 309.328125 C 340.179688 308.539062 343.144531 308.539062 343.144531 308.539062 L 337.613281 330.667969 C 387.398438 327.109375 407.75 346.667969 407.75 346.667969 C 361.125 326.714844 327.539062 339.554688 327.539062 339.554688 M 319.089844 346.691406 C 319.089844 346.691406 378.324219 328.820312 421.730469 358.691406 C 421.730469 358.691406 412.027344 324.480469 342.578125 325.246094 L 349.21875 299.96875 C 349.21875 299.96875 371.199219 298.265625 389.8125 311.203125 C 389.8125 311.203125 380.113281 295.375 346.410156 294.609375 L 344.878906 302.648438 C 344.878906 302.648438 338.238281 303.289062 335.175781 305.074219 Z M 319.089844 346.691406 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 430.136719 336.988281 C 430.136719 336.988281 441.75 317.867188 459.816406 315.472656 C 459.816406 315.472656 443.59375 323.582031 430.136719 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 474.929688 317.867188 C 474.929688 317.867188 444.515625 319.34375 422.582031 351.234375 C 422.582031 351.234375 445.253906 325.609375 474.929688 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 413.320312 336.988281 C 413.320312 336.988281 401.707031 317.867188 383.640625 315.472656 C 383.640625 315.472656 399.863281 323.582031 413.320312 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 368.527344 317.867188 C 368.527344 317.867188 398.941406 319.34375 420.878906 351.234375 C 420.878906 351.234375 398.203125 325.609375 368.527344 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--gold)" fill-opacity="1" d="M 421.730469 212.03125 C 462.835938 212.03125 496.511719 242.6875 499.683594 281.632812 C 499.847656 279.648438 499.953125 277.648438 499.953125 275.621094 C 499.953125 233.863281 464.929688 200.011719 421.730469 200.011719 C 378.527344 200.011719 343.503906 233.863281 343.503906 275.621094 C 343.503906 277.648438 343.609375 279.648438 343.773438 281.632812 C 346.945312 242.6875 380.621094 212.03125 421.730469 212.03125 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 446.679688 271.289062 C 433.863281 260.496094 420.875 271.289062 420.875 271.289062 C 420.875 271.289062 407.890625 260.496094 395.074219 271.289062 C 382.253906 282.082031 390.351562 302.152344 390.351562 302.152344 C 390.351562 302.152344 394.902344 316.960938 414.804688 327.605469 C 414.804688 327.605469 392.878906 308.394531 393.050781 289.167969 C 393.21875 269.941406 412.277344 266.734375 420.875 277.53125 C 429.476562 266.734375 448.535156 269.941406 448.703125 289.167969 C 448.875 308.394531 426.949219 327.605469 426.949219 327.605469 C 446.851562 316.960938 451.402344 302.152344 451.402344 302.152344 C 451.402344 302.152344 459.5 282.082031 446.679688 271.289062 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 420.878906 267.542969 C 420.878906 267.542969 416.117188 253.9375 410.941406 251.160156 L 407.875 254.523438 C 407.875 254.523438 417.199219 259.28125 420.878906 267.542969 "/>
+<path fill-rule="nonzero" fill="var(--brand)" fill-opacity="1" d="M 443.152344 243.019531 C 443.152344 243.019531 419.882812 239.566406 420.878906 262.765625 C 420.878906 262.765625 441.042969 267.367188 443.152344 243.019531 "/>
+</symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-act" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+
+<symbol id="i-age" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-bmi" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 9.5a4 4 0 0 1 8 0M12 9.5l2.2-2.4"/></symbol>
+<symbol id="i-wc" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/></symbol>
+<symbol id="i-fv" viewBox="0 0 24 24"><path d="M12 7.5c-1.5-1.6-5-1.6-6.5 1.4-1.5 3 0 8 2.5 10.5 1.5 1.5 3 .6 4 .6s2.5.9 4-.6c2.5-2.5 4-7.5 2.5-10.5-1.5-3-5-3-6.5-1.4z"/><path d="M12 7.5c0-2 1-3.6 3-4.5"/></symbol>
+<symbol id="i-bp" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M7 12h3l1.5-3 2 5 1.5-2H17"/></symbol>
+<symbol id="i-glu" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-fam" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6M15 14.5c3 0 6 1.5 6 5.5"/></symbol>
+<symbol id="i-sym" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4zM12 10v4.5M12 17.5h.01"/></symbol>
+<symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M8 15h8"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></symbol>
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="emb" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+      <div><div class="bn" id="brandName"></div><div class="bs" id="brandSub"></div></div>
+    </div>
+    <div class="tools">
+      <a href="../index.html" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" style="display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);text-decoration:none"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg></a>
+      <div class="seg" id="langSeg" role="group" aria-label="Language"></div>
+      <div class="seg" id="themeSeg" role="group" aria-label="Theme"></div>
+    </div>
+  </header>
+  <main id="app" class="stack"></main>
+  <footer id="foot"></footer>
+</div>
+<noscript><p style="padding:20px">JavaScript is required / فعال بودن جاوااسکریپت لازم است.</p></noscript>
+<script>
+// =====================================================================
+// FINDRISC (Finnish Diabetes Risk Score) - Lindstrom & Tuomilehto, Diabetes Care 2003;26:725-31
+// Scoring table verified against the CTFPHC republication (2026-10-29). All processing is local.
+// =====================================================================
+const LANGS={fa:{n:'فارسی',dir:'rtl',loc:'fa-IR'},en:{n:'EN',dir:'ltr',loc:'en-US'},ar:{n:'العربية',dir:'rtl',loc:'ar-EG'}};
+let S={lang:'fa',step:'intro',qi:0,age:'',sex:'',diab:null,preg:null,ans:{}};
+let theme='auto';
+try{const l=localStorage.getItem('dm_lang');if(l&&LANGS[l])S.lang=l;const th=localStorage.getItem('dm_theme');if(th)theme=th;}catch(e){}
+const T=(fa,en,ar)=>({fa,en,ar});
+const O=(v,fa,en,ar)=>({v,t:{fa,en,ar}});
+// Digits: strings are written with ASCII digits and converted to Persian/Arabic-Indic at render time.
+// A digit directly after a Latin letter (HbA1c) is left alone.
+const loc=s=>{if(S.lang==='en')return s;const f=new Intl.NumberFormat(LANGS[S.lang].loc,{useGrouping:false});
+  return s.replace(/(\d)\.(\d)/g,'$1٫$2').replace(/[A-Za-z]\d|\d/g,m=>m.length===2?m:f.format(+m));};
+const L=o=>loc(o[S.lang]);
+const LA=o=>o[S.lang].map(loc);
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const F=(o,v)=>loc(fill(o[S.lang],v));
+const fmt=(n,d=0)=>new Intl.NumberFormat(LANGS[S.lang].loc,{maximumFractionDigits:d,useGrouping:false}).format(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const app=()=>$('#app');
+const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const CONTACT={email:'hhlrctmu@gmail.com',tel:'02182883550'};
+const ACCESSED='2026-10-29';
+
+const UI={
+brand:T('ریسک دیابت','Diabetes risk','خطر السكري'),
+tagline:T('ارزیابی ریسک دیابت نوع 2 (FINDRISC)','Type 2 diabetes risk assessment (FINDRISC)','تقييم خطر السكري من النوع 2 (FINDRISC)'),
+center:T('مرکز پژوهشی سلامت و سبک زندگی','Health and Lifestyle Research Center','مركز أبحاث الصحة ونمط الحياة'),
+contactT:T('ارتباط با ما','Contact us','اتصل بنا'),
+builtBy:T('این اپ توسط گروه پژوهشی سبک زندگی سالم مرکز پژوهشی سلامت و سبک زندگی ساخته شده است.','This app was built by the Healthy Lifestyle research group of the Health and Lifestyle Research Center.','أعدّ هذا التطبيق فريق أبحاث نمط الحياة الصحي في مركز أبحاث الصحة ونمط الحياة.'),
+addrL:T('نشانی','Address','العنوان'),
+addr:T('دانشکده علوم پزشکی، دانشگاه تربیت مدرس','Faculty of Medical Sciences, Tarbiat Modares University','كلية العلوم الطبية، جامعة تربية مدرس'),
+emailL:T('ایمیل','Email','البريد'),telL:T('تلفن','Phone','الهاتف'),
+copy:T('کپی','Copy','نسخ'),copied:T('کپی شد','Copied','تم النسخ'),
+disc:T('این ابزار آموزشی و غربالگری است، نه تشخیص دیابت و نه جایگزین مشاوره پزشکی. تشخیص دیابت فقط با آزمایش خون و توسط پزشک انجام می‌شود.','This is an educational screening tool. It is not a diagnosis of diabetes and not a substitute for medical advice. Diabetes is diagnosed only by blood tests and by a doctor.','هذه أداة تثقيفية للفحص، وليست تشخيصاً للسكري ولا بديلاً عن الاستشارة الطبية. لا يُشخَّص السكري إلا بفحوص الدم وعلى يد الطبيب.'),
+h1:T('ریسک ابتلا به دیابت نوع 2 در 10 سال آینده چقدر است؟','How likely are you to develop type 2 diabetes in the next 10 years?','ما احتمال إصابتك بالسكري من النوع 2 خلال 10 سنوات؟'),
+lead:T('پرسشنامه کوتاه فنلاندی FINDRISC (8 بخش، حدود 2 دقیقه، بدون آزمایش خون). نتیجه شامل امتیاز از 26، سطح ریسک، سهم هر عامل، میزان کاهش ممکن با اصلاح سبک زندگی و زمان پیشنهادی آزمایش قند همراه با منبع علمی است. پاسخ‌ها فقط در مرورگر شما پردازش می‌شوند و ذخیره نمی‌شوند.',
+ 'The short Finnish FINDRISC questionnaire (8 items, about 2 minutes, no blood test). You get a score out of 26, your risk level, each factor contribution, how much lifestyle change could lower it, and when to consider a fasting glucose test, with scientific sources. Answers are processed only in your browser and are not stored.',
+ 'استبيان FINDRISC الفنلندي القصير (8 بنود، نحو دقيقتين، دون فحص دم). تحصل على درجة من 26 ومستوى الخطر ومساهمة كل عامل وأقصى انخفاض ممكن بتعديل نمط الحياة والوقت المقترح لفحص سكر الدم مع المصادر العلمية. تُعالَج الإجابات في متصفحك فقط ولا تُحفظ.'),
+gateT:T('پیش از شروع','Before you start','قبل البدء'),
+diabQ:T('آیا پزشک تاکنون به شما گفته است که دیابت دارید؟','Has a doctor ever told you that you have diabetes?','هل أخبرك الطبيب من قبل أنك مصاب بالسكري؟'),
+pregQ:T('آیا اکنون باردار هستید؟','Are you currently pregnant?','هل أنتِ حامل حالياً؟'),
+yes:T('بله','Yes','نعم'),no:T('خیر','No','لا'),
+age:T('سن (سال)','Age (years)','العمر (بالسنوات)'),
+sexQ:T('جنسیت زیستی (برای آستانه دور کمر)','Sex (for waist thresholds)','الجنس (لعتبات محيط الخصر)'),
+male:T('مرد','Male','ذكر'),female:T('زن','Female','أنثى'),
+ageNote:T('این ابزار برای بزرگسالان 18 تا 100 ساله طراحی شده است.','This tool is designed for adults aged 18 to 100.','صُممت هذه الأداة للبالغين من 18 إلى 100 عام.'),
+begin:T('شروع','Start','ابدأ'),next:T('بعدی','Next','التالي'),back:T('قبلی','Back','السابق'),finish:T('مشاهده نتیجه','See my result','عرض النتيجة'),
+qOf:T('سؤال {a} از {b}','Question {a} of {b}','السؤال {a} من {b}'),
+cm:T('سانتی‌متر','cm','سم'),kg:T('کیلوگرم','kg','كغ'),
+rangeErr:T('عدد معتبر وارد کنید ({a} تا {b})','Enter a valid number ({a} to {b})','أدخل رقماً صحيحاً ({a} إلى {b})'),
+// self-care (known diabetes)
+scT:T('شما دیابت شناخته‌شده دارید','You have known diabetes','لديك سكري معروف'),
+scP:T('FINDRISC برای تخمین ریسک افراد بدون دیابت شناخته‌شده است و برای شما محاسبه نمی‌شود. چند نکته عمومی:','FINDRISC estimates risk in people without known diabetes, so no score is calculated for you. Some general points:','يقدّر FINDRISC الخطر لدى من ليس لديهم سكري معروف، لذلك لا تُحسب لك درجة. بعض النقاط العامة:'),
+sc:{fa:['برنامه درمانی و پیگیری‌های دوره‌ای را با پزشک خود ادامه دهید و دارو را بدون نظر پزشک قطع یا کم و زیاد نکنید.','سازمان جهانی بهداشت تأکید می‌کند که تشخیص زودهنگام و پیگیری با آزمایش خون و چکاپ منظم نزد پزشک مهم است.','پایه سبک زندگی سالم برای همه: دست‌کم 150 دقیقه فعالیت بدنی با شدت متوسط در هفته، رژیم سالم با محدود کردن قند و چربی اشباع، و پرهیز از دخانیات. برنامه اختصاصی را با پزشک یا متخصص تغذیه تنظیم کنید.','اگر تشنگی شدید، ادرار بسیار زیاد، تاری دید، کاهش وزن بی‌دلیل یا خستگی شدید دارید، با پزشک تماس بگیرید. در صورت استفراغ، تنفس تند یا گیجی فوراً به اورژانس بروید.'],
+ en:['Continue your treatment plan and follow-up with your doctor, and do not stop or change medicines without medical advice.','WHO stresses that early diagnosis and follow-up through blood tests and regular check-ups with a health care provider are important.','Healthy-lifestyle basics for everyone: at least 150 minutes of moderate physical activity a week, a healthy diet that limits sugar and saturated fat, and no tobacco. Set a personal plan with your doctor or dietitian.','If you have severe thirst, very frequent urination, blurred vision, unexplained weight loss or extreme tiredness, contact your doctor. With vomiting, fast breathing or confusion, go to the emergency department at once.'],
+ ar:['واصل خطتك العلاجية ومتابعتك مع طبيبك ولا توقف الأدوية أو تغيّرها دون مشورة طبية.','تؤكد منظمة الصحة العالمية أهمية التشخيص المبكر والمتابعة بفحوص الدم والفحوص الدورية لدى مقدم الرعاية الصحية.','أساسيات نمط الحياة الصحي للجميع: 150 دقيقة على الأقل أسبوعياً من النشاط البدني المتوسط، ونظام غذائي صحي يحدّ من السكر والدهون المشبعة، وعدم التدخين. ضع خطتك الخاصة مع طبيبك أو أخصائي التغذية.','إن كان لديك عطش شديد أو تبوّل كثير جداً أو تشوش في الرؤية أو نقص وزن غير مبرر أو إرهاق شديد فتواصل مع طبيبك. وعند القيء أو التنفس السريع أو الارتباك توجه إلى الطوارئ فوراً.']},
+// pregnancy
+pgT:T('این ابزار برای بارداری مناسب نیست','This tool is not suitable during pregnancy','هذه الأداة غير مناسبة أثناء الحمل'),
+pgP:T('FINDRISC برای زنان باردار طراحی نشده است و در بارداری وزن و دور کمر معیار درستی از ریسک نیستند. دیابت بارداری با غربالگری دوران بارداری شناسایی می‌شود؛ درباره زمان آزمایش با پزشک یا ماما صحبت کنید و پس از زایمان هم پیگیری قند را با پزشک خود در میان بگذارید. پس از پایان بارداری می‌توانید این ارزیابی را انجام دهید.','FINDRISC is not designed for pregnant women, and weight and waist are not valid risk markers in pregnancy. Gestational diabetes is found through prenatal screening; talk to your doctor or midwife about test timing, and discuss glucose follow-up after delivery. You can take this assessment after the pregnancy.','لم يُصمَّم FINDRISC للحوامل، ولا يُعدّ الوزن ومحيط الخصر مؤشرين صحيحين للخطر أثناء الحمل. يُكشف سكري الحمل بالفحص أثناء الحمل؛ تحدثي مع طبيبك أو القابلة عن توقيت الفحص وناقشي متابعة السكر بعد الولادة. يمكنك إجراء هذا التقييم بعد انتهاء الحمل.'),
+backIntro:T('بازگشت','Back','رجوع'),
+// result
+symChip:T('علائم','Symptoms','الأعراض'),
+scoreOf:T('امتیاز شما از 26','Your score out of 26','درجتك من 26'),
+riskLine:T('تخمین فنلاندی: حدود {p} نفر از هر 100 نفر با این سطح امتیاز طی 10 سال آینده به دیابت نوع 2 مبتلا می‌شوند. در ایرانیان ممکن است متفاوت باشد.','Finnish estimate: about {p} in 100 people at this score level develop type 2 diabetes within 10 years. It may differ in Iranians.','التقدير الفنلندي: نحو {p} من كل 100 شخص عند هذا المستوى يصابون بالسكري من النوع 2 خلال 10 سنوات. وقد يختلف ذلك لدى الإيرانيين.'),
+cats:[T('ریسک کم','Low risk','خطر منخفض'),T('ریسک کمی بالا','Slightly elevated risk','خطر مرتفع قليلاً'),T('ریسک متوسط','Moderate risk','خطر متوسط'),T('ریسک بالا','High risk','خطر مرتفع'),T('ریسک خیلی بالا','Very high risk','خطر مرتفع جداً')],
+scaleT:T('جایگاه شما روی مقیاس ریسک','Your place on the risk scale','موقعك على مقياس الخطر'),
+factorsT:T('سهم هر عامل در امتیاز شما','What each factor adds to your score','مساهمة كل عامل في درجتك'),
+modTag:T('قابل اصلاح','Modifiable','قابل للتعديل'),fixTag:T('غیرقابل تغییر یا پزشکی','Fixed or medical','ثابت أو طبي'),
+ptsOf:T('{a} از {b}','{a} of {b}','{a} من {b}'),
+fn:{age:T('سن','Age','العمر'),bmi:T('شاخص توده بدنی (BMI)','Body mass index (BMI)','مؤشر كتلة الجسم (BMI)'),wc:T('دور کمر','Waist circumference','محيط الخصر'),act:T('فعالیت بدنی روزانه','Daily physical activity','النشاط البدني اليومي'),fv:T('میوه و سبزی','Fruit and vegetables','الفاكهة والخضروات'),bp:T('داروی فشار خون','Blood pressure medicine','دواء ضغط الدم'),glu:T('سابقه قند بالا','History of high glucose','سابقة ارتفاع السكر'),fam:T('سابقه خانوادگی دیابت','Family history of diabetes','تاريخ عائلي للسكري')},
+potT:T('اگر عوامل قابل اصلاح بهتر شوند','If the modifiable factors improve','إن تحسنت العوامل القابلة للتعديل'),
+potP:T('عوامل قابل اصلاح شما (وزن، دور کمر، تحرک و میوه و سبزی) در مجموع {m} امتیاز دارند. اگر همه به بهترین حالت برسند، امتیاز شما تا {s} کاهش می‌یابد ({c}). این حداکثر نظری است و همیشه قابل دستیابی نیست؛ بهبود بخشی از آن هم مفید است.','Your modifiable factors (weight, waist, activity, fruit and vegetables) add {m} points in total. If all reached their best level, your score could fall to {s} ({c}). This is a theoretical maximum and not always reachable; improving part of it still helps.','تضيف عواملك القابلة للتعديل (الوزن ومحيط الخصر والنشاط والفاكهة والخضروات) {m} نقطة في المجموع. وإذا بلغت كلها أفضل مستوى فقد تنخفض درجتك إلى {s} ({c}). هذا حد أقصى نظري وليس دائماً قابلاً للتحقق؛ وتحسّن جزء منه مفيد أيضاً.'),
+potNone:T('عوامل قابل اصلاح شما در بهترین حالت هستند. همین الگو را حفظ کنید.','Your modifiable factors are already at their best level. Keep this pattern.','عواملك القابلة للتعديل في أفضل حال. حافظ على هذا النمط.'),
+symNote:T('شما علائمی را گزارش کردید که ممکن است به دیابت مربوط باشد. این ابزار برای افراد بدون علامت است؛ فارغ از امتیاز، به‌زودی به پزشک مراجعه کنید و آزمایش قند بدهید. اگر حال عمومی بد است (استفراغ، تنفس تند، گیجی یا خواب‌آلودگی شدید) فوراً به اورژانس بروید.','You reported symptoms that may relate to diabetes. This tool is for people without symptoms; whatever the score, see a doctor soon and get a glucose test. If you feel generally unwell (vomiting, fast breathing, confusion or severe drowsiness) go to the emergency department at once.','أبلغت عن أعراض قد ترتبط بالسكري. هذه الأداة لمن لا أعراض لديهم؛ وبغض النظر عن الدرجة راجع الطبيب قريباً وأجرِ فحص السكر. وإن كانت حالتك العامة سيئة (قيء أو تنفس سريع أو ارتباك أو نعاس شديد) فتوجه إلى الطوارئ فوراً.'),
+testT:T('زمان پیشنهادی آزمایش قند خون','When to consider a blood glucose test','الوقت المقترح لفحص سكر الدم'),
+tLow:T('با این امتیاز، آزمایش جداگانه فقط به‌دلیل پرسشنامه ضرورتی ندارد (راهنمای کانادا برای امتیاز زیر 15 غربالگری آزمایشگاهی را توصیه نمی‌کند). طبق راهنمای ADA 2026 غربالگری از 35 سالگی شروع می‌شود، و در هر سنی اگر اضافه‌وزن یا چاقی همراه با دست‌کم یک عامل خطر دارید؛ نتیجه طبیعی دست‌کم هر 3 سال تکرار می‌شود.','At this score a separate test is not needed on the basis of the questionnaire alone (the Canadian guideline does not recommend laboratory screening below 15 points). ADA 2026 advises starting screening at age 35, or at any age if you have overweight or obesity plus at least one risk factor; a normal result is repeated at least every 3 years.','عند هذه الدرجة لا حاجة إلى فحص مستقل بناءً على الاستبيان وحده (لا يوصي الدليل الكندي بالفحص المخبري دون 15 نقطة). وتنصح ADA 2026 ببدء الفحص من عمر 35، أو في أي عمر إن كان لديك زيادة وزن أو سمنة مع عامل خطر واحد على الأقل؛ وتُكرَّر النتيجة الطبيعية كل 3 سنوات على الأقل.'),
+tMod:T('ریسک متوسط است. پیشنهاد این اپ: درباره آزمایش قند ناشتا یا HbA1c با پزشک صحبت کنید و در چند ماه آینده انجام دهید. اگر طبیعی بود، دست‌کم هر 3 سال تکرار شود (ADA 2026).','Risk is moderate. This app suggests: discuss a fasting glucose or HbA1c test with your doctor and have it within the next few months. If normal, repeat at least every 3 years (ADA 2026).','الخطر متوسط. يقترح هذا التطبيق: ناقش مع طبيبك فحص سكر صائم أو HbA1c وأجرِه خلال الأشهر القليلة القادمة. وإن كان طبيعياً فكرّره كل 3 سنوات على الأقل (ADA 2026).'),
+tHigh:T('ریسک بالاست. پیشنهاد این اپ: آزمایش قند ناشتا یا HbA1c را ظرف 1 تا 2 ماه آینده انجام دهید. راهنمای کانادا برای این سطح غربالگری با A1c را هر 3 تا 5 سال و ADA دست‌کم هر 3 سال (و سالانه در پره‌دیابت) توصیه می‌کند؛ فاصله دقیق را با پزشک تعیین کنید.','Risk is high. This app suggests: have a fasting glucose or HbA1c test within the next 1 to 2 months. For this level the Canadian guideline advises A1c screening every 3 to 5 years and ADA at least every 3 years (yearly with prediabetes); agree the exact interval with your doctor.','الخطر مرتفع. يقترح هذا التطبيق: أجرِ فحص سكر صائم أو HbA1c خلال شهر إلى شهرين. ويوصي الدليل الكندي لهذا المستوى بالفحص بـA1c كل 3 إلى 5 سنوات، وتوصي ADA كل 3 سنوات على الأقل (وسنوياً عند ما قبل السكري)؛ حدد الفاصل الدقيق مع طبيبك.'),
+tVery:T('ریسک خیلی بالاست. پیشنهاد این اپ: در چند هفته آینده آزمایش قند ناشتا یا HbA1c بدهید. راهنمای کانادا برای این سطح تکرار سالانه با A1c را توصیه می‌کند.','Risk is very high. This app suggests: have a fasting glucose or HbA1c test within the next few weeks. For this level the Canadian guideline advises yearly A1c testing.','الخطر مرتفع جداً. يقترح هذا التطبيق: أجرِ فحص سكر صائم أو HbA1c خلال الأسابيع القليلة القادمة. ويوصي الدليل الكندي لهذا المستوى بإعادة فحص A1c سنوياً.'),
+tNote:T('زمان‌بندی‌های «پیشنهاد این اپ» انتخاب طراحی بر پایه راهنماهای بالا است و جایگزین نظر پزشک نیست. اگر پزشک پیش‌تر پره‌دیابت گفته، ADA پایش دست‌کم سالانه را توصیه می‌کند.','The timings marked "this app suggests" are a design choice based on the guidelines above and do not replace your doctor. If a doctor has already told you that you have prediabetes, ADA advises monitoring at least yearly.','التوقيتات المسماة «يقترح هذا التطبيق» اختيار تصميمي مبني على الأدلة أعلاه ولا تغني عن رأي الطبيب. وإن أخبرك الطبيب سابقاً بأنك في مرحلة ما قبل السكري فتنصح ADA بالمتابعة سنوياً على الأقل.'),
+tFast:T('آزمایش قند ناشتا یعنی دست‌کم 8 ساعت بدون غذا (نوشیدن آب مجاز است).','A fasting glucose test means at least 8 hours without food (water is allowed).','فحص السكر الصائم يعني 8 ساعات على الأقل دون طعام (يُسمح بالماء).'),
+tInterp:T('تفسیر اولیه (تأیید با پزشک): قند ناشتا کمتر از 100 mg/dL طبیعی، 100 تا 125 پره‌دیابت، 126 یا بیشتر در محدوده دیابت. HbA1c بین 5.7 تا 6.4٪ پره‌دیابت و 6.5٪ یا بیشتر در محدوده دیابت. نتیجه غیرطبیعی معمولاً با آزمایش تکراری تأیید می‌شود.','Preliminary reading (confirm with a doctor): fasting glucose below 100 mg/dL is normal, 100 to 125 is prediabetes, 126 or more is in the diabetes range. HbA1c 5.7 to 6.4% is prediabetes and 6.5% or more is in the diabetes range. An abnormal result is usually confirmed by repeat testing.','قراءة أولية (يؤكدها الطبيب): سكر الصيام دون 100 mg/dL طبيعي، و100 إلى 125 ما قبل السكري، و126 فأكثر ضمن نطاق السكري. وHbA1c بين 5.7 و6.4٪ ما قبل السكري و6.5٪ فأكثر ضمن نطاق السكري. وتُؤكَّد النتيجة غير الطبيعية عادة بإعادة الفحص.'),
+recT:T('توصیه‌های عملی (با منبع علمی)','Practical advice (with scientific sources)','توصيات عملية (مع المصادر العلمية)'),
+rt:{act:T('فعالیت بدنی','Physical activity','النشاط البدني'),weight:T('وزن و دور کمر','Weight and waist','الوزن ومحيط الخصر'),diet:T('تغذیه','Nutrition','التغذية'),bp:T('فشار خون','Blood pressure','ضغط الدم'),glu:T('سابقه قند بالا','History of high glucose','سابقة ارتفاع السكر'),fam:T('سابقه خانوادگی','Family history','التاريخ العائلي'),gen:T('عمومی','General','عام')},
+src:T('منابع','Sources','المصادر'),acc:T('تاریخ دسترسی: \u20662026-10-29\u2069','Accessed: 2026-10-29','تاريخ الاطلاع: \u20662026-10-29\u2069'),
+methodT:T('روش محاسبه و شفافیت علمی','How the score is calculated','كيف تُحسب الدرجة'),
+methodP:T('هر پاسخ طبق جدول رسمی FINDRISC (Lindström و Tuomilehto، 2003؛ بازنشر در راهنمای CTFPHC) امتیاز می‌گیرد و مجموع از 0 تا 26 است. سطح ریسک: زیر 7 کم، 7 تا 11 کمی بالا، 12 تا 14 متوسط، 15 تا 20 بالا، 21 تا 26 خیلی بالا. BMI از قد و وزن محاسبه و تا یک رقم اعشار گرد می‌شود. دور کمر با آستانه‌های جنس امتیاز می‌گیرد (مرد 94 و 102، زن 80 و 88 سانتی‌متر).','Each answer is scored from the published FINDRISC table (Lindström and Tuomilehto, 2003; republished in the CTFPHC guidance) and the total runs from 0 to 26. Risk levels: under 7 low, 7 to 11 slightly elevated, 12 to 14 moderate, 15 to 20 high, 21 to 26 very high. BMI is calculated from height and weight and rounded to one decimal. Waist is scored with sex-specific thresholds (men 94 and 102 cm, women 80 and 88 cm).','تُمنح كل إجابة درجتها من جدول FINDRISC المنشور (Lindström وTuomilehto، 2003؛ أُعيد نشره في إرشادات CTFPHC) ويتراوح المجموع من 0 إلى 26. مستويات الخطر: دون 7 منخفض، 7 إلى 11 مرتفع قليلاً، 12 إلى 14 متوسط، 15 إلى 20 مرتفع، 21 إلى 26 مرتفع جداً. يُحسب BMI من الطول والوزن ويُقرَّب إلى منزلة عشرية. ويُقيَّم محيط الخصر بعتبات حسب الجنس (رجال 94 و102 سم، نساء 80 و88 سم).'),
+limits:T('محدودیت‌ها: FINDRISC در جمعیت فنلاندی 35 تا 64 ساله ساخته شد و درصدهای ریسک مطلق ممکن است در ایرانیان فرق کند. در یک اعتبارسنجی خارجی در کرمان، توان تمایز آن متوسط بود (AUROC حدود 0.62، پایین‌تر از مدل استرالیایی) و مدل بازکالیبره‌شده هم گزارش شد. پاسخ‌ها خودگزارشی‌اند. «کاهش ممکن» یک محاسبه نظری است. زمان‌بندی «پیشنهاد این اپ» برای آزمایش انتخاب طراحی است. نتیجه ریسک است، نه تشخیص.','Limits: FINDRISC was built in a Finnish population aged 35 to 64, so absolute risk percentages may differ in Iranians. In an external validation in Kerman its discrimination was moderate (AUROC about 0.62, lower than the Australian model) and a recalibrated model was also reported. Answers are self-reported. The "possible reduction" is a theoretical calculation. The timings "this app suggests" are a design choice. The result is a risk, not a diagnosis.','القيود: بُني FINDRISC على سكان فنلنديين بأعمار 35 إلى 64، لذا قد تختلف نسب الخطر المطلقة لدى الإيرانيين. وفي تحقق خارجي في كرمان كان تمييزه متوسطاً (AUROC نحو 0.62 وأقل من النموذج الأسترالي) كما أُبلغ عن نموذج معاد معايرته. الإجابات ذاتية. و«الانخفاض الممكن» حساب نظري. والتوقيتات «يقترح هذا التطبيق» اختيار تصميمي. والنتيجة خطر وليست تشخيصاً.'),
+pdf:T('دانلود گزارش PDF','Download PDF report','تنزيل تقرير PDF'),
+prt:T('چاپ یا ذخیره (متن قابل انتخاب)','Print or save (selectable text)','طباعة أو حفظ (نص قابل للتحديد)'),
+pdfBusy:T('در حال ساخت PDF…','Building PDF…','جارٍ إنشاء PDF…'),
+pdfFail:T('ساخت PDF ممکن نشد. دکمه چاپ را امتحان کنید.','The PDF could not be built. Try the print button.','تعذّر إنشاء PDF. جرّب زر الطباعة.'),
+pdfDone:T('اگر دانلود شروع نشد، گزارش را در زبانه جدید باز کنید یا از دکمه چاپ استفاده کنید.','If the download did not start, open the report in a new tab or use the print button.','إن لم يبدأ التنزيل فافتح التقرير في علامة تبويب جديدة أو استخدم زر الطباعة.'),
+pdfOpen:T('باز کردن گزارش','Open report','فتح التقرير'),
+again:T('شروع دوباره','Start over','ابدأ من جديد'),
+};
+const SRC={
+lind:{t:'Lindström J, Tuomilehto J. The Diabetes Risk Score: a practical tool to predict type 2 diabetes risk. Diabetes Care 2003;26:725-31',u:'https://doi.org/10.2337/diacare.26.3.725'},
+ctf:{t:'Canadian Task Force on Preventive Health Care: Type 2 diabetes, clinician FINDRISC (scoring table, risk categories, screening intervals)',u:'https://canadiantaskforce.ca/tools-resources/type-2-diabetes-2/type-2-diabetes-clinician-findrisc/'},
+who_dm:{t:'WHO fact sheet: Diabetes',u:'https://www.who.int/news-room/fact-sheets/detail/diabetes'},
+who_diet:{t:'WHO fact sheet: Healthy diet',u:'https://www.who.int/news-room/fact-sheets/detail/healthy-diet'},
+ada3:{t:'American Diabetes Association. Standards of Care in Diabetes 2026, Section 3: Prevention or Delay of Diabetes. Diabetes Care 2026;49(Suppl 1):S50-S60',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC12690170'},
+ada2:{t:'American Diabetes Association. Standards of Care in Diabetes 2026, Section 2: Diagnosis and Classification of Diabetes',u:'https://doi.org/10.2337/dc26-S002'},
+ihs:{t:'Indian Health Service: Diabetes prevention (summary of ADA Standards, diagnostic ranges for prediabetes)',u:'https://www.ihs.gov/diabetes/clinician-resources/soc/diabetes-prevention/'},
+kerman:{t:'External validation of FINDRISC and AUSDRISK to identify undiagnosed type 2 diabetes: a cross-sectional study in Kerman, Iran',u:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9871969'},
+};
+// ---------------- Questions ----------------
+const Q=[
+{id:'h',num:{min:120,max:230,unit:'cm'},t:T('قد شما چقدر است؟','What is your height?','ما طولك؟'),src:['lind']},
+{id:'w',num:{min:30,max:250,unit:'kg'},t:T('وزن شما چقدر است؟','What is your weight?','ما وزنك؟'),src:['lind']},
+{id:'wc',num:{min:50,max:200,unit:'cm'},t:T('دور کمر شما چقدر است؟','What is your waist circumference?','ما محيط خصرك؟'),
+ hint:T('با متر نواری، زیر دنده‌ها و معمولاً هم‌سطح ناف، پس از بازدم عادی و بدون فشردن شکم اندازه بگیرید.','Measure with a tape below the ribs, usually at navel level, after a normal breath out and without pulling in your stomach.','قِس بشريط القياس تحت الأضلاع وعادةً عند مستوى السرة بعد زفير عادي ودون شدّ البطن.'),src:['lind','ctf']},
+{id:'act',f:'act',t:T('آیا هر روز بیش از 30 دقیقه فعالیت بدنی دارید؟ (در کار، اوقات فراغت یا کارهای روزمره)','Are you physically active for more than 30 minutes every day? (at work, in leisure time or in daily routine)','هل تمارس نشاطاً بدنياً أكثر من 30 دقيقة كل يوم؟ (في العمل أو وقت الفراغ أو الأنشطة اليومية)'),
+ opts:[O(0,'بله','Yes','نعم'),O(2,'خیر','No','لا')],src:['ctf']},
+{id:'fv',f:'fv',t:T('هر چند وقت میوه و سبزی می‌خورید؟','How often do you eat vegetables and fruit?','كم مرة تتناول الخضروات والفاكهة؟'),
+ opts:[O(0,'هر روز','Every day','كل يوم'),O(1,'نه هر روز','Not every day','ليس كل يوم')],src:['ctf']},
+{id:'bp',f:'bp',t:T('آیا تاکنون به‌طور منظم برای فشار خون بالا دارو مصرف کرده‌اید؟','Have you ever regularly taken medicine for high blood pressure?','هل تناولت يوماً دواءً لارتفاع ضغط الدم بانتظام؟'),
+ opts:[O(0,'خیر','No','لا'),O(2,'بله','Yes','نعم')],src:['ctf']},
+{id:'glu',f:'glu',t:T('آیا تاکنون قند خون شما بالا گزارش شده است؟ (مثلاً در آزمایش یا چکاپ، هنگام بیماری یا در بارداری)','Have you ever been found to have high blood glucose? (for example in a health examination, during an illness or in pregnancy)','هل سبق أن وُجد أن سكر دمك مرتفع؟ (مثلاً في فحص طبي أو أثناء مرض أو أثناء الحمل)'),
+ opts:[O(0,'خیر','No','لا'),O(5,'بله','Yes','نعم')],src:['ctf']},
+{id:'fam',f:'fam',t:T('آیا هیچ‌یک از بستگان خونی شما دیابت (نوع 1 یا 2) دارد؟','Has any blood relative of yours been diagnosed with diabetes (type 1 or 2)?','هل أُصيب أحد أقاربك بالدم بالسكري (النوع 1 أو 2)؟'),
+ opts:[O(0,'خیر','No','لا'),
+  O(3,'بله: پدربزرگ، مادربزرگ، عمو، عمه، دایی، خاله یا پسرعمو و دخترعمو (غیر از پدر، مادر، خواهر، برادر و فرزند)','Yes: grandparent, aunt, uncle or first cousin (but not own parent, brother, sister or child)','نعم: جد أو جدة أو عم أو عمة أو خال أو خالة أو ابن عم/عمة (وليس الوالدين أو الأخ أو الأخت أو الابن)'),
+  O(5,'بله: پدر، مادر، خواهر، برادر یا فرزند خودم','Yes: parent, brother, sister or own child','نعم: الوالدان أو الأخ أو الأخت أو الابن')],src:['ctf']},
+{id:'sym',t:T('آیا اکنون این علائم را دارید؟ تشنگی غیرعادی، ادرار مکرر، کاهش یا افزایش وزن بی‌دلیل، خستگی شدید، تاری دید، عفونت‌های مکرر، زخم‌هایی که دیر خوب می‌شوند، کرختی یا سوزن‌سوزن شدن دست و پا.','Do you currently have any of these symptoms? Unusual thirst, frequent urination, unexplained weight change, extreme tiredness, blurred vision, frequent infections, cuts that heal slowly, tingling or numbness in hands or feet.','هل لديك الآن أيٌّ من هذه الأعراض؟ عطش غير معتاد، تبوّل متكرر، تغيّر وزن غير مبرر، إرهاق شديد، تشوش الرؤية، التهابات متكررة، جروح بطيئة الالتئام، تنميل أو خدر في اليدين أو القدمين.'),
+ opts:[O(0,'هیچ‌کدام','None of these','لا شيء منها'),O(1,'یک یا چند مورد','One or more','واحد أو أكثر')],src:['ctf','who_dm']},
+];
+const QB=Object.fromEntries(Q.map(q=>[q.id,q]));
+// ---------------- Scoring (pure) ----------------
+const CATS=[{lo:0,hi:6,p:'1',v:'r0'},{lo:7,hi:11,p:'4',v:'r1'},{lo:12,hi:14,p:'17',v:'r2'},{lo:15,hi:20,p:'33',v:'r3'},{lo:21,hi:26,p:'50',v:'r4'}];
+const catOf=s=>s<=6?0:s<=11?1:s<=14?2:s<=20?3:4;
+function rawVal(ans,id){const q=QB[id],x=ans[id];if(x===undefined||x===null||x==='')return undefined;if(q.opts)return q.opts[x]?q.opts[x].v:undefined;const n=Number(x);return isFinite(n)?n:undefined;}
+function compute(st){
+  const g=id=>rawVal(st.ans,id),age=Number(st.age),male=st.sex==='m';
+  const h=g('h'),w=g('w'),wc=g('wc');
+  const bmi=Math.round(w/Math.pow(h/100,2)*10)/10;
+  const c1=male?94:80,c2=male?102:88;
+  const I={
+    age:{pts:age>=65?4:age>=55?3:age>=45?2:0,max:4,mod:false,val:String(age)},
+    bmi:{pts:bmi>=30?3:bmi>=25?1:0,max:3,mod:true,val:String(bmi)},
+    wc:{pts:wc>c2?4:wc>=c1?3:0,max:4,mod:true,val:String(wc)},
+    act:{pts:g('act'),max:2,mod:true},
+    fv:{pts:g('fv'),max:1,mod:true},
+    bp:{pts:g('bp'),max:2,mod:false},
+    glu:{pts:g('glu'),max:5,mod:false},
+    fam:{pts:g('fam'),max:5,mod:false},
+  };
+  let score=0,mod=0;for(const k in I){score+=I[k].pts;if(I[k].mod)mod+=I[k].pts;}
+  const pot=score-mod;
+  return {I,score,mod,pot,cat:catOf(score),potCat:catOf(pot),bmi,h,w,wc,sym:g('sym')===1};
+}
+// self-test of boundaries (runs once, result kept in window.__selftest)
+(function(){
+  const run=(age,sex,h,w,wc,a)=>{const ans={h:String(h),w:String(w),wc:String(wc),act:a[0],fv:a[1],bp:a[2],glu:a[3],fam:a[4],sym:0};return compute({age,sex,ans});};
+  const r=[];
+  r.push(run(40,'m',180,70,80,[0,0,0,0,0]).score===0);
+  r.push(run(70,'m',170,100,110,[1,1,1,1,2]).score===26);
+  r.push(run(45,'f',170,72,80,[0,0,0,0,0]).score===2+0+3);       // age 45 -> 2; BMI 24.9 -> 0; waist 80 -> 3
+  r.push(run(44,'f',160,64,88,[0,0,0,0,0]).score===0+1+3);       // BMI 25.0 -> 1 ; waist 88 -> 3
+  r.push(run(44,'f',160,64,88.1,[0,0,0,0,0]).score===0+1+4);
+  r.push(run(55,'m',170,86.7,102,[0,0,0,0,0]).score===3+3+3);    // BMI 30.0 -> 3 ; waist 102 -> 3
+  r.push(run(55,'m',170,86.7,102.5,[0,0,0,0,0]).score===3+3+4);
+  r.push(catOf(6)===0&&catOf(7)===1&&catOf(11)===1&&catOf(12)===2&&catOf(14)===2&&catOf(15)===3&&catOf(20)===3&&catOf(21)===4&&catOf(26)===4);
+  window.__selftest=r;
+})();
+// ---------------- Recommendations ----------------
+const REC={
+act:{fa:['سازمان جهانی بهداشت دست‌کم 150 دقیقه در هفته فعالیت بدنی با شدت متوسط (مثل پیاده‌روی تند) را توصیه می‌کند؛ یعنی حدود 30 دقیقه در بیشتر روزها. از 10 دقیقه در روز شروع کنید و آهسته اضافه کنید.','ADA 2026 نیز 150 دقیقه در هفته را توصیه می‌کند و تمرین مقاومتی (وزنه، کش) را می‌تواند بخشی از برنامه بداند.','اگر بیماری قلبی، مشکل مفصلی یا علامت هنگام فعالیت دارید، پیش از افزایش شدت با پزشک مشورت کنید.'],
+ en:['WHO recommends at least 150 minutes a week of moderate physical activity (such as brisk walking), roughly 30 minutes on most days. Start with 10 minutes a day and build up slowly.','ADA 2026 also recommends 150 minutes a week and notes that resistance training (weights, bands) can be part of the plan.','If you have heart disease, a joint problem or symptoms during exercise, check with your doctor before increasing intensity.'],
+ ar:['توصي منظمة الصحة العالمية بـ150 دقيقة على الأقل أسبوعياً من النشاط البدني المتوسط (كالمشي السريع)، أي نحو 30 دقيقة في معظم الأيام. ابدأ بـ10 دقائق يومياً وزد ببطء.','وتوصي ADA 2026 أيضاً بـ150 دقيقة أسبوعياً وتشير إلى أن تمارين المقاومة (أوزان، أشرطة) يمكن أن تكون جزءاً من الخطة.','إن كان لديك مرض قلبي أو مشكلة في المفاصل أو أعراض أثناء الجهد فاستشر طبيبك قبل زيادة الشدة.']},
+weight:{fa:['برای افراد پرخطر با اضافه‌وزن یا چاقی، هدف ADA 2026 کاهش 5 تا 7٪ وزن اولیه و حفظ آن است.','برنامه‌های پیشگیری از دیابت با پشتیبانی (حضوری یا آنلاین) و مراجعه به متخصص تغذیه مؤثرند (ADA 2026).','دور کمر بالا نشانه چربی شکمی است؛ همان اصول تغذیه و تحرک برای کاهش آن به کار می‌رود.'],
+ en:['For high-risk people with overweight or obesity, the ADA 2026 goal is to lose 5 to 7% of starting body weight and keep it off.','Supported diabetes-prevention programmes (in person or online) and a visit to a dietitian are effective (ADA 2026).','A large waist reflects abdominal fat; the same nutrition and activity principles apply to reducing it.'],
+ ar:['للأشخاص المعرضين لخطر مرتفع مع زيادة الوزن أو السمنة، هدف ADA 2026 هو خسارة 5 إلى 7٪ من الوزن الأولي والحفاظ عليها.','برامج الوقاية من السكري المدعومة (حضورية أو عبر الإنترنت) ومراجعة أخصائي التغذية فعّالة (ADA 2026).','يدل اتساع الخصر على دهون البطن؛ وتنطبق مبادئ التغذية والنشاط نفسها لتقليله.']},
+wDyn:T('برای شما: 5 تا 7٪ وزن یعنی حدود {a} تا {b} کیلوگرم (وزن فعلی {w} کیلوگرم).','For you: 5 to 7% of body weight is about {a} to {b} kg (current weight {w} kg).','بالنسبة لك: 5 إلى 7٪ من الوزن تعني نحو {a} إلى {b} كغ (وزنك الحالي {w} كغ).'),
+wDyn2:T('رسیدن به BMI زیر 25 حدود {k} کیلوگرم کاهش می‌خواهد؛ کاهش بخشی از آن هم مفید است.','Reaching a BMI under 25 would take about {k} kg; losing part of it also helps.','يتطلب بلوغ BMI دون 25 نحو {k} كغ؛ وخسارة جزء منها مفيدة أيضاً.'),
+diet:{fa:['سازمان جهانی بهداشت: رژیم سالم شامل دست‌کم 400 گرم (5 وعده) میوه و سبزی در روز و کم‌کردن قند آزاد و چربی اشباع است.','ADA 2026: الگوی غذایی مبتنی بر شواهد مثل مدیترانه‌ای، گیاهی‌محور یا DASH؛ بهترین الگو همانی است که با عادت‌ها و ترجیحات شما بخواند و بتوانید ادامه دهید.'],
+ en:['WHO: a healthy diet includes at least 400 g (5 portions) of fruit and vegetables a day and limits free sugars and saturated fat.','ADA 2026: an evidence-based pattern such as Mediterranean, plant-based or DASH; the best pattern is one that fits your habits and preferences so that you can keep it up.'],
+ ar:['منظمة الصحة العالمية: يشمل النظام الغذائي الصحي 400 غرام على الأقل (5 حصص) من الفاكهة والخضروات يومياً مع الحد من السكريات الحرة والدهون المشبعة.','ADA 2026: نمط غذائي مبني على الأدلة مثل المتوسطي أو النباتي أو DASH؛ وأفضل نمط هو ما يلائم عاداتك وتفضيلاتك وتستطيع الاستمرار عليه.']},
+bp:{fa:['در FINDRISC مصرف منظم دارو برای فشار خون به‌عنوان نشانه فشار خون بالای بالینی ثبت می‌شود و 2 امتیاز دارد.','فشار خون و قند خون را با پزشک پایش کنید و دارو را بدون نظر پزشک قطع یا تغییر ندهید.'],
+ en:['In FINDRISC regular blood pressure medicine is recorded as a marker of clinically evident high blood pressure and adds 2 points.','Monitor blood pressure and glucose with your doctor, and do not stop or change medicine without medical advice.'],
+ ar:['يُسجَّل في FINDRISC تناول دواء ضغط الدم بانتظام كعلامة على ارتفاع الضغط سريرياً ويضيف نقطتين.','تابع ضغط الدم والسكر مع طبيبك ولا توقف الدواء أو تغيّره دون مشورة طبية.']},
+glu:{fa:['سابقه قند بالا (در چکاپ، بیماری یا بارداری) از پرامتیازترین بخش‌های پرسشنامه است (5 امتیاز).','اگر پس از آن آزمایش قند پیگیری نکرده‌اید، آزمایش قند ناشتا یا HbA1c را با پزشک در میان بگذارید. اگر پره‌دیابت تشخیص داده شده، ADA 2026 پایش دست‌کم سالانه را توصیه می‌کند.'],
+ en:['A history of high glucose (in a check-up, illness or pregnancy) is one of the highest-scoring items (5 points).','If you have not had follow-up glucose testing since, discuss a fasting glucose or HbA1c test with your doctor. If prediabetes was diagnosed, ADA 2026 advises monitoring at least yearly.'],
+ ar:['سابقة ارتفاع السكر (في فحص أو مرض أو حمل) من أعلى البنود درجة (5 نقاط).','إن لم تجرِ متابعة لفحص السكر بعدها فناقش مع طبيبك فحص السكر الصائم أو HbA1c. وإن شُخّصت بما قبل السكري فتوصي ADA 2026 بالمتابعة سنوياً على الأقل.']},
+fam:{fa:['سابقه دیابت در بستگان خونی قابل تغییر نیست (3 امتیاز برای بستگان درجه دوم، 5 امتیاز برای پدر، مادر، خواهر، برادر یا فرزند).','اثر آن را می‌توان با کنترل وزن، تحرک و آزمایش منظم قند مدیریت کرد.'],
+ en:['A family history of diabetes cannot be changed (3 points for more distant relatives, 5 for a parent, brother, sister or child).','Its effect can be managed with weight control, activity and regular glucose testing.'],
+ ar:['لا يمكن تغيير التاريخ العائلي للسكري (3 نقاط للأقارب الأبعد و5 للوالدين أو الأخ أو الأخت أو الابن).','ويمكن إدارة أثره بضبط الوزن والنشاط وفحص السكر بانتظام.']},
+gen:{fa:['دخانیات مصرف نکنید یا ترک کنید؛ سازمان جهانی بهداشت پرهیز از تنباکو را جزو توصیه‌های پیشگیری از دیابت و عوارض آن می‌داند.'],
+ en:['Do not use tobacco, or quit; WHO lists avoiding tobacco among the advice for preventing diabetes and its complications.'],
+ ar:['لا تستخدم التبغ أو أقلع عنه؛ وتعدّ منظمة الصحة العالمية تجنب التبغ من نصائح الوقاية من السكري ومضاعفاته.']},
+};
+function buildRecs(R){
+  const o=[],I=R.I;
+  if(I.act.pts>0)o.push({k:'act',title:L(UI.rt.act),bl:LA(REC.act),src:['who_dm','ada3']});
+  if(I.bmi.pts>0||I.wc.pts>0){
+    const bl=LA(REC.weight);
+    if(R.bmi>=25){
+      const a=Math.round(R.w*0.05),b=Math.round(R.w*0.07),k=Math.max(1,Math.round(R.w-25*Math.pow(R.h/100,2)));
+      bl.splice(1,0,F(REC.wDyn,{a:String(a),b:String(b),w:String(R.w)}),F(REC.wDyn2,{k:String(k)}));
+    }
+    o.push({k:'weight',title:L(UI.rt.weight),bl,src:['ada3']});
+  }
+  if(I.fv.pts>0||I.bmi.pts>0||I.wc.pts>0)o.push({k:'diet',title:L(UI.rt.diet),bl:LA(REC.diet),src:['who_diet','ada3']});
+  if(I.bp.pts>0)o.push({k:'bp',title:L(UI.rt.bp),bl:LA(REC.bp),src:['lind','ctf']});
+  if(I.glu.pts>0)o.push({k:'glu',title:L(UI.rt.glu),bl:LA(REC.glu),src:['ctf','ada3']});
+  if(I.fam.pts>0)o.push({k:'fam',title:L(UI.rt.fam),bl:LA(REC.fam),src:['ctf','lind']});
+  o.push({k:'gen',title:L(UI.rt.gen),bl:LA(REC.gen),src:['who_dm']});
+  return o;
+}
+function testText(R){const c=R.cat;return c<=1?UI.tLow:c===2?UI.tMod:c===3?UI.tHigh:UI.tVery;}
+const TEST_SRC=['ctf','ada3','ada2','ihs','who_dm'];
+// ---------------- Views ----------------
+const X={theme:{light:T('روشن','Light','فاتح'),dark:T('تیره','Dark','داكن')}};
+function footerHtml(){
+  return `<section class="card contact" id="contact" aria-labelledby="ct"><svg class="clogo" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+  <div class="stack" style="gap:8px;min-width:0"><h2 id="ct" style="margin:0">${esc(L(UI.contactT))}</h2>
+  <div class="cname">${esc(L(UI.center))}</div><p class="hint" style="margin:0">${esc(L(UI.builtBy))}</p>
+  <div class="crow">${ic('pin')}<span class="ck">${esc(L(UI.addrL))}</span><span class="cv">${esc(L(UI.addr))}</span><span></span></div>
+  <div class="crow">${ic('mail')}<span class="ck">${esc(L(UI.emailL))}</span><a class="cv" dir="ltr" style="text-align:start" href="mailto:${CONTACT.email}">${CONTACT.email}</a><button type="button" class="cp" data-act="copy" data-v="email">${esc(L(UI.copy))}</button></div>
+  <div class="crow">${ic('phone')}<span class="ck">${esc(L(UI.telL))}</span><a class="cv" dir="ltr" style="text-align:start" href="tel:${CONTACT.tel}">${loc('021-82883550')}</a><button type="button" class="cp" data-act="copy" data-v="tel">${esc(L(UI.copy))}</button></div>
+  </div></section><p class="fine">${esc(L(UI.disc))}</p>`;
+}
+function chrome(){
+  const d=document.documentElement;d.setAttribute('lang',S.lang);d.setAttribute('dir',LANGS[S.lang].dir);
+  if(theme==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',theme);
+  $('#brandName').textContent=L(UI.brand);$('#brandSub').textContent=L(UI.center);document.title=L(UI.brand);
+  $('#langSeg').innerHTML=Object.keys(LANGS).map(k=>`<button type="button" data-act="lang" data-v="${k}" aria-pressed="${k===S.lang}" lang="${k}">${LANGS[k].n}</button>`).join('');
+  const isDark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+  $('#themeSeg').innerHTML=['light','dark'].map(k=>`<button type="button" data-act="theme" data-v="${k}" aria-pressed="${(k==='dark')===isDark}">${L(X.theme[k])}</button>`).join('');
+  $('#foot').innerHTML=footerHtml();
+}
+function ageOk(){const a=Number(S.age);return S.age!==''&&Number.isInteger(a)&&a>=18&&a<=100;}
+function introReady(){return ageOk()&&S.sex&&S.diab!==null&&(S.sex!=='f'||S.preg!==null);}
+function segYN(act,val){return `<div class="seg big" role="group">${[['n',UI.no],['y',UI.yes]].map(([k,t])=>`<button type="button" data-act="${act}" data-v="${k}" aria-pressed="${val===k}">${esc(L(t))}</button>`).join('')}</div>`;}
+function introView(){
+  const sx=(k,t)=>`<button type="button" data-act="sex" data-v="${k}" aria-pressed="${S.sex===k}">${esc(L(t))}</button>`;
+  app().innerHTML=`<section class="stack">
+    <div><h1>${esc(L(UI.h1))}</h1><p class="lead">${esc(L(UI.lead))}</p></div>
+    <div class="card stack">
+      <h2>${esc(L(UI.gateT))}</h2>
+      <div class="grid2">
+        <div class="field"><label for="age">${esc(L(UI.age))}</label><input id="age" type="number" inputmode="numeric" min="18" max="100" value="${esc(S.age)}"><span class="hint" id="ageHint">${S.age!==''&&!ageOk()?esc(L(UI.ageNote)):''}</span></div>
+        <div class="field"><span class="lbl">${esc(L(UI.sexQ))}</span><div class="seg big" role="group">${sx('m',UI.male)}${sx('f',UI.female)}</div></div>
+      </div>
+      <div class="field"><span class="lbl">${esc(L(UI.diabQ))}</span>${segYN('diab',S.diab)}</div>
+      ${S.sex==='f'?`<div class="field"><span class="lbl">${esc(L(UI.pregQ))}</span>${segYN('preg',S.preg)}</div>`:''}
+      <div class="row"><button type="button" class="btn fwd" id="startBtn" data-act="start" ${introReady()?'':'disabled'}>${esc(L(UI.begin))}${ic('arrow')}</button></div>
+    </div></section>`;
+}
+function infoView(title,intro,bullets,srcKeys){
+  app().innerHTML=`<section class="stack"><div class="card stack"><h2>${ic('info')} ${esc(title)}</h2>
+    ${intro?`<p>${esc(intro)}</p>`:''}${bullets.length?`<ul style="margin:0;padding-inline-start:20px">${bullets.map(b=>`<li style="margin-bottom:6px">${esc(b)}</li>`).join('')}</ul>`:''}
+    <div class="src"><b>${esc(L(UI.src))}</b> · ${esc(L(UI.acc))}</div>${srcList(srcKeys)}
+    <div class="row"><button type="button" class="btn ghost back" data-act="toIntro">${ic('arrow')}${esc(L(UI.backIntro))}</button></div></div></section>`;
+}
+function answered(q){const x=S.ans[q.id];if(q.opts)return x!==undefined;const n=Number(x);return x!==undefined&&x!==''&&n>=q.num.min&&n<=q.num.max;}
+function qView(){
+  const q=Q[S.qi],n=Q.length;let body;
+  if(q.opts){
+    body=`<div class="opts" role="radiogroup" aria-label="${esc(L(q.t))}">`+q.opts.map((o,i)=>{const on=S.ans[q.id]===i;
+      return `<label class="opt ${on?'on':''}"><input type="radio" name="q" value="${i}" ${on?'checked':''}><span>${esc(L(o.t))}</span></label>`;}).join('')+`</div>`;
+  }else{
+    const u=q.num.unit==='cm'?UI.cm:UI.kg;
+    body=`<div class="field" style="margin-top:12px;max-width:260px"><label for="num">${esc(L(u))}</label><input id="num" type="number" inputmode="decimal" step="any" min="${q.num.min}" max="${q.num.max}" value="${esc(S.ans[q.id]??'')}"><span class="hint" id="numHint"></span></div>`;
+  }
+  const fi=q.f||(q.id==='h'||q.id==='w'?'bmi':q.id==='wc'?'wc':'sym');
+  const chipTxt=q.id==='sym'?L(UI.symChip):L(UI.fn[q.f||(q.id==='wc'?'wc':'bmi')]);
+  app().innerHTML=`<section class="stack">
+    <div class="stack" style="gap:8px"><div class="meta"><span>${esc(F(UI.qOf,{a:String(S.qi+1),b:String(n)}))}</span><span class="chip">${ic(fi)}${esc(chipTxt)}</span></div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${S.qi+1}"><i style="width:${(S.qi+1)/n*100}%"></i></div></div>
+    <div class="card"><h2 id="qh" tabindex="-1">${esc(L(q.t))}</h2>${q.hint?`<p class="hint">${esc(L(q.hint))}</p>`:''}${body}</div>
+    <div class="row between"><button type="button" class="btn ghost back" data-act="prev">${ic('arrow')}${esc(L(UI.back))}</button>
+    <button type="button" class="btn fwd" id="nextBtn" data-act="next" ${answered(q)?'':'disabled'}>${esc(S.qi===n-1?L(UI.finish):L(UI.next))}${ic('arrow')}</button></div></section>`;
+}
+function ringSvg(score){
+  const r=54,c=2*Math.PI*r,p=score/26;
+  return `<svg class="ring" viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="${esc(fmt(score))} / ${esc(fmt(26))}"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--accent)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 70 70)"/><text x="70" y="76" text-anchor="middle" font-size="38" font-weight="800">${esc(fmt(score))}</text><text x="70" y="98" text-anchor="middle" font-size="13" style="fill:var(--muted)">/ ${esc(fmt(26))}</text></svg>`;
+}
+function srcList(keys){
+  const u=[...new Set(keys)].filter(k=>SRC[k]);
+  return `<ul class="src" style="margin:6px 0 0;padding-inline-start:18px">`+u.map(k=>`<li dir="ltr" style="text-align:start"><a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer">${esc(SRC[k].t)}</a></li>`).join('')+`</ul>`;
+}
+function scaleHtml(R){
+  const tot=27,pos=(R.score+0.5)/tot*100;
+  const bands=CATS.map((c,i)=>`<div class="band ${i===R.cat?'on':''}" style="flex:${c.hi-c.lo+1};--c:var(--${c.v});--cs:var(--${c.v}s)">${esc(fmt(c.lo))}–${esc(fmt(c.hi))}</div>`).join('');
+  const lg=CATS.map((c,i)=>`<div class="lg ${i===R.cat?'on':''}" style="--c:var(--${c.v});--cs:var(--${c.v}s)"><i></i><span>${esc(L(UI.cats[i]))} · ${esc(fmt(c.lo))}–${esc(fmt(c.hi))} · ≈ ${esc(fmt(+c.p))}%</span></div>`).join('');
+  return `<div class="scale" role="img" aria-label="${esc(L(UI.cats[R.cat]))}"><div class="mk" style="inset-inline-start:${pos}%"></div><div class="bands">${bands}</div></div><div class="legend">${lg}</div>`;
+}
+function factorRows(R){
+  return Object.keys(UI.fn).map(k=>{const it=R.I[k];
+    return `<div class="dim ${it.mod?'':'fixed'}"><div class="dn">${ic(k)}<b>${esc(L(UI.fn[k]))}</b>${it.val?`<span class="hint">${esc(loc(it.val)+(k==='wc'?' '+L(UI.cm):''))}</span>`:''}<span class="tag ${it.mod?'m':''}">${esc(L(it.mod?UI.modTag:UI.fixTag))}</span></div><span class="n">${esc(F(UI.ptsOf,{a:String(it.pts),b:String(it.max)}))}</span><div class="bar"><i style="width:${it.max?it.pts/it.max*100:0}%"></i></div></div>`;}).join('');
+}
+function resultView(){
+  const R=compute(S),c=CATS[R.cat];
+  const recs=buildRecs(R);
+  const recHtml=recs.map(r=>`<div class="rec"><h3>${ic(r.k==='act'?'act':r.k==='weight'?'bmi':r.k==='diet'?'fv':r.k==='bp'?'bp':r.k==='glu'?'glu':r.k==='fam'?'fam':'chk')}${esc(r.title)}</h3><ul>${r.bl.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${srcList(r.src)}</div>`).join('');
+  const pot=R.mod>0?F(UI.potP,{m:String(R.mod),s:String(R.pot),c:L(UI.cats[R.potCat])}):L(UI.potNone);
+  app().innerHTML=`<section class="stack">
+    <div class="card hero" style="--c:var(--${c.v});--cs:var(--${c.v}s)"><div>${ringSvg(R.score)}</div><div class="stack" style="gap:8px">
+      <div class="hint">${esc(L(UI.scoreOf))}</div><div><span class="verdict">${esc(L(UI.cats[R.cat]))}</span></div>
+      <div class="hint">${esc(F(UI.riskLine,{p:c.p}))}</div></div></div>
+    ${R.sym?`<div class="notice alert">${ic('sym')}<span>${esc(L(UI.symNote))}</span></div>`:''}
+    <div class="card"><h2>${esc(L(UI.scaleT))}</h2>${scaleHtml(R)}</div>
+    <div class="card"><h2>${esc(L(UI.factorsT))}</h2><div class="dims">${factorRows(R)}</div></div>
+    <div class="card"><h2>${esc(L(UI.potT))}</h2><p>${esc(pot)}</p></div>
+    <div class="card"><h2>${ic('test')} ${esc(L(UI.testT))}</h2><p>${esc(L(testText(R)))}</p><p class="hint">${esc(L(UI.tFast))}</p><p>${esc(L(UI.tInterp))}</p><p class="hint">${esc(L(UI.tNote))}</p>
+      <div class="src"><b>${esc(L(UI.src))}</b> · ${esc(L(UI.acc))}</div>${srcList(TEST_SRC)}</div>
+    <div class="card"><h2>${esc(L(UI.recT))}</h2>${recHtml}</div>
+    <details><summary>${esc(L(UI.methodT))}</summary><p style="margin-top:10px">${esc(L(UI.methodP))}</p><p>${esc(L(UI.limits))}</p>${srcList(['lind','ctf','kerman'])}</details>
+    <div class="row btns"><button type="button" class="btn" id="pdfBtn" data-act="pdf">${ic('dl')}${esc(L(UI.pdf))}</button><button type="button" class="btn ghost" data-act="print">${ic('print')}${esc(L(UI.prt))}</button><button type="button" class="btn ghost" data-act="again">${ic('redo')}${esc(L(UI.again))}</button></div>
+    <div class="hint" id="pdfMsg" role="status"></div></section>`;
+  window.__R=R;
+}
+function render(){chrome();
+  if(S.step==='intro')introView();
+  else if(S.step==='q')qView();
+  else if(S.step==='selfcare')infoView(L(UI.scT),L(UI.scP),LA(UI.sc),['who_dm','ada3']);
+  else if(S.step==='preg')infoView(L(UI.pgT),L(UI.pgP),[],['who_dm']);
+  else resultView();}
+// ---------------- PDF report (canvas pages so Persian/Arabic shaping and RTL come from the browser) ----------------
+function makePdf(jpegs,wpx,hpx){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length;};
+  const obj=(n,head,stream)=>{offs[n]=len;push(n+' 0 obj\n'+head+'\n');if(stream){push('stream\n');push(stream);push('\nendstream\n');}push('endobj\n');};
+  const N=jpegs.length;
+  push('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids ['+jpegs.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+N+' >>');
+  jpegs.forEach((j,i)=>{const pg=3+3*i,ct=pg+1,im=pg+2,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(pg,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+ct+' 0 R >>');
+    obj(ct,'<< /Length '+cs.length+' >>',enc.encode(cs));
+    obj(im,'<< /Type /XObject /Subtype /Image /Width '+wpx+' /Height '+hpx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.length+' >>',j);});
+  const total=3+3*N,xr=len;
+  push('xref\n0 '+total+'\n0000000000 65535 f \n');
+  for(let n=1;n<total;n++)push(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  push('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  const out=new Uint8Array(len);let p=0;for(const u of parts){out.set(u,p);p+=u.length;}
+  return out.buffer;
+}
+const PCOL=['#2B7A3D','#667A08','#9C5C00','#BF3F0B','#B3261E'];
+async function buildPdf(){
+  const R=window.__R||compute(S),rtl=LANGS[S.lang].dir==='rtl',W=1240,H=1754,M=90,FF='Vazirmatn, Tahoma, sans-serif';
+  await Promise.all(['400','700','800'].map(w=>document.fonts.load(`${w} 24px Vazirmatn`,'ابجد abc 123')));
+  const pages=[];let cv,ctx,y;
+  const newPage=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;ctx=cv.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);pages.push(cv);y=M;};
+  function text(str,o={}){
+    const size=o.size||26,weight=o.weight||400,color=o.color||'#10202F',r=o.rtl===undefined?rtl:o.rtl,lh=size*1.65,ind=o.indent||0;
+    ctx.font=`${weight} ${size}px ${FF}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';
+    const maxW=W-2*M-ind,x=r?W-M-ind:M+ind,lines=[];let cur='';
+    for(const word of String(str).split(' ')){
+      let w=word;
+      while(ctx.measureText(w).width>maxW){let i=w.length;while(i>1&&ctx.measureText(w.slice(0,i)).width>maxW)i--;if(cur){lines.push(cur);cur='';}lines.push(w.slice(0,i));w=w.slice(i);}
+      const t=cur?cur+' '+w:w;
+      if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;
+    }
+    if(cur)lines.push(cur);
+    for(const ln of lines){if(y+lh>H-M){newPage();ctx.font=`${weight} ${size}px ${FF}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';}
+      ctx.fillText(ln,x,y+size);y+=lh;}
+    y+=o.gap||0;
+  }
+  newPage();
+  try{
+    const raw=document.getElementById('emblem').innerHTML.replace(/var\(--brand\)/g,'#1E6332').replace(/var\(--gold\)/g,'#C2921C');
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 195 215 170" width="430" height="340">${raw}</svg>`;
+    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+    ctx.drawImage(img,rtl?W-M-150:M,y,150,119);y+=134;
+  }catch(e){}
+  text(L(UI.center),{size:24,weight:700,color:'#C2921C',gap:4});
+  ctx.fillStyle='#C2921C';ctx.fillRect(M,y,W-2*M,3);y+=20;
+  text(L(UI.brand)+' · '+L(UI.tagline),{size:38,weight:800,color:'#1D6FB8',gap:4});
+  text(new Date().toLocaleDateString(LANGS[S.lang].loc,{year:'numeric',month:'long',day:'numeric'}),{size:22,color:'#586E72',gap:20});
+  const c=CATS[R.cat],cc=PCOL[R.cat];
+  text(L(UI.scoreOf),{size:24,color:'#586E72'});
+  text(`${fmt(R.score)} / ${fmt(26)}`,{size:84,weight:800,color:'#1D6FB8'});
+  text(L(UI.cats[R.cat]),{size:34,weight:800,color:cc,gap:2});
+  text(F(UI.riskLine,{p:c.p}),{size:21,color:'#586E72',gap:14});
+  // scale bar
+  {const bw=W-2*M,tot=27;let x0=M;const cx=i=>rtl?W-M-(i)*bw/tot:M+(i)*bw/tot;
+   CATS.forEach((k,i)=>{const n=k.hi-k.lo+1,wseg=n*bw/tot-4,xs=rtl?W-M-(k.lo*bw/tot)-wseg:M+k.lo*bw/tot;ctx.globalAlpha=i===R.cat?1:.4;ctx.fillStyle=PCOL[i];ctx.fillRect(xs,y+16,wseg,26);});
+   ctx.globalAlpha=1;const mx=cx(R.score+0.5);ctx.fillStyle='#10202F';ctx.beginPath();ctx.moveTo(mx-9,y);ctx.lineTo(mx+9,y);ctx.lineTo(mx,y+14);ctx.fill();y+=62;}
+  text(L(UI.factorsT),{size:32,weight:800,gap:8});
+  for(const k of Object.keys(UI.fn)){const it=R.I[k];
+    if(y+70>H-M)newPage();
+    ctx.font=`700 26px ${FF}`;ctx.fillStyle='#10202F';ctx.direction=rtl?'rtl':'ltr';
+    ctx.textAlign=rtl?'right':'left';ctx.fillText(L(UI.fn[k])+'  ('+L(it.mod?UI.modTag:UI.fixTag)+')',rtl?W-M:M,y+26);
+    ctx.fillStyle='#1D6FB8';ctx.textAlign=rtl?'left':'right';ctx.fillText(F(UI.ptsOf,{a:String(it.pts),b:String(it.max)}),rtl?M:W-M,y+26);
+    const bw=W-2*M,by=y+40;ctx.fillStyle='#D9E3EC';ctx.fillRect(M,by,bw,14);ctx.fillStyle=it.mod?'#1D6FB8':'#7A8B99';
+    const fw=bw*(it.max?it.pts/it.max:0);ctx.fillRect(rtl?W-M-fw:M,by,fw,14);y+=76;}
+  y+=10;
+  if(R.sym)text('! '+L(UI.symNote),{size:22,weight:700,color:'#B3261E',gap:10});
+  text(L(UI.potT),{size:30,weight:800,gap:4});
+  text(R.mod>0?F(UI.potP,{m:String(R.mod),s:String(R.pot),c:L(UI.cats[R.potCat])}):L(UI.potNone),{size:23,gap:14});
+  text(L(UI.testT),{size:30,weight:800,gap:4});
+  text(L(testText(R)),{size:23,gap:4});text(L(UI.tFast),{size:21,color:'#586E72',gap:4});text(L(UI.tInterp),{size:22,gap:4});text(L(UI.tNote),{size:20,color:'#586E72',gap:8});
+  for(const s of TEST_SRC){text(SRC[s].t,{size:17,color:'#586E72',rtl:false});text(SRC[s].u,{size:17,color:'#1D6FB8',rtl:false,gap:3});}
+  y+=12;text(L(UI.recT),{size:30,weight:800,gap:6});
+  for(const r of buildRecs(R)){
+    text(r.title,{size:27,weight:800,color:'#1D6FB8'});
+    for(const t of r.bl)text('• '+t,{size:23,gap:3});
+    text(L(UI.src)+' ('+L(UI.acc)+')',{size:19,weight:700,color:'#586E72'});
+    for(const s of new Set(r.src)){text(SRC[s].t,{size:17,color:'#586E72',rtl:false});text(SRC[s].u,{size:17,color:'#1D6FB8',rtl:false,gap:3});}
+    y+=10;
+  }
+  y+=8;text(L(UI.methodT),{size:28,weight:800});text(L(UI.methodP),{size:21,color:'#586E72',gap:6});text(L(UI.limits),{size:21,color:'#586E72',gap:6});
+  for(const s of ['lind','ctf','kerman']){text(SRC[s].t,{size:17,color:'#586E72',rtl:false});text(SRC[s].u,{size:17,color:'#1D6FB8',rtl:false,gap:3});}
+  y+=8;text(L(UI.disc),{size:21,weight:700,gap:18});
+  text(L(UI.contactT),{size:28,weight:800,color:'#1E6332'});
+  text(L(UI.center),{size:23,weight:700});text(L(UI.builtBy),{size:20,color:'#586E72'});
+  text(`${L(UI.addrL)}: ${L(UI.addr)}`,{size:21});
+  text(`${L(UI.emailL)}: ${CONTACT.email}`,{size:21,rtl:false});text(`${L(UI.telL)}: ${CONTACT.tel}`,{size:21,rtl:false});
+  const jp=pages.map(cn=>{const bin=atob(cn.toDataURL('image/jpeg',0.9).split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;});
+  window.__pages=pages;return makePdf(jp,W,H);
+}
+async function doPdf(){
+  const msg=$('#pdfMsg'),btn=$('#pdfBtn');
+  btn.disabled=true;msg.textContent=L(UI.pdfBusy);
+  try{
+    const buf=await buildPdf(),name='diabetes-risk-report-'+new Date().toISOString().slice(0,10)+'.pdf';
+    let saved=false;
+    // Inside Claude previews a host download API may exist; on a normal site (Vercel) the Blob link is used.
+    try{const dl=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);if(dl){await dl.save({filename:name,data:buf});saved=true;}}catch(e){if(e&&e.code==='declined'){msg.textContent='';return;}}
+    if(!saved){
+      const url=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));
+      const a=document.createElement('a');a.href=url;a.download=name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+      msg.innerHTML=esc(L(UI.pdfDone))+' <a href="'+url+'" target="_blank" rel="noopener" style="color:var(--accent)">'+esc(L(UI.pdfOpen))+'</a>';
+    }else msg.textContent='';
+  }catch(e){msg.textContent=L(UI.pdfFail)+' ['+String((e&&(e.code||e.message))||e).slice(0,70)+']';}
+  finally{btn.disabled=false;}
+}
+// ---------------- events ----------------
+function go(step){S.step=step;render();try{window.scrollTo(0,0);}catch(e){}const h=$('#qh');if(h)h.focus({preventScroll:true});}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==='lang'){S.lang=v;try{localStorage.setItem('dm_lang',v);}catch(_){}render();}
+  else if(a==='theme'){theme=v;try{localStorage.setItem('dm_theme',v);}catch(_){}render();}
+  else if(a==='sex'){S.sex=v;if(v!=='f')S.preg=null;render();}
+  else if(a==='diab'){S.diab=v;render();}
+  else if(a==='preg'){S.preg=v;render();}
+  else if(a==='start'){if(!introReady())return;S.qi=0;if(S.diab==='y')go('selfcare');else if(S.sex==='f'&&S.preg==='y')go('preg');else go('q');}
+  else if(a==='toIntro')go('intro');
+  else if(a==='prev'){if(S.qi===0)go('intro');else{S.qi--;go('q');}}
+  else if(a==='next'){if(S.qi===Q.length-1)go('result');else{S.qi++;go('q');}}
+  else if(a==='again'){S.ans={};S.qi=0;S.diab=null;S.preg=null;go('intro');}
+  else if(a==='pdf')doPdf();
+  else if(a==='print'){document.querySelectorAll('details').forEach(d=>d.open=true);window.print();}
+  else if(a==='copy'){const txt=CONTACT[v];
+    Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>{b.textContent=L(UI.copy);},1500);}).catch(()=>{});}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='q'){const q=Q[S.qi];S.ans[q.id]=Number(t.value);
+    document.querySelectorAll('.opt').forEach(l=>l.classList.toggle('on',l.contains(t)));$('#nextBtn').disabled=false;}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='age'){S.age=t.value;$('#startBtn').disabled=!introReady();$('#ageHint').textContent=(S.age!==''&&!ageOk())?L(UI.ageNote):'';}
+  else if(t.id==='num'){const q=Q[S.qi];S.ans[q.id]=t.value;const ok=answered(q);
+    $('#nextBtn').disabled=!ok;$('#numHint').textContent=(t.value!==''&&!ok)?F(UI.rangeErr,{a:String(q.num.min),b:String(q.num.max)}):'';}
+});
+render();
+</script>
+<script src="../assets/bridge.js" data-tool="diabetes"></script>
+</body>
+</html>

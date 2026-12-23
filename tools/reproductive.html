@@ -1,0 +1,555 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>سلامت باروری</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/vazirmatn-400.woff2) format('woff2')}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/vazirmatn-500.woff2) format('woff2')}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/vazirmatn-700.woff2) format('woff2')}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/vazirmatn-800.woff2) format('woff2')}
+/* Layout: one calm column, large type and large targets; palette from the center's logo: forest green (health, growth) + honey gold (late-life warmth), used on a soft sage ground */
+:root{
+  --fs:1; --bg:#FBF3F5; --surface:#FFFFFF; --ink:#2A1519; --muted:#6B4A52; --line:#EBD5DA;
+  --logo-g:#1E6332; --logo-y:#C2921C;
+  --brand:#8E2447; --gold:#C2921C; --gold-ink:#7C5A0B; --honey:#F8EED0;
+  --accent:#8E2447; --accent-soft:#F8E3E9; --on-accent:#FFFFFF;
+  --good:#1C7437; --warn:#8F5600; --bad:#B3261E;
+  --good-soft:#DDF0E1; --warn-soft:#FBEBC6; --bad-soft:#FBE1DE;
+  --font:'BNazanin','B Nazanin',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1D0F13; --surface:#2A161B; --ink:#F8EBEE; --muted:#CBA9B1; --line:#4A2830;
+  --logo-g:#66C482; --logo-y:#E2B54B;
+  --brand:#F08DA9; --gold:#E2B54B; --gold-ink:#E8BE5A; --honey:#3A2F12;
+  --accent:#F08DA9; --accent-soft:#3E1B26; --on-accent:#2B0A14;
+  --good:#72D08C; --warn:#E8B04A; --bad:#F2877D;
+  --good-soft:#173A22; --warn-soft:#3A2E12; --bad-soft:#40201C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1D0F13; --surface:#2A161B; --ink:#F8EBEE; --muted:#CBA9B1; --line:#4A2830;
+  --logo-g:#66C482; --logo-y:#E2B54B;
+  --brand:#F08DA9; --gold:#E2B54B; --gold-ink:#E8BE5A; --honey:#3A2F12;
+  --accent:#F08DA9; --accent-soft:#3E1B26; --on-accent:#2B0A14;
+  --good:#72D08C; --warn:#E8B04A; --bad:#F2877D;
+  --good-soft:#173A22; --warn-soft:#3A2E12; --bad-soft:#40201C; color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:calc(18px*var(--fs))}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.9;font-synthesis:none;
+  padding-block:0 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea,summary,a{font-family:var(--font)}
+.wrap{max-width:780px;margin-inline:auto}
+.ico{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.28em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 12px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.emb{width:60px;height:48px;flex:none}
+.bn{font-weight:800;font-size:1.3rem;line-height:1.3;color:var(--brand)}
+.bs{font-size:.78rem;color:var(--muted);line-height:1.4}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:.8rem;font-weight:500;color:var(--muted);min-width:44px;min-height:40px;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-top:18px}
+h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.45;margin:6px 0;font-weight:800;text-wrap:balance;color:var(--brand)}
+h2{font-size:1.2rem;line-height:1.6;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h3{font-size:1rem;margin:0;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+p{margin:0 0 10px}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.choice{all:unset;cursor:pointer;display:block;border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);min-width:0;min-height:64px}
+.choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.choice b{display:flex;gap:8px;align-items:center;color:var(--brand)}
+.choice span{color:var(--muted);font-size:.85rem}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+label,.lbl{font-weight:700;font-size:.95rem}
+input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0;min-height:56px}
+.hint{font-size:.82rem;color:var(--muted)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;min-height:58px;border-radius:14px;font-weight:700;background:var(--accent);color:var(--on-accent);text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:#1B1403}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+[dir=ltr] .btn.back .ico,[dir=rtl] .btn.fwd .ico{transform:scaleX(-1)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted);flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 14px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:62px;cursor:pointer;background:var(--bg);min-width:0}
+.opt input{accent-color:var(--accent);width:24px;height:24px;flex:none;margin:0}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.notice{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;font-size:.92rem;background:var(--honey);color:var(--ink);border:1.5px solid var(--line)}
+.notice .ico{color:var(--gold-ink);margin-top:5px}
+.words{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.words b{font-size:1.5rem;padding:10px 22px;border-radius:14px;background:var(--honey);color:var(--gold-ink);border:2px solid var(--gold)}
+.timer{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand);text-align:center;margin:10px 0}
+/* results */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+@media (max-width:540px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring text{font-family:var(--font);fill:var(--ink)}
+.verdict{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;font-weight:800;font-size:.95rem}
+.v-good{background:var(--good-soft);color:var(--good)}.v-warn{background:var(--warn-soft);color:var(--warn)}.v-bad{background:var(--bad-soft);color:var(--bad)}
+.doms{display:flex;flex-direction:column;gap:10px}
+.dom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.dom .ico{color:var(--brand)}
+.dom .st{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.dom .bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.dom .bar i{display:block;height:100%;border-radius:99px}
+@media (max-width:480px){.dom{grid-template-columns:auto minmax(0,1fr)}.dom .st{grid-column:1/-1;justify-self:start}}
+.rec{border-inline-start:5px solid var(--line);padding:6px 16px;margin-block:12px}
+.rec.bad{border-color:var(--bad)}.rec.warn{border-color:var(--warn)}.rec.good{border-color:var(--good)}
+.rec h3 .ico{color:var(--brand)}
+.rec ul{margin:6px 0 0;padding-inline-start:22px}.rec li{margin-bottom:6px}
+.src{font-size:.78rem;color:var(--muted)}.src a{color:var(--accent)}
+.loc{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--honey);color:var(--gold-ink);border:1px solid var(--gold);margin-inline-start:6px}
+details{border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+footer{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border-top:4px solid var(--gold)}
+@media (max-width:540px){.contact{grid-template-columns:1fr}}
+.clogo{width:100px;height:80px}
+.cname{font-weight:800;color:var(--brand)}
+.crow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.crow .ico{color:var(--gold-ink);align-self:center}
+.ck{color:var(--muted);font-size:.85rem}.cv{min-width:0;overflow-wrap:anywhere}
+.cp{all:unset;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--accent);border:1.5px solid var(--line);border-radius:10px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center}
+.fine{font-size:.8rem;color:var(--muted)}
+.kt{border:2px solid var(--gold);background:var(--honey);border-radius:16px;padding:16px 20px;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="emblem" viewBox="314 195 215 170">
+<path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(11.723328%, 38.627625%, 19.750977%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00108691 0.00149296 L -18.488388 0.552944 L -20.377402 2.743105 L -23.84646 -14.046822 L -29.583898 16.271257 L -33.240684 -0.815906 L -36.252155 3.646546 L -37.257282 0.552944 L -51.403372 0.552944 " transform="matrix(0.998785, 0, 0, -0.998785, 446.547961, 301.149929)"/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 435.710938 346.667969 C 435.710938 346.667969 456.058594 327.109375 505.84375 330.664062 L 500.3125 308.539062 C 500.3125 308.539062 503.277344 308.539062 505.84375 309.328125 L 515.921875 339.554688 C 515.921875 339.554688 482.335938 326.714844 435.710938 346.667969 M 508.28125 305.074219 C 505.21875 303.289062 498.582031 302.648438 498.582031 302.648438 L 497.046875 294.609375 C 463.347656 295.375 453.644531 311.203125 453.644531 311.203125 C 472.257812 298.265625 494.238281 299.96875 494.238281 299.96875 L 500.878906 325.246094 C 431.429688 324.480469 421.730469 358.691406 421.730469 358.691406 C 465.132812 328.820312 524.367188 346.691406 524.367188 346.691406 Z M 508.28125 305.074219 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 327.539062 339.554688 L 337.613281 309.328125 C 340.179688 308.539062 343.144531 308.539062 343.144531 308.539062 L 337.613281 330.667969 C 387.398438 327.109375 407.75 346.667969 407.75 346.667969 C 361.125 326.714844 327.539062 339.554688 327.539062 339.554688 M 319.089844 346.691406 C 319.089844 346.691406 378.324219 328.820312 421.730469 358.691406 C 421.730469 358.691406 412.027344 324.480469 342.578125 325.246094 L 349.21875 299.96875 C 349.21875 299.96875 371.199219 298.265625 389.8125 311.203125 C 389.8125 311.203125 380.113281 295.375 346.410156 294.609375 L 344.878906 302.648438 C 344.878906 302.648438 338.238281 303.289062 335.175781 305.074219 Z M 319.089844 346.691406 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 430.136719 336.988281 C 430.136719 336.988281 441.75 317.867188 459.816406 315.472656 C 459.816406 315.472656 443.59375 323.582031 430.136719 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 474.929688 317.867188 C 474.929688 317.867188 444.515625 319.34375 422.582031 351.234375 C 422.582031 351.234375 445.253906 325.609375 474.929688 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 413.320312 336.988281 C 413.320312 336.988281 401.707031 317.867188 383.640625 315.472656 C 383.640625 315.472656 399.863281 323.582031 413.320312 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 368.527344 317.867188 C 368.527344 317.867188 398.941406 319.34375 420.878906 351.234375 C 420.878906 351.234375 398.203125 325.609375 368.527344 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--logo-y)" fill-opacity="1" d="M 421.730469 212.03125 C 462.835938 212.03125 496.511719 242.6875 499.683594 281.632812 C 499.847656 279.648438 499.953125 277.648438 499.953125 275.621094 C 499.953125 233.863281 464.929688 200.011719 421.730469 200.011719 C 378.527344 200.011719 343.503906 233.863281 343.503906 275.621094 C 343.503906 277.648438 343.609375 279.648438 343.773438 281.632812 C 346.945312 242.6875 380.621094 212.03125 421.730469 212.03125 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 446.679688 271.289062 C 433.863281 260.496094 420.875 271.289062 420.875 271.289062 C 420.875 271.289062 407.890625 260.496094 395.074219 271.289062 C 382.253906 282.082031 390.351562 302.152344 390.351562 302.152344 C 390.351562 302.152344 394.902344 316.960938 414.804688 327.605469 C 414.804688 327.605469 392.878906 308.394531 393.050781 289.167969 C 393.21875 269.941406 412.277344 266.734375 420.875 277.53125 C 429.476562 266.734375 448.535156 269.941406 448.703125 289.167969 C 448.875 308.394531 426.949219 327.605469 426.949219 327.605469 C 446.851562 316.960938 451.402344 302.152344 451.402344 302.152344 C 451.402344 302.152344 459.5 282.082031 446.679688 271.289062 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 420.878906 267.542969 C 420.878906 267.542969 416.117188 253.9375 410.941406 251.160156 L 407.875 254.523438 C 407.875 254.523438 417.199219 259.28125 420.878906 267.542969 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 443.152344 243.019531 C 443.152344 243.019531 419.882812 239.566406 420.878906 262.765625 C 420.878906 262.765625 441.042969 267.367188 443.152344 243.019531 "/>
+</symbol>
+<symbol id="i-act" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+<symbol id="i-diet" viewBox="0 0 24 24"><path d="M12 7.5c-1.5-1.6-5-1.6-6.5 1.4-1.5 3 0 8 2.5 10.5 1.5 1.5 3 .6 4 .6s2.5.9 4-.6c2.5-2.5 4-7.5 2.5-10.5-1.5-3-5-3-6.5-1.4z"/><path d="M12 7.5c0-2 1-3.6 3-4.5"/></symbol>
+<symbol id="i-sleep" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-tob" viewBox="0 0 24 24"><rect x="3" y="14" width="13" height="4" rx=".6"/><path d="M19.5 14v4M22 14v4M4 4l17 17"/></symbol>
+<symbol id="i-alc" viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3zM12 14v7M8.5 21h7"/></symbol>
+<symbol id="i-mind" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-sed" viewBox="0 0 24 24"><path d="M7 3v9h10M7 12v9M17 12v9M7 17h10"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 9.5a4 4 0 0 1 8 0M12 9.5l2.2-2.4"/></symbol>
+<symbol id="i-quick" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-2 4-3 6-.8 1.6-.6 4-3 4-1.7 0-2.5-1.2-2.5-2.5"/><path d="M10 9a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></symbol>
+<symbol id="i-fall" viewBox="0 0 24 24"><circle cx="15" cy="5" r="2"/><path d="M3 20l6-5 3 1 3-6 5 3M9 15l1-5 4-1"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 9.5l5 5"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M12 8l-2 5 3 2v5M12 8l4 2 2 4M10 13l-3 6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4 3 3 0 0 0 5 2V6a2 2 0 0 0-2-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4 3 3 0 0 1-5 2V6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="emb" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+      <div><div class="bn" id="brandName"></div><div class="bs" id="brandSub"></div></div>
+    </div>
+    <div class="tools">
+      <a href="../index.html" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" style="display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);text-decoration:none"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg></a>
+      <div class="seg" id="sizeSeg" role="group" aria-label="Text size"></div>
+      <div class="seg" id="langSeg" role="group" aria-label="Language"></div>
+      <div class="seg" id="themeSeg" role="group" aria-label="Theme"></div>
+    </div>
+  </header>
+  <main id="app" class="stack"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+'use strict';
+// ====== Women's reproductive health: STI prevention scales (Kazemi, Tavousi, Zarei 2019) + cervical-screening self-efficacy scale (Ghalavandi, Zarei et al. 2022). Persian only (validated wording). ======
+const LANGS={fa:{n:'فارسی',dir:'rtl',loc:'fa-IR'}};
+const T=fa=>({fa});
+const UI={
+ brand:T('مراقبت آگاهانه'),
+ center:T('مرکز پژوهشی سلامت و سبک زندگی'),
+ kt:T('با پشتیبانی واحد ترجمان دانش دانشکده علوم پزشکی و مرکز پژوهشی سلامت و سبک زندگی، دانشگاه تربیت مدرس'),
+ h1:T('سلامت باروری؛ آگاهانه مراقبت کنیم'),
+ lead:T('دو ارزیابی کوتاه برای بانوان بالای ۱۸ سال: «پیشگیری از عفونت‌های منتقله جنسی (دانش، باور آسیب‌پذیری، خودکارآمدی و قصد)» و «خودکارآمدی در انجام غربالگری سرطان دهانهٔ رحم (پاپ‌اسمیر)». گویه‌ها از ابزارهای اعتبارسنجی‌شدهٔ فارسی گرفته شده‌اند و بعد از پاسخ، توضیح علمی و منبع می‌گیرید.'),
+ notDx:T('این ابزار تشخیص یا درمان نیست و فقط آگاهی و اعتمادبه‌نفس شما را می‌سنجد و آموزش می‌دهد. پاسخ‌های شما جایی ذخیره یا ارسال نمی‌شود و هیچ اطلاعات شخصی (مثل سابقهٔ جنسی) پرسیده نمی‌شود.'),
+ ageL:T('سن (سال)'),ageHint:T('این ارزیابی برای ۱۸ سال و بالاتر است.'),ageNote:T('سن باید بین ۱۸ و ۹۹ سال باشد.'),
+ pick:T('کدام ارزیابی را انجام می‌دهید؟'),
+ m1:T('پیشگیری از عفونت‌های منتقله جنسی'),m1d:T('۴۰ گویه، حدود ۱۰ دقیقه: دانش، باور آسیب‌پذیری، خودکارآمدی پیشگیری و قصد پیشگیری'),
+ m2:T('خودکارآمدی غربالگری سرطان دهانهٔ رحم'),m2d:T('۸ گویه، حدود ۳ دقیقه: چقدر مطمئن هستید که می‌توانید پاپ‌اسمیر را انجام دهید؟'),
+ start:T('شروع'),next:T('بعدی'),prev:T('قبلی'),finish:T('دیدن نتیجه'),
+ qOf:T('پرسش {a} از {b}'),
+ domsT:T('نمرهٔ شما در هر مقیاس'),
+ noCut:T('این ابزارها نمرهٔ برش یا سطح «خوب/بد» ندارند؛ نمره‌ها توصیفی‌اند. نمرهٔ بالاتر در دانش، آسیب‌پذیری، خودکارآمدی و قصد یعنی بیشتر.'),
+ reviewT:T('مرور گویه‌های دانش (نادرست یا «نمی‌دانم»)'),
+ reviewNone:T('همهٔ پاسخ‌های دانش شما درست بود.'),
+ yourAns:T('پاسخ شما'),correct:T('پاسخ درست'),
+ true_:T('درست است'),false_:T('اشتباه است'),dk:T('نمی‌دانم'),
+ recT:T('پیشنهادهای عملی'),
+ lowT:T('گویه‌هایی که اطمینان کمتری دارید'),
+ pdf:T('دریافت گزارش PDF'),pdfBusy:T('در حال ساخت PDF…'),pdfFail:T('ساخت یا ذخیره PDF ممکن نشد. دوباره تلاش کنید.'),
+ dlFallback:T('دانلود مستقیم در این نمایش ممکن نیست. صفحه‌های گزارش را در زیر می‌بینید؛ روی هر صفحه نگه دارید یا راست‌کلیک کنید و ذخیره کنید. می‌توانید متن گزارش را هم کپی کنید.'),
+ copyReport:T('کپی متن گزارش'),again:T('بازگشت به شروع'),
+ methodT:T('روش، شواهد و محدودیت‌ها'),
+ methodP:T('گویه‌ها و نمره‌دهی عیناً از ابزارهای فارسی‌شده و اعتبارسنجی‌شده آمده‌اند. مقیاس‌های پیشگیری از عفونت‌های منتقله جنسی (دانش با ۲۸ گویهٔ درست/اشتباه/نمی‌دانم؛ باور آسیب‌پذیری، خودکارآمدی و قصد هرکدام ۴ گویه با طیف ۴ گزینه‌ای): کاظمی، طاووسی، زارعی، مجلهٔ پایش ۱۳۹۸؛ ضریب آلفای گزارش‌شده برای دانش حدود ۰٫۸۱، باور آسیب‌پذیری ۰٫۶۶، خودکارآمدی ۰٫۸۳ و قصد رفتاری ۰٫۸۵. مقیاس خودکارآمدی غربالگری سرطان دهانهٔ رحم (۸ گویهٔ ۵ گزینه‌ای): قلاوندی، زارعی، حیدرنیا، طاووسی، ۱۴۰۱. توضیح‌های علمی هر گویه از راهنمای CDC و WHO نوشته شده‌اند.'),
+ limits:T('محدودیت‌ها: خودگزارشی است؛ نمرهٔ برش ندارد؛ ابزارها فقط به فارسی اعتبارسنجی شده‌اند، پس اپ فقط فارسی است؛ کلید پاسخ‌های دانش از منابع علمی تعیین شده و باید با کلید رسمی ابزار تطبیق داده شود؛ برای تشخیص یا تصمیم درمانی از این نتیجه استفاده نکنید.'),
+ src:T('منابع'),
+ disc:T('این ابزار جایگزین مراجعه به پزشک یا ماما نیست. اگر علامتی مثل ترشح غیرعادی، زخم، درد یا خونریزی غیرمعمول دارید، به پزشک مراجعه کنید.'),
+ contactT:T('ارتباط با ما'),
+ builtBy:T('این اپ توسط گروه پژوهشی سبک زندگی سالم مرکز پژوهشی سلامت و سبک زندگی ساخته شده است.'),
+ addrL:T('نشانی'),addr:T('دانشکده علوم پزشکی، دانشگاه تربیت مدرس'),emailL:T('ایمیل'),telL:T('تلفن'),copy:T('کپی'),copied:T('کپی شد'),
+ theme:{light:T('روشن'),dark:T('تیره')},sizeL:T('اندازهٔ متن'),
+ localL:T('ابزار فارسی اعتبارسنجی‌شده'),
+};
+const SRC={
+ sti:{t:'Kazemi S, Tavousi M, Zarei F. Translation and psychometric properties of the sexually transmitted infection prevention scales in females. Payesh 2019;18(2):183–189. (Persian validated scales)',u:'',local:true},
+ pap:{t:'Ghalavandi SH, Zarei F, Heidarnia A, Tavousi M. Translation and psychometric properties of the cervical cancer screening self-efficacy scale. Iran J Health Educ Health Promot 2022;10(1):31–42. (Persian validated scale)',u:'',local:true},
+ cdc:{t:'Workowski KA, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep 2021;70(4):1–187.',u:'https://doi.org/10.15585/mmwr.rr7004a1'},
+ whosti:{t:'WHO. Sexually transmitted infections (STIs) – fact sheet.',u:'https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis)'},
+ whohiv:{t:'WHO. HIV and AIDS – fact sheet.',u:'https://www.who.int/news-room/fact-sheets/detail/hiv-aids'},
+ whocc:{t:'WHO. Cervical cancer – fact sheet.',u:'https://www.who.int/news-room/fact-sheets/detail/cervical-cancer'},
+ whoccg:{t:'WHO. WHO guideline for screening and treatment of cervical pre-cancer lesions for cervical cancer prevention, 2nd ed. Geneva: WHO; 2021.',u:'https://www.who.int/publications/i/item/9789240030824'},
+ uspstf:{t:'US Preventive Services Task Force. Screening for cervical cancer: recommendation statement. JAMA 2018;320(7):674–686.',u:'https://doi.org/10.1001/jama.2018.10897'},
+};
+const KO=[['درست است',2],['اشتباه است',0],['نمی‌دانم',1]]; // placeholder; real scoring uses key
+const LIK4=[['کاملاً مخالفم',1],['مخالفم',2],['موافقم',3],['کاملاً موافقم',4]];
+const LIK5=[['کاملاً نامطمئن',1],['تاحدودی نامطمئن',2],['نظری ندارم',3],['تاحدودی مطمئن',4],['کاملاً مطمئن',5]];
+// KEY: true = statement is correct. Official key from the Healcono ToolBox (STIPS, Kazemi, Tavousi, Zarei 2019). Item 19 wording aligned with the ToolBox English item.
+const K=(t,key,why,src)=>({sec:'k',t,key,why,src});
+const KNOW=[
+ K('مصرف داروهای پیشگیری از بارداری قبل یا بعد از رابطهٔ جنسی، از عفونت‌های قابل‌انتقال از راه جنسی جلوگیری می‌کند.',false,'روش‌های جلوگیری از بارداری (قرص و مانند آن) از عفونت‌های منتقله جنسی محافظت نمی‌کنند. فقط کاندوم (درست و در هر رابطه) خطر را کم می‌کند.',['cdc']),
+ K('بعد از رابطهٔ جنسی، شستن ناحیهٔ تناسلی با ژل‌های شست‌وشو، از عفونت‌های قابل‌انتقال از راه جنسی جلوگیری می‌کند.',false,'شست‌وشو پس از رابطه از عفونت پیشگیری نمی‌کند و شست‌وشوی داخلی می‌تواند تعادل طبیعی ناحیه را بر هم بزند.',['cdc']),
+ K('اگر پس از رابطهٔ جنسی ادرار کنید، می‌توانید از عفونت‌های قابل‌انتقال از راه جنسی در امان بمانید.',false,'ادرار کردن پس از رابطه جلوی انتقال عفونت را نمی‌گیرد.',['cdc']),
+ K('افرادی که پیش‌تر مبتلا به STI شده‌اند در برابر ابتلای مجدد به آن ایمن هستند.',false,'ابتلای قبلی ایمنی ایجاد نمی‌کند و فرد می‌تواند دوباره مبتلا شود.',['cdc']),
+ K('ویروس HIV عامل بیماری ایدز می‌تواند از طریق خون منتقل شود.',true,'HIV از راه خون، رابطهٔ جنسی محافظت‌نشده و از مادر به کودک منتقل می‌شود.',['whohiv']),
+ K('رابطهٔ جنسی با فرد آلوده به بیماری ایدز می‌تواند باعث ابتلای افراد به بیماری ایدز شود.',true,'رابطهٔ جنسی محافظت‌نشده با فرد دارای HIV یکی از راه‌های اصلی انتقال است.',['whohiv']),
+ K('استفاده از کاندوم هنگام رابطهٔ جنسی می‌توان از آلوده شدن به بیماری ایدز پیشگیری کند.',true,'استفادهٔ درست و مداوم از کاندوم خطر انتقال HIV را به‌طور چشمگیر کم می‌کند.',['whohiv','cdc']),
+ K('زندگی یا کار با فرد مبتلا به بیماری ایدز می‌تواند باعث ابتلا به ایدز شود.',false,'HIV با تماس روزمره (هم‌خانگی، هم‌کاری، دست دادن، غذا و ظرف مشترک) منتقل نمی‌شود.',['whohiv']),
+ K('مصرف داروهای ضد ویروسی می‌تواند بیماری ایدز را به طور کامل درمان کند.',false,'داروهای ضدرتروویروسی ویروس را مهار می‌کنند و فرد با درمان مداوم زندگی عادی دارد، اما درمان قطعی (ریشه‌کنی ویروس) فعلاً وجود ندارد.',['whohiv']),
+ K('نوزادی که در بارداری مادرش مبتلا به گونوره (سوزاک) بوده، ممکن است در هنگام تولد بینایی‌اش را از دست بدهد.',true,'سوزاک درمان‌نشدهٔ مادر می‌تواند هنگام زایمان باعث عفونت چشم نوزاد و در موارد شدید آسیب بینایی شود؛ غربالگری و درمان در بارداری مهم است.',['cdc']),
+ K('در زنان مبتلا به بیماری سوزاک ممکن است ترشحات ناحیهٔ تناسلی به رنگ زرد یا متمایل به سبز باشد.',true,'ترشح غیرعادی (از جمله زرد یا سبز) از نشانه‌های ممکن است.',['cdc']),
+ K('بیماری سوزاک ممکن است هیچ علامتی نداشته باشد.',true,'سوزاک، به‌ویژه در زنان، اغلب بی‌علامت است؛ فقط آزمایش می‌تواند آن را نشان دهد.',['cdc']),
+ K('بیماری سوزاک پس از یک دورهٔ زمانی بدون درمان، به‌صورت خود به خود درمان می‌شود.',false,'سوزاک بدون درمان آنتی‌بیوتیکی خوب نمی‌شود و می‌تواند به لگن و ناباروری برسد.',['cdc']),
+ K('اگر مادر هنگام بارداری مبتلا به بیماری سیفلیس شود، ممکن است آلودگی به نوزاد او منتقل شود.',true,'سیفلیس از مادر به جنین منتقل می‌شود و می‌تواند مرده‌زایی یا ناهنجاری ایجاد کند؛ غربالگری در بارداری لازم است.',['cdc','whosti']),
+ K('در مراحل اولیهٔ بیماری سیفلیس، تاول‌های بزرگی ظاهر شده و سپس ناپدید می‌شود و این روند کاملاً طبیعی است.',true,'در مرحلهٔ اول سیفلیس زخمی ظاهر می‌شود که بدون درمان هم چند هفته بعد خودبه‌خود محو می‌شود؛ این روند طبیعی بیماری است. اما محو شدن زخم به معنای بهبود نیست؛ بیماری وارد مرحلهٔ بعد می‌شود و باید درمان شود.',['cdc']),
+ K('بیماری سیفلیس به شکل جوش‌هایی همراه با خارش شدید در ناحیهٔ تناسلی نمایان می‌شود.',false,'زخم اولیهٔ سیفلیس معمولاً یک زخم بدون درد است، نه جوش‌های خارش‌دار.',['cdc']),
+ K('بیماری سیفلیس در دورهٔ کمون (فاصلهٔ بین ابتلا تا ظهور علائم بالینی) بدون علامت است.',true,'در دورهٔ نهفته/کمون فرد علامتی ندارد ولی عفونت در بدن هست و فقط آزمایش خون آن را نشان می‌دهد.',['cdc']),
+ K('بیماری کلامیدیا شایع‌ترین عفونت قابل‌انتقال از راه جنسی در میان زنان و مردان جوان است.',true,'کلامیدیا یکی از شایع‌ترین عفونت‌های باکتریایی منتقله جنسی، به‌ویژه در جوانان است.',['cdc','whosti']),
+ K('بیشتر افراد مبتلا به کلامیدیا، علائم آشکار و مشخصی از این بیماری ندارند.',true,'اغلب مبتلایان به کلامیدیا علامتی ندارند و بدون آزمایش متوجه نمی‌شوند.',['cdc']),
+ K('بیماری کلامیدیا در مردان می‌تواند باعث عفونت پیشاب راه و تورم و عفونت بیضه شود.',true,'در مردان می‌تواند باعث عفونت مجرای ادراری و التهاب اپیدیدیم (بیضه) شود.',['cdc']),
+ K('بیماری کلامیدیا در صورت عدم درمان ممکن است موجب نازایی در زنان شود.',true,'کلامیدیای درمان‌نشده می‌تواند به عفونت لگن، انسداد لولهٔ رحم و ناباروری برسد.',['cdc','whosti']),
+ K('تبخال تناسلی ممکن است سبب زگیل و زخم‌های کوچک در ناحیهٔ تناسلی شود.',true,'تبخال تناسلی معمولاً با تاول و زخم‌های دردناک ناحیه ظاهر می‌شود.',['cdc','whosti']),
+ K('احتمال انتقال تبخال تناسلی، موقعی که به شکل تاول بروز می‌کند، بالاتر است.',true,'انتقال هنگام وجود زخم یا تاول محتمل‌تر است، هرچند بدون علامت هم ممکن است منتقل شود.',['cdc']),
+ K('به دلیل خفیف بودن تبخال تناسلی، در بیشتر موارد، علائم آن ظاهر نمی‌شود.',true,'بسیاری از مبتلایان علامت خفیف یا ناشناخته دارند یا بی‌علامت‌اند.',['cdc']),
+ K('هنگامی که تبخال تناسلی به طور کامل درمان شود، در برابر ابتلای مجدد به آن ایمن می‌شوید.',false,'تبخال تناسلی درمان قطعی ندارد؛ ویروس در بدن می‌ماند و داروها فقط علائم و انتقال را کم می‌کنند.',['cdc']),
+ K('عامل بیماری زگیل تناسلی، ویروس پاپیلومای انسانی است.',true,'زگیل تناسلی را ویروس پاپیلومای انسانی (HPV) ایجاد می‌کند.',['cdc','whosti']),
+ K('زگیل تناسلی در ناحیهٔ مقعد می‌تواند به سرطان تبدیل شود.',true,'ویروس HPV در ناحیهٔ مقعد می‌تواند به سرطان منجر شود. زگیل‌های معمولی بیشتر از انواع کم‌خطر HPV هستند، ولی چون انواع پرخطر هم ممکن است همزمان وجود داشته باشند، هر ضایعه در این ناحیه باید معاینه شود. غربالگری و واکسن HPV مهم است.',['cdc','whocc']),
+ K('پس از ورود ویروس زگیل تناسلی به بدن، علائم آن به سرعت ظاهر می‌شود.',false,'علائم ممکن است هفته‌ها تا ماه‌ها بعد ظاهر شود یا هرگز ظاهر نشود.',['cdc']),
+];
+const V=(t,rev)=>({sec:'v',t,rev:!!rev});
+const SV=[
+ V('رابطهٔ جنسی محافظت‌نشده می‌تواند منجر به ابتلا به عفونت‌های قابل‌انتقال از راه جنسی شود.'),
+ V('من بسیار سالم هستم و هرگز به عفونت‌های جنسی آلوده نمی‌شوم.',true),
+ V('در آینده احتمال دارد به عفونت‌های قابل‌انتقال از راه جنسی دچار شوم.'),
+ V('عفونت‌های قابل‌انتقال از راه جنسی ممکن است عوارضی مانند ناباروری در زنان داشته باشند.'),
+];
+const SE=[
+ {sec:'e',t:'مطمئن هستم به درستی می‌توانم از کاندوم استفاده کنم.'},
+ {sec:'e',t:'در صورت بروز علائم بیماری، می‌توانم علائم مربوط به عفونت‌های قابل‌انتقال از راه جنسی را تشخیص دهم.'},
+ {sec:'e',t:'اطمینان دارم که عوامل خطری ایجادکننده (عامل) ابتلا به عفونت‌های قابل‌انتقال از راه جنسی را می‌شناسم.'},
+ {sec:'e',t:'اطمینان دارم که می‌توانم از ابتلای خود به عفونت‌های قابل‌انتقال از راه جنسی پیشگیری کنم.'},
+];
+const SI=[
+ {sec:'i',t:'تا زمانی که از بابت عدم انتقال عفونت‌های از راه جنسی مطمئن نباشم رابطهٔ جنسی برقرار نخواهم کرد.'},
+ {sec:'i',t:'من برای جلوگیری از ابتلای عفونت‌های قابل‌انتقال از راه جنسی از کاندوم استفاده می‌کنم.'},
+ {sec:'i',t:'من با بیش از یک شریک جنسی رابطهٔ جنسی برقرار نخواهم کرد.'},
+ {sec:'i',t:'من در صورت عدم اطمینان از سلامت خود با شریک جنسی‌ام هنگام رابطهٔ جنسی از کاندوم استفاده خواهم کرد، حتی اگر همدیگر را به خوبی بشناسیم.'},
+];
+const PAPQ=[
+ 'شما چقدر مطمئن هستید که می‌توانید در خصوص انجام پاپ اسمیر با مراقب سلامت خود صحبت کنید حتی اگر او این موضوع را مطرح نکند؟',
+ 'شما چقدر مطمئن هستید که می‌توانید برنامهٔ زمانی انجام پاپ اسمیر را تعیین کنید؟',
+ 'شما چقدر مطمئن هستید که می‌توانید پاپ اسمیر را تکرار کنید، حتی اگر مجبور شوید برای گرفتن یک نمونه به یک درمانگاه جدید بروید؟',
+ 'شما چقدر مطمئن هستید که می‌توانید از پزشک مراقبت‌های اولیهٔ خود درخواست کنید که شما را جهت انجام پاپ اسمیر ارجاع دهد؟',
+ 'شما چقدر مطمئن هستید که می‌توانید پاپ اسمیر را انجام دهید حتی اگر نگران باشید که دردناک باشد؟',
+ 'شما چقدر مطمئن هستید که می‌توانید پاپ اسمیر را انجام دهید حتی اگر یک دوست، شما را از انجام آن دلسرد کند؟',
+ 'شما چقدر مطمئن هستید که می‌توانید برای گرفتن پاپ اسمیر بعدی خود اقدام کنید؟',
+ 'شما چقدر مطمئن هستید که می‌توانید پاپ اسمیر را انجام دهید حتی اگر مجبور به پرداخت هزینه برای آن باشید؟',
+];
+const PAPTIP=[
+ 'پیش از ویزیت، سؤال‌هایتان را یادداشت کنید و از ماما یا پزشک بخواهید برنامهٔ غربالگری‌تان را مشخص کند؛ پرسیدن حق شماست.',
+ 'با ماما یا پزشک تاریخ و فاصلهٔ بعدی را تعیین کنید و در تقویم یا گوشی یادآور بگذارید.',
+ 'اگر دسترسی سخت است، از مرکز جامع سلامت یا پزشک خانواده دربارهٔ نزدیک‌ترین مرکز انجام نمونه‌گیری بپرسید؛ نتیجه را همراه خود نگه دارید.',
+ 'در مراقبت‌های اولیه می‌توانید مستقیم بگویید «می‌خواهم دربارهٔ غربالگری سرطان دهانهٔ رحم ارجاع بگیرم».',
+ 'نمونه‌گیری معمولاً چند دقیقه طول می‌کشد و ممکن است کمی ناخوشایند باشد. می‌توانید از ماما بخواهید آهسته انجام دهد و توضیح دهد؛ هر وقت لازم شد بگویید «بایست».',
+ 'تصمیم دربارهٔ سلامت شما با خودتان است. دلیل علمی را به دوستتان بگویید: غربالگری منظم مانع بسیاری از سرطان‌های دهانهٔ رحم می‌شود.',
+ 'همین امروز یک اقدام کوچک انجام دهید: تماس با مرکز بهداشت یا ماما برای وقت گرفتن.',
+ 'دربارهٔ هزینه یا پوشش بیمه‌ای از مرکز بهداشت دولتی یا بیمهٔ خود بپرسید؛ در بسیاری از مراکز غربالگری با هزینهٔ کم یا رایگان انجام می‌شود.',
+];
+
+// ====== reproductive-health app logic ======
+const CONTACT={email:'hhlrctmu@gmail.com',tel:'02182883550'};
+const FS=[1,1.15,1.3];
+let S={lang:'fa',step:'intro',mod:'',qi:0,age:'',fs:0,ans:{}};
+let theme='auto';
+const L=o=>o.fa;
+const fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(n);
+const fmt1=n=>new Intl.NumberFormat('fa-IR',{minimumFractionDigits:1,maximumFractionDigits:1}).format(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const $=s=>document.querySelector(s);
+const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const SECN={k:'دانش دربارهٔ عفونت‌های منتقله جنسی',v:'باور به آسیب‌پذیری',e:'خودکارآمدی پیشگیری',i:'قصد پیشگیری',p:'خودکارآمدی پاپ‌اسمیر'};
+const FROM={sti:'پرسشنامه‌های پیشگیری از عفونت‌های منتقله جنسی در زنان؛ کاظمی، طاووسی، زارعی. مجلهٔ پایش ۱۳۹۸',pap:'مقیاس خودکارآمدی غربالگری سرطان دهانهٔ رحم؛ قلاوندی، زارعی، حیدرنیا، طاووسی. ۱۴۰۱'};
+const fromTxt=()=>'برگرفته از: '+FROM[S.mod];
+const SECI={k:'info',v:'alert',e:'ok',i:'heart',p:'heart'};
+const KOPT=[{t:UI.true_.fa,v:'T'},{t:UI.false_.fa,v:'F'},{t:UI.dk.fa,v:'D'}];
+const mk=(id,sec,t,o,extra)=>Object.assign({id,sec,t,o},extra||{});
+const QSALL={
+ sti:[...KNOW.map((q,i)=>mk('k'+i,'k',q.t,KOPT,{key:q.key,why:q.why,src:q.src})),
+      ...SV.map((q,i)=>mk('v'+i,'v',q.t,LIK4.map(o=>({t:o[0],v:o[1]})),{rev:q.rev})),
+      ...SE.map((q,i)=>mk('e'+i,'e',q.t,LIK4.map(o=>({t:o[0],v:o[1]})))),
+      ...SI.map((q,i)=>mk('i'+i,'i',q.t,LIK4.map(o=>({t:o[0],v:o[1]}))))],
+ pap:PAPQ.map((t,i)=>mk('p'+i,'p',t,LIK5.map(o=>({t:o[0],v:o[1]})),{tip:PAPTIP[i]}))
+};
+const QS=()=>QSALL[S.mod]||[];
+const answered=q=>S.ans[q.id]!==undefined;
+const val=q=>{const i=S.ans[q.id];if(i===undefined)return undefined;const v=q.o[i].v;return q.rev?5-v:v;};
+const mean=sec=>{const a=QS().filter(q=>q.sec===sec).map(val);return a.reduce((s,x)=>s+x,0)/a.length;};
+function compute(){
+  if(S.mod==='sti'){
+    const ks=QS().filter(q=>q.sec==='k'),right=ks.filter(q=>q.o[S.ans[q.id]].v===(q.key?'T':'F'));
+    const wrong=ks.filter(q=>!right.includes(q));
+    return {mod:'sti',kn:right.length,kmax:ks.length,wrong,v:mean('v'),e:mean('e'),i:mean('i')};
+  }
+  const ps=QS(),a=ps.map(val),sum=a.reduce((s,x)=>s+x,0);
+  return {mod:'pap',sum,max:ps.length*5,mean:sum/ps.length,low:ps.filter((q,i)=>a[i]<=2)};
+}
+const ageOk=()=>{const a=Number(S.age);return Number.isInteger(a)&&a>=18&&a<=99;};
+const srcLinks=keys=>`<div class="src">${esc(L(UI.src))}: ${[...new Set(keys)].map(k=>`${SRC[k].u?`<a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(SRC[k].t.split('. ')[0].slice(0,60))}…</a>`:`<span dir="ltr">${esc(SRC[k].t.split('. ')[0].slice(0,60))}…</span>`}${SRC[k].local?`<span class="loc">${esc(L(UI.localL))}</span>`:''}`).join(' · ')}</div>`;
+// ====== recommendations ======
+const RECS={
+ k:{n:'دانش دربارهٔ عفونت‌های منتقله جنسی',i:'info',items:['بسیاری از این عفونت‌ها (سوزاک، کلامیدیا، تبخال، HPV) علامت ندارند؛ نبود علامت یعنی سالم بودن نیست. اگر نگرانی دارید، آزمایش بدهید.','کاندوم (درست و در هر رابطه) خطر را کم می‌کند؛ قرص‌های پیشگیری از بارداری، شست‌وشو یا ادرار کردن بعد از رابطه محافظت نمی‌کنند.','دربارهٔ آزمایش و واکسن HPV و هپاتیت B با ماما یا پزشک صحبت کنید.','در بارداری، غربالگری سیفلیس، HIV و هپاتیت B بخشی از مراقبت‌های معمول است.'],src:['cdc','whosti','whohiv']},
+ v:{n:'باور به آسیب‌پذیری',i:'alert',items:['احتمال ابتلا مربوط به رفتار و شرایط است، نه «سالم بودن» ظاهری؛ فرد بی‌علامت هم می‌تواند ناقل باشد.','پیش‌بینی ریسک واقع‌بینانه (نه ترس): اگر شریک جنسی تازه یا چندگانه دارید یا از وضعیت شریک مطمئن نیستید، آزمایش و محافظت مهم‌تر است.'],src:['cdc','whosti']},
+ e:{n:'خودکارآمدی پیشگیری',i:'ok',items:['استفادهٔ درست از کاندوم را با راهنمای ماما یا مرکز بهداشت مرور کنید؛ مهارت با آموزش بالا می‌رود.','نشانه‌هایی مثل ترشح غیرعادی، سوزش ادرار، زخم یا تاول تناسلی را بشناسید و در صورت بروز به پزشک مراجعه کنید.','گفت‌وگو با شریک دربارهٔ آزمایش و محافظت را از قبل تمرین کنید.'],src:['cdc','whosti']},
+ i:{n:'قصد پیشگیری',i:'heart',items:['یک برنامهٔ مشخص بنویسید: چه چیزی همراه داشته باشید، چه زمانی آزمایش دهید و چه کسی را برای گفت‌وگو انتخاب می‌کنید.','اگر محدودیتی (فرهنگی، رابطه‌ای، دسترسی) مانع است، از ماما یا مشاور سلامت جنسی کمک بگیرید.'],src:['cdc']},
+};
+const PAPREC={items:['اگر هنوز غربالگری نکرده‌اید یا مطمئن نیستید آخرین‌بار کِی بوده، از ماما یا پزشک بپرسید؛ فاصلهٔ غربالگری به سن و روش (پاپ‌اسمیر یا آزمایش HPV) بستگی دارد.','سازمان جهانی بهداشت آزمایش HPV را از ۳۰ سالگی توصیه می‌کند؛ در راهنمای آمریکا پاپ‌اسمیر هر ۳ سال از ۲۱ تا ۲۹ سالگی و سپس ترکیب‌های دیگر تا ۶۵ سالگی است. برنامهٔ مورد قبول کشور خودتان را از مرکز بهداشت بپرسید.','سرطان دهانهٔ رحم با غربالگری منظم و درمان ضایعات پیش‌سرطانی تا حد زیادی قابل پیشگیری است.','هر خونریزی غیرعادی (بین دوره‌ها، بعد از رابطه یا پس از یائسگی) را سریعاً به پزشک نشان دهید؛ منتظر نوبت غربالگری نمانید.'],src:['whocc','whoccg','uspstf']};
+// ====== views ======
+function footerHtml(){
+  return `<div class="kt"><b>${esc(L(UI.kt))}</b></div>
+  <section class="card contact" id="contact" aria-labelledby="ct"><svg class="clogo" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+  <div class="stack" style="gap:8px;min-width:0"><h2 id="ct" style="margin:0">${esc(L(UI.contactT))}</h2>
+  <div class="cname">${esc(L(UI.center))}</div><p class="hint" style="margin:0">${esc(L(UI.builtBy))}</p>
+  <div class="crow">${ic('pin')}<span class="ck">${esc(L(UI.addrL))}</span><span class="cv">${esc(L(UI.addr))}</span><span></span></div>
+  <div class="crow">${ic('mail')}<span class="ck">${esc(L(UI.emailL))}</span><a class="cv" dir="ltr" style="text-align:start" href="mailto:${CONTACT.email}">${CONTACT.email}</a><button type="button" class="cp" data-act="copy" data-v="email">${esc(L(UI.copy))}</button></div>
+  <div class="crow">${ic('phone')}<span class="ck">${esc(L(UI.telL))}</span><a class="cv" dir="ltr" style="text-align:start" href="tel:${CONTACT.tel}">021-82883550</a><button type="button" class="cp" data-act="copy" data-v="tel">${esc(L(UI.copy))}</button></div>
+  </div></section><p class="fine">${esc(L(UI.disc))}</p>`;
+}
+function chrome(){
+  const d=document.documentElement;d.setAttribute('lang','fa');d.setAttribute('dir','rtl');
+  d.style.setProperty('--fs',FS[S.fs]);
+  if(theme==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',theme);
+  $('#brandName').textContent=L(UI.brand);$('#brandSub').textContent=L(UI.center);document.title=L(UI.brand);
+  $('#sizeSeg').setAttribute('aria-label',L(UI.sizeL));
+  $('#sizeSeg').innerHTML=['A','A+','A++'].map((t,i)=>`<button type="button" data-act="fs" data-v="${i}" aria-pressed="${i===S.fs}" aria-label="${esc(L(UI.sizeL))} ${i+1}" dir="ltr">${t}</button>`).join('');
+  $('#langSeg').innerHTML='';$('#langSeg').style.display='none';
+  const isDark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+  $('#themeSeg').innerHTML=['light','dark'].map(k=>`<button type="button" data-act="theme" data-v="${k}" aria-pressed="${(k==='dark')===isDark}">${L(UI.theme[k])}</button>`).join('');
+  $('#foot').innerHTML=footerHtml();
+}
+function introView(){
+  $('#app').innerHTML=`<section class="stack"><h1>${esc(L(UI.h1))}</h1><p class="lead">${esc(L(UI.lead))}</p>
+  <div class="notice">${ic('info')}<span>${esc(L(UI.notDx))}</span></div></section>
+  <section class="card stack">
+  <div class="field"><label for="age">${esc(L(UI.ageL))}</label><input id="age" type="number" inputmode="numeric" min="18" max="99" value="${esc(S.age)}" autocomplete="off"><div class="hint" id="ageHint">${esc(S.age!==''&&!ageOk()?L(UI.ageNote):L(UI.ageHint))}</div></div>
+  <div class="lbl">${esc(L(UI.pick))}</div>
+  <div class="grid2">${[['sti','m1','m1d'],['pap','m2','m2d']].map(([k,a,b])=>`<button type="button" class="choice" data-act="mod" data-v="${k}" aria-pressed="${S.mod===k}"><b>${ic(k==='sti'?'info':'heart')}${esc(L(UI[a]))}</b><span>${esc(L(UI[b]))}</span></button>`).join('')}</div>
+  <div class="row"><button type="button" class="btn fwd" id="startBtn" data-act="start" ${ageOk()&&S.mod?'':'disabled'}>${esc(L(UI.start))}${ic('arrow')}</button></div></section>`;
+}
+function qView(){
+  const Q=QS(),q=Q[S.qi],last=S.qi===Q.length-1,pct=Math.round(100*S.qi/Q.length);
+  const hint=q.sec==='k'?'':q.sec==='p'?'':'';
+  $('#app').innerHTML=`<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+  <section class="card"><div class="meta"><span class="chip">${ic(SECI[q.sec])}${esc(SECN[q.sec])}</span><span>${esc(fill(L(UI.qOf),{a:fmt(S.qi+1),b:fmt(Q.length)}))}</span></div>
+  <p class="hint" style="margin:8px 0 0">${esc(fromTxt())}</p>
+  <h2 id="qh" tabindex="-1" style="margin-top:12px">${esc(q.t)}</h2>
+  <div class="opts" role="radiogroup" aria-labelledby="qh">${q.o.map((o,i)=>`<label class="opt ${S.ans[q.id]===i?'on':''}"><input type="radio" name="q" value="${i}" ${S.ans[q.id]===i?'checked':''}><span>${esc(o.t)}</span></label>`).join('')}</div></section>
+  <div class="row between"><button type="button" class="btn ghost back" data-act="prev">${ic('arrow')}${esc(L(UI.prev))}</button>
+  <button type="button" class="btn fwd" id="nextBtn" data-act="next" ${answered(q)?'':'disabled'}>${esc(L(last?UI.finish:UI.next))}${ic('arrow')}</button></div>`;
+}
+const barRow=(icon,name,txt,pct)=>`<div class="dom">${ic(icon)}<b>${esc(name)}</b><span class="st v-good">${esc(txt)}</span><div class="bar"><i style="width:${Math.max(3,pct)}%;background:var(--accent)"></i></div></div>`;
+function lines(R){
+  if(R.mod==='sti')return [['k',SECN.k,fmt(R.kn)+' از '+fmt(R.kmax)+' ('+fmt(Math.round(100*R.kn/R.kmax))+'٪)',100*R.kn/R.kmax],
+    ['v',SECN.v,'میانگین '+fmt1(R.v)+' از ۴',25*R.v],['e',SECN.e,'میانگین '+fmt1(R.e)+' از ۴',25*R.e],['i',SECN.i,'میانگین '+fmt1(R.i)+' از ۴',25*R.i]];
+  return [['p',SECN.p,'جمع '+fmt(R.sum)+' از '+fmt(R.max)+' · میانگین '+fmt1(R.mean)+' از ۵',20*R.mean]];
+}
+function recBlocks(R){
+  if(R.mod==='sti'){
+    const f=[];if(R.kn/R.kmax<0.7)f.push('k');if(R.v<2.5)f.push('v');if(R.e<2.5)f.push('e');if(R.i<2.5)f.push('i');
+    return {focus:f,html:f.map(k=>`<article class="rec warn"><h3>${ic(RECS[k].i)}${esc(RECS[k].n)}</h3><ul>${RECS[k].items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${srcLinks(RECS[k].src)}</article>`).join('')};
+  }
+  const low=R.low.length?`<article class="rec warn"><h3>${ic('alert')}${esc(L(UI.lowT))}</h3><ul>${R.low.map(q=>`<li><b>${esc(q.t)}</b><br>${esc(q.tip)}</li>`).join('')}</ul></article>`:'';
+  return {focus:R.low,html:low+`<article class="rec good"><h3>${ic('heart')}غربالگری سرطان دهانهٔ رحم</h3><ul>${PAPREC.items.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${srcLinks(PAPREC.src)}</article>`};
+}
+function resultView(){
+  const R=compute();window.__R=R;const B=recBlocks(R);
+  const rev=R.mod==='sti'?`<section class="card stack"><h2 style="margin:0">${esc(L(UI.reviewT))}</h2>${R.wrong.length?R.wrong.map(q=>{const mine=q.o[S.ans[q.id]].t,okT=q.key?UI.true_.fa:UI.false_.fa;
+    return `<article class="rec warn"><p style="margin:0"><b>${esc(q.t)}</b></p><p class="hint" style="margin:4px 0">${esc(L(UI.yourAns))}: ${esc(mine)} · ${esc(L(UI.correct))}: ${esc(okT)}</p><p style="margin:0">${esc(q.why)}</p>${srcLinks(q.src)}</article>`;}).join(''):`<p>${esc(L(UI.reviewNone))}</p>`}</section>`:'';
+  $('#app').innerHTML=`<section class="card stack"><h2 style="margin:0">${esc(L(UI.domsT))}</h2><p class="hint" style="margin:0">${esc(fromTxt())}</p><div class="doms">${lines(R).map(x=>barRow(SECI[x[0]],x[1],x[2],x[3])).join('')}</div><div class="notice">${ic('info')}<span>${esc(L(UI.noCut))}</span></div></section>
+  ${rev}
+  ${B.html?`<section class="card"><h2>${esc(L(UI.recT))}</h2>${B.html}</section>`:''}
+  <section class="card stack"><div id="pdfMsg" aria-live="polite" class="hint"></div><div class="row"><button type="button" class="btn gold" id="pdfBtn" data-act="pdf">${ic('dl')}${esc(L(UI.pdf))}</button><button type="button" class="btn ghost" data-act="again">${ic('redo')}${esc(L(UI.again))}</button></div></section>
+  <details><summary>${ic('info')}&nbsp;${esc(L(UI.methodT))}</summary><p style="margin-top:12px">${esc(L(UI.methodP))}</p><p>${esc(L(UI.limits))}</p>
+   <h3 style="margin-top:10px">${esc(L(UI.src))}</h3><ol class="src" style="padding-inline-start:22px">${Object.keys(SRC).map(k=>`<li><span dir="ltr">${esc(SRC[k].t)}</span> ${SRC[k].u?`<a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(SRC[k].u)}</a>`:''}${SRC[k].local?` <span class="loc">${esc(L(UI.localL))}</span>`:''}</li>`).join('')}</ol></details>`;
+}
+function render(){chrome();if(S.step==='intro')introView();else if(S.step==='q')qView();else resultView();}
+
+// ====== PDF ======
+function makePdf(jpegs,wpx,hpx,title,lang){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length;};
+  const obj=(n,head,stream)=>{offs[n]=len;push(n+' 0 obj\n'+head+'\n');if(stream){push('stream\n');push(stream);push('\nendstream\n');}push('endobj\n');};
+  const N=jpegs.length;
+  push('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R /Lang ('+lang+') >>');
+  obj(2,'<< /Type /Pages /Kids ['+jpegs.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+N+' >>');
+  jpegs.forEach((j,i)=>{const pg=3+3*i,ct=pg+1,im=pg+2,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(pg,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+ct+' 0 R >>');
+    obj(ct,'<< /Length '+cs.length+' >>',enc.encode(cs));
+    obj(im,'<< /Type /XObject /Subtype /Image /Width '+wpx+' /Height '+hpx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.length+' >>',j);});
+  const hex=t=>'FEFF'+[...t].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+  obj(3+3*N,'<< /Title <'+hex(title)+'> >>');const total=4+3*N,xr=len;
+  push('xref\n0 '+total+'\n0000000000 65535 f \n');
+  for(let n=1;n<total;n++)push(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  push('trailer\n<< /Size '+total+' /Root 1 0 R /Info '+(3+3*N)+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  const out=new Uint8Array(len);let p=0;for(const u of parts){out.set(u,p);p+=u.length;}
+  return out.buffer;
+}
+async function buildPdf(){
+  const R=window.__R||compute(),rtl=LANGS[S.lang].dir==='rtl',W=1240,H=1754,M=90,F='Vazirmatn, Tahoma, sans-serif';
+  await Promise.all(['400','700','800'].map(w=>document.fonts.load(`${w} 24px Vazirmatn`,'ابجد abc 123')));
+  const pages=[];let cv,ctx,y;
+  const newPage=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;ctx=cv.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);pages.push(cv);y=M;};
+  const col={ok:'#1C7437',att:'#8F5600',ref:'#B3261E',na:'#4D6252'};
+  function text(str,o={}){
+    const size=o.size||26,weight=o.weight||400,color=o.color||'#13261A',r=o.rtl===undefined?rtl:o.rtl,lh=size*1.65,ind=o.indent||0;
+    ctx.font=`${weight} ${size}px ${F}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';
+    const maxW=W-2*M-ind,x=r?W-M-ind:M+ind,lines=[];let cur='';
+    for(const word of String(str).split(' ')){let w=word;
+      while(ctx.measureText(w).width>maxW){let i=w.length;while(i>1&&ctx.measureText(w.slice(0,i)).width>maxW)i--;if(cur){lines.push(cur);cur='';}lines.push(w.slice(0,i));w=w.slice(i);}
+      const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}
+    if(cur)lines.push(cur);
+    for(const ln of lines){if(y+lh>H-M){newPage();ctx.font=`${weight} ${size}px ${F}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';}
+      ctx.fillText(ln,x,y+size);y+=lh;}
+    y+=o.gap||0;
+  }
+  newPage();
+  try{
+    const raw=document.getElementById('emblem').innerHTML.replace(/var\(--logo-g\)/g,'#1E6332').replace(/var\(--logo-y\)/g,'#C2921C');
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 195 215 170" width="430" height="340">${raw}</svg>`;
+    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+    ctx.drawImage(img,rtl?W-M-150:M,y,150,119);y+=134;
+  }catch(e){}
+  text(L(UI.center),{size:24,weight:700,color:'#C2921C',gap:4});
+  ctx.fillStyle='#C2921C';ctx.fillRect(M,y,W-2*M,3);y+=20;
+  text(L(UI.brand),{size:46,weight:800,color:'#8E2447',gap:4});
+  text(new Date().toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'})+' · '+L(UI.ageL)+': '+fmt(Number(S.age)),{size:22,color:'#4D6252',gap:6});
+  text(L(R.mod==='sti'?UI.m1:UI.m2),{size:32,weight:800,gap:10});
+  text(L(UI.domsT),{size:30,weight:800,gap:6});text(fromTxt(),{size:20,color:'#4D6252',gap:8});
+  for(const x of lines(R)){text(x[1]+': '+x[2],{size:24,weight:700,gap:4});}
+  text(L(UI.noCut),{size:20,color:'#4D6252',gap:14});
+  if(R.mod==='sti'){text(L(UI.reviewT),{size:30,weight:800,gap:6});
+    if(!R.wrong.length)text(L(UI.reviewNone),{size:22,gap:8});
+    for(const q of R.wrong){text(q.t,{size:23,weight:700});text(L(UI.yourAns)+': '+q.o[S.ans[q.id]].t+' · '+L(UI.correct)+': '+(q.key?UI.true_.fa:UI.false_.fa),{size:20,color:'#4D6252'});text(q.why,{size:21,gap:12});}}
+  const B=recBlocks(R);
+  text(L(UI.recT),{size:32,weight:800,gap:8});
+  if(R.mod==='sti'){for(const k of B.focus){text(RECS[k].n,{size:27,weight:800,color:'#8F5600'});for(const t of RECS[k].items)text('• '+t,{size:22,gap:4});y+=8;}}
+  else{for(const q of R.low){text(q.t,{size:22,weight:700});text('• '+q.tip,{size:22,gap:6});}
+    text('غربالگری سرطان دهانهٔ رحم',{size:27,weight:800,color:'#8E2447'});for(const t of PAPREC.items)text('• '+t,{size:22,gap:4});}
+  text(L(UI.src),{size:24,weight:800,gap:4});
+  for(const k of Object.keys(SRC)){text(SRC[k].t,{size:16,color:'#4D6252',rtl:false});if(SRC[k].u)text(SRC[k].u,{size:16,color:'#8E2447',rtl:false,gap:4});}
+  y+=10;text(L(UI.methodT),{size:28,weight:800});text(L(UI.methodP),{size:20,color:'#4D6252',gap:6});text(L(UI.limits),{size:20,color:'#4D6252',gap:10});
+  text(L(UI.disc),{size:21,weight:700,gap:18});
+  text(L(UI.kt),{size:21,weight:700,color:'#8E2447',gap:10});
+  text(L(UI.contactT),{size:28,weight:800,color:'#8E2447'});
+  text(L(UI.center),{size:23,weight:700});text(L(UI.builtBy),{size:20,color:'#4D6252'});
+  text(`${L(UI.addrL)}: ${L(UI.addr)}`,{size:21});
+  text(`${L(UI.emailL)}: ${CONTACT.email}`,{size:21,rtl:false});text(`${L(UI.telL)}: ${CONTACT.tel}`,{size:21,rtl:false});
+  window.__pages=pages;
+  const jpegs=pages.map(c=>{const b=atob(c.toDataURL('image/jpeg',0.9).split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;});
+  return makePdf(jpegs,W,H,'Reproductive health report','fa');
+}
+function reportText(){
+  const R=window.__R||compute(),o=[L(UI.brand)+' · '+L(UI.center),L(R.mod==='sti'?UI.m1:UI.m2)];
+  for(const x of lines(R))o.push('- '+x[1]+': '+x[2]);
+  o.push('');o.push(L(UI.disc));return o.join('\n');
+}
+function showFallback(msg){
+  const imgs=(window.__pages||[]).map((c,i)=>'<img alt="'+esc(L(UI.brand))+' '+(i+1)+'" src="'+c.toDataURL('image/jpeg',0.85)+'" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px">').join('');
+  msg.innerHTML='<div class="notice">'+ic('info')+'<span>'+esc(L(UI.dlFallback))+'</span></div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost" data-act="copyreport">'+esc(L(UI.copyReport))+'</button></div>'
+   +'<textarea id="rtext" readonly rows="6" dir="auto" style="width:100%;margin-top:10px;font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px">'+esc(reportText())+'</textarea>'+imgs;
+}
+async function doPdf(){
+  const msg=$('#pdfMsg'),btn=$('#pdfBtn');btn.disabled=true;msg.textContent=L(UI.pdfBusy);
+  try{
+    const dl=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);
+    const buf=await buildPdf(),name='reproductive-health-report-'+new Date().toISOString().slice(0,10)+'.pdf';
+    if(!dl&&!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='';return;}
+    if(dl){try{await dl.save({filename:name,data:buf});msg.textContent='';return;}catch(e){if(e&&e.code==='declined'){msg.textContent='';return;}}}
+    showFallback(msg);
+  }catch(e){msg.textContent=L(UI.pdfFail)+' ['+String((e&&(e.code||e.message))||e).slice(0,70)+']';}
+  finally{btn.disabled=false;}
+}
+// ====== events ======
+function go(step){S.step=step;render();try{window.scrollTo(0,0);}catch(e){}const h=$('#qh');if(h)h.focus({preventScroll:true});}
+const save=(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==='theme'){theme=v;save('rh_theme',v);render();}
+  else if(a==='fs'){S.fs=Number(v);save('rh_fs',v);render();}
+  else if(a==='mod'){S.mod=v;render();}
+  else if(a==='start'){S.qi=0;go('q');}
+  else if(a==='prev'){if(S.qi===0)go('intro');else{S.qi--;go('q');}}
+  else if(a==='next'){if(S.qi===QS().length-1)go('result');else{S.qi++;go('q');}}
+  else if(a==='again'){S.ans={};S.qi=0;S.mod='';go('intro');}
+  else if(a==='pdf')doPdf();
+  else if(a==='copyreport'){Promise.resolve().then(()=>navigator.clipboard.writeText(reportText())).then(()=>{b.textContent=L(UI.copied);}).catch(()=>{const t=$('#rtext');if(t){t.focus();t.select();}});}
+  else if(a==='copy'){const txt=CONTACT[v];Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>{b.textContent=L(UI.copy);},1500);}).catch(()=>{});}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='q'){const q=QS()[S.qi];S.ans[q.id]=Number(t.value);document.querySelectorAll('.opt').forEach(l=>l.classList.toggle('on',l.contains(t)));$('#nextBtn').disabled=false;}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='age'){S.age=t.value;$('#startBtn').disabled=!(ageOk()&&S.mod);$('#ageHint').textContent=(S.age!==''&&!ageOk())?L(UI.ageNote):L(UI.ageHint);}
+});
+try{const f=Number(localStorage.getItem('rh_fs'));if(f>=0&&f<3)S.fs=f;const th=localStorage.getItem('rh_theme');if(th==='light'||th==='dark')theme=th;}catch(_){}
+render();
+
+</script>
+
+<script src="../assets/bridge.js" data-tool="reproductive"></script>
+</body></html>

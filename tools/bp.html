@@ -1,0 +1,630 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>فشار خون</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/vazirmatn-400.woff2) format('woff2')}@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/vazirmatn-500.woff2) format('woff2')}@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/vazirmatn-700.woff2) format('woff2')}@font-face{font-family:'Vazirmatn';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/vazirmatn-800.woff2) format('woff2')}
+/* Layout: one calm column, large type and large targets; palette from the center's logo: forest green (health, growth) + honey gold (late-life warmth), used on a soft sage ground */
+:root{
+  --fs:1; --bg:#FDF4F0; --surface:#FFFFFF; --ink:#2B1511; --muted:#6E4A43; --line:#EED8D2;
+  --logo-g:#1E6332; --logo-y:#C2921C;
+  --brand:#A8401F; --gold:#C2921C; --gold-ink:#7C5A0B; --honey:#F8EED0;
+  --accent:#A8401F; --accent-soft:#FBE6DE; --on-accent:#FFFFFF;
+  --good:#1C7437; --warn:#8F5600; --bad:#B3261E;
+  --good-soft:#DDF0E1; --warn-soft:#FBEBC6; --bad-soft:#FBE1DE;
+  --font:'BNazanin','B Nazanin',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1F0F0C; --surface:#2C1713; --ink:#FBEDE9; --muted:#D0AAA2; --line:#4F2A23;
+  --logo-g:#66C482; --logo-y:#E2B54B;
+  --brand:#F29A7E; --gold:#E2B54B; --gold-ink:#E8BE5A; --honey:#3A2F12;
+  --accent:#F29A7E; --accent-soft:#43201A; --on-accent:#2E0C07;
+  --good:#72D08C; --warn:#E8B04A; --bad:#F2877D;
+  --good-soft:#173A22; --warn-soft:#3A2E12; --bad-soft:#40201C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1F0F0C; --surface:#2C1713; --ink:#FBEDE9; --muted:#D0AAA2; --line:#4F2A23;
+  --logo-g:#66C482; --logo-y:#E2B54B;
+  --brand:#F29A7E; --gold:#E2B54B; --gold-ink:#E8BE5A; --honey:#3A2F12;
+  --accent:#F29A7E; --accent-soft:#43201A; --on-accent:#2E0C07;
+  --good:#72D08C; --warn:#E8B04A; --bad:#F2877D;
+  --good-soft:#173A22; --warn-soft:#3A2E12; --bad-soft:#40201C; color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:calc(18px*var(--fs))}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.9;font-synthesis:none;
+  padding-block:0 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea,summary,a{font-family:var(--font)}
+.wrap{max-width:780px;margin-inline:auto}
+.ico{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.28em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:16px 12px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.emb{width:60px;height:48px;flex:none}
+.bn{font-weight:800;font-size:1.3rem;line-height:1.3;color:var(--brand)}
+.bs{font-size:.78rem;color:var(--muted);line-height:1.4}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;font-size:.8rem;font-weight:500;color:var(--muted);min-width:44px;min-height:40px;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-top:18px}
+h1{font-size:clamp(1.5rem,5vw,2rem);line-height:1.45;margin:6px 0;font-weight:800;text-wrap:balance;color:var(--brand)}
+h2{font-size:1.2rem;line-height:1.6;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h3{font-size:1rem;margin:0;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+p{margin:0 0 10px}
+.lead{color:var(--muted);max-width:60ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.choice{all:unset;cursor:pointer;display:block;border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);min-width:0;min-height:64px}
+.choice[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.choice b{display:flex;gap:8px;align-items:center;color:var(--brand)}
+.choice span{color:var(--muted);font-size:.85rem}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+label,.lbl{font-weight:700;font-size:.95rem}
+input[type=number],input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0;min-height:56px}
+.hint{font-size:.82rem;color:var(--muted)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;min-height:58px;border-radius:14px;font-weight:700;background:var(--accent);color:var(--on-accent);text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:#1B1403}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+[dir=ltr] .btn.back .ico,[dir=rtl] .btn.fwd .ico{transform:scaleX(-1)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted);flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 14px;border-radius:99px;font-size:.82rem;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:14px;padding:14px 16px;min-height:62px;cursor:pointer;background:var(--bg);min-width:0}
+.opt input{accent-color:var(--accent);width:24px;height:24px;flex:none;margin:0}
+.opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.notice{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;font-size:.92rem;background:var(--honey);color:var(--ink);border:1.5px solid var(--line)}
+.notice.sens{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:700}.notice.sens .ico{color:var(--bad)}
+.notice .ico{color:var(--gold-ink);margin-top:5px}
+.words{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.words b{font-size:1.5rem;padding:10px 22px;border-radius:14px;background:var(--honey);color:var(--gold-ink);border:2px solid var(--gold)}
+.timer{font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand);text-align:center;margin:10px 0}
+/* results */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+@media (max-width:540px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring text{font-family:var(--font);fill:var(--ink)}
+.verdict{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:99px;font-weight:800;font-size:.95rem}
+.v-good{background:var(--good-soft);color:var(--good)}.v-warn{background:var(--warn-soft);color:var(--warn)}.v-bad{background:var(--bad-soft);color:var(--bad)}
+.doms{display:flex;flex-direction:column;gap:10px}
+.dom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.dom .ico{color:var(--brand)}
+.dom .st{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.dom .bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.dom .bar i{display:block;height:100%;border-radius:99px}
+@media (max-width:480px){.dom{grid-template-columns:auto minmax(0,1fr)}.dom .st{grid-column:1/-1;justify-self:start}}
+.rec{border-inline-start:5px solid var(--line);padding:6px 16px;margin-block:12px}
+.rec.bad{border-color:var(--bad)}.rec.warn{border-color:var(--warn)}.rec.good{border-color:var(--good)}
+.rec h3 .ico{color:var(--brand)}
+.rec ul{margin:6px 0 0;padding-inline-start:22px}.rec li{margin-bottom:6px}
+.src{font-size:.78rem;color:var(--muted)}.src a{color:var(--accent)}
+.loc{display:inline-block;padding:1px 10px;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--honey);color:var(--gold-ink);border:1px solid var(--gold);margin-inline-start:6px}
+details{border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.8rem}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+footer{margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.contact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;border-top:4px solid var(--gold)}
+@media (max-width:540px){.contact{grid-template-columns:1fr}}
+.clogo{width:100px;height:80px}
+.cname{font-weight:800;color:var(--brand)}
+.crow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.crow .ico{color:var(--gold-ink);align-self:center}
+.ck{color:var(--muted);font-size:.85rem}.cv{min-width:0;overflow-wrap:anywhere}
+.cp{all:unset;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--accent);border:1.5px solid var(--line);border-radius:10px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center}
+.fine{font-size:.8rem;color:var(--muted)}
+.kt{border:2px solid var(--gold);background:var(--honey);border-radius:16px;padding:16px 20px;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="emblem" viewBox="314 195 215 170">
+<path fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(11.723328%, 38.627625%, 19.750977%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00108691 0.00149296 L -18.488388 0.552944 L -20.377402 2.743105 L -23.84646 -14.046822 L -29.583898 16.271257 L -33.240684 -0.815906 L -36.252155 3.646546 L -37.257282 0.552944 L -51.403372 0.552944 " transform="matrix(0.998785, 0, 0, -0.998785, 446.547961, 301.149929)"/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 435.710938 346.667969 C 435.710938 346.667969 456.058594 327.109375 505.84375 330.664062 L 500.3125 308.539062 C 500.3125 308.539062 503.277344 308.539062 505.84375 309.328125 L 515.921875 339.554688 C 515.921875 339.554688 482.335938 326.714844 435.710938 346.667969 M 508.28125 305.074219 C 505.21875 303.289062 498.582031 302.648438 498.582031 302.648438 L 497.046875 294.609375 C 463.347656 295.375 453.644531 311.203125 453.644531 311.203125 C 472.257812 298.265625 494.238281 299.96875 494.238281 299.96875 L 500.878906 325.246094 C 431.429688 324.480469 421.730469 358.691406 421.730469 358.691406 C 465.132812 328.820312 524.367188 346.691406 524.367188 346.691406 Z M 508.28125 305.074219 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 327.539062 339.554688 L 337.613281 309.328125 C 340.179688 308.539062 343.144531 308.539062 343.144531 308.539062 L 337.613281 330.667969 C 387.398438 327.109375 407.75 346.667969 407.75 346.667969 C 361.125 326.714844 327.539062 339.554688 327.539062 339.554688 M 319.089844 346.691406 C 319.089844 346.691406 378.324219 328.820312 421.730469 358.691406 C 421.730469 358.691406 412.027344 324.480469 342.578125 325.246094 L 349.21875 299.96875 C 349.21875 299.96875 371.199219 298.265625 389.8125 311.203125 C 389.8125 311.203125 380.113281 295.375 346.410156 294.609375 L 344.878906 302.648438 C 344.878906 302.648438 338.238281 303.289062 335.175781 305.074219 Z M 319.089844 346.691406 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 430.136719 336.988281 C 430.136719 336.988281 441.75 317.867188 459.816406 315.472656 C 459.816406 315.472656 443.59375 323.582031 430.136719 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 474.929688 317.867188 C 474.929688 317.867188 444.515625 319.34375 422.582031 351.234375 C 422.582031 351.234375 445.253906 325.609375 474.929688 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 413.320312 336.988281 C 413.320312 336.988281 401.707031 317.867188 383.640625 315.472656 C 383.640625 315.472656 399.863281 323.582031 413.320312 336.988281 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 368.527344 317.867188 C 368.527344 317.867188 398.941406 319.34375 420.878906 351.234375 C 420.878906 351.234375 398.203125 325.609375 368.527344 317.867188 "/>
+<path fill-rule="nonzero" fill="var(--logo-y)" fill-opacity="1" d="M 421.730469 212.03125 C 462.835938 212.03125 496.511719 242.6875 499.683594 281.632812 C 499.847656 279.648438 499.953125 277.648438 499.953125 275.621094 C 499.953125 233.863281 464.929688 200.011719 421.730469 200.011719 C 378.527344 200.011719 343.503906 233.863281 343.503906 275.621094 C 343.503906 277.648438 343.609375 279.648438 343.773438 281.632812 C 346.945312 242.6875 380.621094 212.03125 421.730469 212.03125 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 446.679688 271.289062 C 433.863281 260.496094 420.875 271.289062 420.875 271.289062 C 420.875 271.289062 407.890625 260.496094 395.074219 271.289062 C 382.253906 282.082031 390.351562 302.152344 390.351562 302.152344 C 390.351562 302.152344 394.902344 316.960938 414.804688 327.605469 C 414.804688 327.605469 392.878906 308.394531 393.050781 289.167969 C 393.21875 269.941406 412.277344 266.734375 420.875 277.53125 C 429.476562 266.734375 448.535156 269.941406 448.703125 289.167969 C 448.875 308.394531 426.949219 327.605469 426.949219 327.605469 C 446.851562 316.960938 451.402344 302.152344 451.402344 302.152344 C 451.402344 302.152344 459.5 282.082031 446.679688 271.289062 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 420.878906 267.542969 C 420.878906 267.542969 416.117188 253.9375 410.941406 251.160156 L 407.875 254.523438 C 407.875 254.523438 417.199219 259.28125 420.878906 267.542969 "/>
+<path fill-rule="nonzero" fill="var(--logo-g)" fill-opacity="1" d="M 443.152344 243.019531 C 443.152344 243.019531 419.882812 239.566406 420.878906 262.765625 C 420.878906 262.765625 441.042969 267.367188 443.152344 243.019531 "/>
+</symbol>
+<symbol id="i-act" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></symbol>
+<symbol id="i-diet" viewBox="0 0 24 24"><path d="M12 7.5c-1.5-1.6-5-1.6-6.5 1.4-1.5 3 0 8 2.5 10.5 1.5 1.5 3 .6 4 .6s2.5.9 4-.6c2.5-2.5 4-7.5 2.5-10.5-1.5-3-5-3-6.5-1.4z"/><path d="M12 7.5c0-2 1-3.6 3-4.5"/></symbol>
+<symbol id="i-sleep" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-tob" viewBox="0 0 24 24"><rect x="3" y="14" width="13" height="4" rx=".6"/><path d="M19.5 14v4M22 14v4M4 4l17 17"/></symbol>
+<symbol id="i-alc" viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3zM12 14v7M8.5 21h7"/></symbol>
+<symbol id="i-mind" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-sed" viewBox="0 0 24 24"><path d="M7 3v9h10M7 12v9M17 12v9M7 17h10"/></symbol>
+<symbol id="i-body" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 9.5a4 4 0 0 1 8 0M12 9.5l2.2-2.4"/></symbol>
+<symbol id="i-quick" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-2 4-3 6-.8 1.6-.6 4-3 4-1.7 0-2.5-1.2-2.5-2.5"/><path d="M10 9a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/></symbol>
+<symbol id="i-fall" viewBox="0 0 24 24"><circle cx="15" cy="5" r="2"/><path d="M3 20l6-5 3 1 3-6 5 3M9 15l1-5 4-1"/></symbol>
+<symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.5 9.5l5 5"/></symbol>
+<symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="2"/><path d="M12 8l-2 5 3 2v5M12 8l4 2 2 4M10 13l-3 6"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 4 3 3 0 0 0 5 2V6a2 2 0 0 0-2-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 4 3 3 0 0 1-5 2V6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+
+</svg>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg class="emb" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+      <div><div class="bn" id="brandName"></div><div class="bs" id="brandSub"></div></div>
+    </div>
+    <div class="tools">
+      <a href="../index.html" aria-label="بازگشت به صفحه اصلی" title="بازگشت به صفحه اصلی" style="display:inline-grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);text-decoration:none"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-7h6v7"/></svg></a>
+      <div class="seg" id="sizeSeg" role="group" aria-label="Text size"></div>
+      <div class="seg" id="langSeg" role="group" aria-label="Language"></div>
+      <div class="seg" id="themeSeg" role="group" aria-label="Theme"></div>
+    </div>
+  </header>
+  <main id="app" class="stack"></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+'use strict';
+// ====== Mental health screening: PHQ-9 + GAD-7 + WHO-5 (fa/en). Guideline instruments first; wording is an adapted Persian rendering, not the validated Persian forms ======
+const LANGS={fa:{n:'فارسی',dir:'rtl',loc:'fa-IR'},en:{n:'EN',dir:'ltr',loc:'en-US'},ar:{n:'العربية',dir:'rtl',loc:'ar-EG'}};
+const T=(fa,en)=>({fa,en});
+const O=(v,fa,en)=>({v,t:{fa,en}});
+const UI={
+ brand:T('آرامش ذهن','Calm Mind'),
+ sub:T('غربالگری ساده خلق، اضطراب و بهزیستی روانی','A simple check of mood, anxiety and well-being'),
+ center:T('مرکز پژوهشی سلامت و سبک زندگی','Health and Lifestyle Research Center'),
+ kt:T('با پشتیبانی واحد ترجمان دانش دانشکده علوم پزشکی و مرکز پژوهشی سلامت و سبک زندگی، دانشگاه تربیت مدرس','Supported by the Knowledge Translation Unit of the Faculty of Medical Sciences and the Health and Lifestyle Research Center, Tarbiat Modares University'),
+ h1:T('حال ذهن و دلتان چطور است؟','How are your mind and mood?'),
+ lead:T('با ۲۲ پرسش کوتاه (حدود ۷ دقیقه) نشانه‌های افسردگی، اضطراب و بهزیستی روانی را در دو هفتهٔ گذشته می‌سنجیم و راهکارهای ساده و منبع‌دار پیشنهاد می‌دهیم. ابزارها استاندارد و بین‌المللی‌اند: PHQ-9، GAD-7 و WHO-5.','22 short questions (about 7 minutes) check symptoms of depression, anxiety and well-being over the last two weeks and suggest simple, sourced steps. The tools are standard international scales: PHQ-9, GAD-7 and WHO-5.'),
+ notDx:T('این ابزار تشخیص نیست؛ فقط نشان می‌دهد آیا بهتر است با روان‌شناس یا پزشک صحبت کنید. پاسخ‌های شما جایی ذخیره یا ارسال نمی‌شود.','This is not a diagnosis; it only shows whether it is worth talking to a psychologist or doctor. Your answers are not stored or sent anywhere.'),
+ crisis:T('اگر همین حالا در بحران هستید یا به آسیب زدن به خود فکر می‌کنید: با اورژانس ۱۱۵ یا اورژانس اجتماعی ۱۲۳ تماس بگیرید (یا شمارهٔ اورژانس محلی)، و با یک نفر مورد اعتماد صحبت کنید.','If you are in crisis right now or thinking of harming yourself: call your local emergency number (in Iran: 115 medical, 123 social emergency) and talk to someone you trust.'),
+ ageL:T('سن (سال)','Age (years)'),ageHint:T('این ابزار برای ۱۸ سال و بالاتر است.','This tool is for people aged 18 and over.'),
+ ageNote:T('سن باید بین ۱۸ و ۱۰۰ سال باشد.','Age must be between 18 and 100.'),
+ dxMem:T('در حال حاضر برای افسردگی یا اضطراب درمان می‌شوم','I am currently being treated for depression or anxiety'),
+ dxMemNote:T('در این حالت، نتیجه را فقط برای گفت‌وگو با درمانگرتان استفاده کنید و درمان را خودسرانه تغییر ندهید.','In this case use the result only to talk with your clinician, and do not change treatment on your own.'),
+ start:T('شروع','Start'),next:T('بعدی','Next'),prev:T('قبلی','Back'),finish:T('دیدن نتیجه','See my result'),
+ qOf:T('پرسش {a} از {b}','Question {a} of {b}'),
+ over2:T('در ۲ هفتهٔ گذشته، چند وقت با این مشکل ناراحت بوده‌اید؟','Over the last 2 weeks, how often have you been bothered by this?'),
+ domsT:T('نتیجهٔ سه مقیاس','Your three scales'),
+ recT:T('پیشنهادها (مهم‌ترین اول)','Suggestions (most important first)'),
+ keepT:T('این‌ها را ادامه دهید','Keep these up'),
+ vGood:T('نشانهٔ مهمی دیده نشد','No important signs'),vWarn:T('بهتر است به حال خود توجه کنید و در صورت ادامه با متخصص صحبت کنید','Worth attention; talk to a professional if it continues'),vBad:T('بهتر است به‌زودی با روان‌شناس یا پزشک صحبت کنید','Best to talk to a psychologist or doctor soon'),
+ vNote:T('نتیجه «غربالگری» است نه تشخیص. نمرهٔ بالا یعنی ارزش بررسی دارد، نه اینکه حتماً بیماری وجود دارد. این مشکلات قابل درمان‌اند.','This is a screening result, not a diagnosis. A high score means it is worth checking, not that illness is certain. These problems are treatable.'),
+ lvl:{0:T('حداقل علائم','Minimal'),1:T('خفیف','Mild'),2:T('متوسط','Moderate'),3:T('نسبتاً شدید','Moderately severe'),4:T('شدید','Severe')},
+ st:{ok:T('مطلوب','Good'),att:T('نیازمند توجه','Needs attention'),ref:T('با متخصص صحبت کنید','Talk to a professional')},
+ urgT:T('نکتهٔ فوری','Important'),
+ urgLife:T('گفته‌اید فکرهایی دربارهٔ مردن یا آسیب زدن به خود داشته‌اید. شما تنها نیستید و کمک وجود دارد. همین امروز با یک نفر مورد اعتماد (فرزند، دوست، پزشک) حرف بزنید. اگر احساس خطر فوری می‌کنید با اورژانس ۱۱۵ یا اورژانس اجتماعی ۱۲۳ تماس بگیرید (یا شمارهٔ اورژانس محلی).','You said you have had thoughts of dying or harming yourself. You are not alone and help exists. Please talk to someone you trust (family, a friend, your doctor) today. If you feel in immediate danger call your local emergency number (in Iran: 115 medical, 123 social emergency).'),
+ urgSev:T('نمرهٔ شما در محدودهٔ شدید است؛ مراجعهٔ نزدیک و ارزیابی توسط روان‌پزشک یا روان‌شناس بالینی توصیه می‌شود.','Your score is in the severe range; a prompt assessment by a psychiatrist or clinical psychologist is advised.'),
+ incNote:T('پرسش ۹ را بی‌پاسخ گذاشته‌اید؛ نمرهٔ افسردگی ممکن است کمی کمتر از واقع باشد.','Question 9 was skipped, so the depression score may be slightly under-estimated.'),
+ funcT:T('این مشکلات انجام کارها را چقدر دشوار کرده‌اند؟','How difficult have these problems made your daily life?'),
+ pdf:T('دریافت گزارش PDF (برای نشان دادن به متخصص)','Download PDF report (to show a professional)'),
+ pdfBusy:T('در حال ساخت PDF…','Building PDF…'),pdfFail:T('ساخت یا ذخیره PDF ممکن نشد. دوباره تلاش کنید.','The PDF could not be built or saved. Try again.'),
+ dlFallback:T('دانلود مستقیم در این نمایش ممکن نیست. صفحه‌های گزارش را در زیر می‌بینید؛ روی هر صفحه نگه دارید یا راست‌کلیک کنید و ذخیره کنید. می‌توانید متن گزارش را هم کپی کنید.','Direct download is not available in this view. The report pages are below: long-press or right-click a page to save it. You can also copy the report text.'),
+ copyReport:T('کپی متن گزارش','Copy report text'),again:T('شروع دوباره','Start again'),
+ methodT:T('روش، شواهد و محدودیت‌ها','Method, evidence and limits'),
+ methodP:T('سه مقیاس بین‌المللی به کار رفته است: PHQ-9 (علائم افسردگی؛ برش‌ها ۵، ۱۰، ۱۵، ۲۰)، GAD-7 (اضطراب فراگیر؛ برش‌ها ۵، ۱۰، ۱۵) و WHO-5 (بهزیستی؛ زیر ۵۲٪ یعنی بهزیستی پایین و ۲۸٪ یا کمتر نیازمند بررسی). برای PHQ-9 و GAD-7، نسخه‌های فارسی در پژوهش‌های ایرانی ارزیابی شده‌اند. پیشنهادها از اطلاعات سازمان جهانی بهداشت دربارهٔ افسردگی و اضطراب و از شواهد درمان‌های مبتنی بر رفتار و روان‌درمانی گرفته شده است.','Three international scales are used: PHQ-9 (depressive symptoms; cut-offs 5, 10, 15, 20), GAD-7 (generalised anxiety; cut-offs 5, 10, 15) and WHO-5 (well-being; under 52% means low well-being and 28% or less needs assessment). Persian versions of the PHQ-9 and GAD-7 have been examined in Iranian studies. Suggestions follow WHO information on depression and anxiety and evidence on behavioural and psychological treatments.'),
+ limits:T('محدودیت‌ها: خودگزارشی است؛ متن پرسش‌ها در این اپ ترجمهٔ سادهٔ فارسی است و عین فرم‌های فارسی معتبر نیست؛ نمره‌ها برای غربالگری‌اند نه تشخیص؛ برای نوجوانان و بحران‌های حاد مناسب نیست. هرگز درمان یا دارو را بر پایهٔ این نتیجه شروع یا قطع نکنید.','Limits: self-report; the item wording here is a plain Persian rendering and not the exact validated Persian forms; scores are for screening, not diagnosis; not suited to adolescents or acute crises. Never start or stop treatment or medicines because of this result.'),
+ src:T('منابع','Sources'),
+ disc:T('این ابزار جایگزین ویزیت متخصص نیست. در بحران یا فکر آسیب زدن به خود فوراً با ۱۱۵ یا ۱۲۳ تماس بگیرید.','This tool does not replace a professional visit. In a crisis or with thoughts of self-harm, call emergency services at once (115 or 123 in Iran).'),
+ contactT:T('ارتباط با ما','Contact us'),
+ builtBy:T('این اپ توسط گروه پژوهشی سبک زندگی سالم مرکز پژوهشی سلامت و سبک زندگی ساخته شده است.','This app was built by the Healthy Lifestyle research group of the Health and Lifestyle Research Center.'),
+ addrL:T('نشانی','Address'),addr:T('دانشکده علوم پزشکی، دانشگاه تربیت مدرس','Faculty of Medical Sciences, Tarbiat Modares University'),
+ emailL:T('ایمیل','Email'),telL:T('تلفن','Phone'),copy:T('کپی','Copy'),copied:T('کپی شد','Copied'),
+ theme:{light:T('روشن','Light'),dark:T('تیره','Dark')},sizeL:T('اندازهٔ متن','Text size'),
+ sensNote:T('پرسش حساس؛ می‌توانید آن را رد کنید','Sensitive question; you may skip it'),
+ localL:T('نمونهٔ ایرانی','Iranian sample'),
+ outOf:T('از {n}','of {n}'),
+};
+const DOMS={
+ dep:{n:T('افسردگی (PHQ-9)','Depression (PHQ-9)'),i:'heart',max:27},
+ anx:{n:T('اضطراب (GAD-7)','Anxiety (GAD-7)'),i:'brain',max:21},
+ wel:{n:T('بهزیستی (WHO-5)','Well-being (WHO-5)'),i:'sun',max:100},
+};
+const SRC={
+ phq9:{t:'Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. J Gen Intern Med 2001;16(9):606–613.',u:'https://doi.org/10.1046/j.1525-1497.2001.016009606.x'},
+ gad7:{t:'Spitzer RL, Kroenke K, Williams JBW, Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. Arch Intern Med 2006;166(10):1092–1097.',u:'https://doi.org/10.1001/archinte.166.10.1092'},
+ who5:{t:'Topp CW, Østergaard SD, Søndergaard S, Bech P. The WHO-5 Well-Being Index: a systematic review of the literature. Psychother Psychosom 2015;84(3):167–176.',u:'https://doi.org/10.1159/000376585'},
+ dep:{t:'WHO. Depression – fact sheet.',u:'https://www.who.int/news-room/fact-sheets/detail/depression'},
+ anx:{t:'WHO. Anxiety disorders – fact sheet.',u:'https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders'},
+ gadfa:{t:'Naeinian M, Shaeiri M, Sharif M, Hadian M. To study reliability and validity for a brief measure for assessing generalized anxiety disorder (GAD-7). Clinical Psychology and Personality 2011;9(1):41–50. (Iranian sample)',u:'https://cpap.shahed.ac.ir/article_2647.html',local:true},
+ phqfa:{t:'Rafiey H, Alipour F, LeBeau R, Salimi Y, Ahmadi S. Factor structure of Persian translation of the Patient Health Questionnaire in Iranian earthquake survivors. Iran J Psychiatry Behav Sci 2018;12(4):e59416. (Iranian sample)',u:'https://doi.org/10.5812/ijpbs.59416',local:true},
+};
+const F4=[O(0,'اصلاً','Not at all'),O(1,'چند روز','Several days'),O(2,'بیش از نیمی از روزها','More than half the days'),O(3,'تقریباً هر روز','Nearly every day')];
+const F5=[O(5,'همیشه','All of the time'),O(4,'بیشتر اوقات','Most of the time'),O(3,'بیش از نیمی از اوقات','More than half of the time'),O(2,'کمتر از نیمی از اوقات','Less than half of the time'),O(1,'گاهی','Some of the time'),O(0,'هرگز','At no time')];
+const P=(id,fa,en,extra)=>Object.assign({id,dom:'dep',sec:'phq',t:T(fa,en),o:F4},extra||{});
+const G=(id,fa,en)=>({id,dom:'anx',sec:'gad',t:T(fa,en),o:F4});
+const W=(id,fa,en)=>({id,dom:'wel',sec:'who',t:T(fa,en),o:F5});
+const QS=[
+ P('p1','علاقه یا لذت کمی از انجام کارها داشته‌ام','Little interest or pleasure in doing things'),
+ P('p2','احساس غم، افسردگی یا ناامیدی داشته‌ام','Feeling down, depressed or hopeless'),
+ P('p3','مشکل در به خواب رفتن یا در خواب ماندن، یا زیادخوابی داشته‌ام','Trouble falling or staying asleep, or sleeping too much'),
+ P('p4','احساس خستگی یا بی‌انرژی بودن داشته‌ام','Feeling tired or having little energy'),
+ P('p5','کم‌اشتهایی یا پرخوری داشته‌ام','Poor appetite or overeating'),
+ P('p6','احساس بدی نسبت به خودم داشته‌ام؛ مثلاً اینکه شکست‌خورده‌ام یا خودم یا خانواده‌ام را ناامید کرده‌ام','Feeling bad about myself, or that I am a failure or have let myself or my family down'),
+ P('p7','در تمرکز روی کارها (مثل مطالعه یا تماشای تلویزیون) مشکل داشته‌ام','Trouble concentrating on things, such as reading or watching television'),
+ P('p8','آن‌قدر آهسته حرکت کرده یا حرف زده‌ام که دیگران متوجه شده‌اند؛ یا برعکس، چنان بی‌قرار بوده‌ام که بیشتر از معمول این‌طرف و آن‌طرف رفته‌ام','Moving or speaking so slowly that others noticed; or the opposite, being so restless that I moved around more than usual'),
+ P('p9','فکر کرده‌ام که بهتر است نباشم یا به خودم آسیب بزنم','Thoughts that I would be better off dead, or of hurting myself',{sens:true,o:F4.concat([O(-1,'ترجیح می‌دهم پاسخ ندهم','I prefer not to answer')])}),
+ {id:'pf',dom:'dep',sec:'func',t:UI.funcT,o:[O(0,'اصلاً دشوار نکرده','Not difficult at all'),O(1,'کمی دشوار','Somewhat difficult'),O(2,'خیلی دشوار','Very difficult'),O(3,'بسیار زیاد دشوار','Extremely difficult')]},
+ G('g1','احساس عصبی بودن، اضطراب یا تنش داشته‌ام','Feeling nervous, anxious or on edge'),
+ G('g2','نتوانسته‌ام نگرانی را متوقف یا کنترل کنم','Not being able to stop or control worrying'),
+ G('g3','دربارهٔ چیزهای مختلف بیش از حد نگران بوده‌ام','Worrying too much about different things'),
+ G('g4','آرام شدن برایم سخت بوده است','Trouble relaxing'),
+ G('g5','چنان بی‌قرار بوده‌ام که یک‌جا نشستن برایم سخت بوده است','Being so restless that it is hard to sit still'),
+ G('g6','زود آزرده یا زودرنج شده‌ام','Becoming easily annoyed or irritable'),
+ G('g7','ترسیده‌ام که اتفاق وحشتناکی بیفتد','Feeling afraid, as if something awful might happen'),
+ W('w1','در دو هفتهٔ گذشته احساس شادی و خوش‌روحیگی داشته‌ام','I have felt cheerful and in good spirits'),
+ W('w2','احساس آرامش و آسودگی داشته‌ام','I have felt calm and relaxed'),
+ W('w3','احساس فعال بودن و سرزندگی داشته‌ام','I have felt active and vigorous'),
+ W('w4','با احساس تازگی و استراحت از خواب بیدار شده‌ام','I woke up feeling fresh and rested'),
+ W('w5','زندگی روزانه‌ام پر از چیزهایی بوده که برایم جالب‌اند','My daily life has been filled with things that interest me'),
+];
+const SECN={phq:T('افسردگی','Depression'),gad:T('اضطراب','Anxiety'),func:T('اثر بر زندگی','Daily impact'),who:T('بهزیستی','Well-being')};
+const R_=(imp,keep,src)=>({imp,keep,src});
+const REC={
+ dep:R_({fa:['با روان‌شناس یا پزشک دربارهٔ حال خود صحبت کنید؛ افسردگی با روان‌درمانی (مثل درمان شناختی-رفتاری) و در صورت نیاز دارو قابل درمان است.','فعال‌سازی رفتاری: هر روز یک یا دو کار کوچک و لذت‌بخش یا معنادار (قدم زدن، دیدن دوست، کار دستی) را حتی بدون میل انجام دهید.','خواب و بیداری منظم، نور روز و پیاده‌روی ۳۰ دقیقه‌ای را حفظ کنید؛ الکل و مواد را کنار بگذارید چون خلق را بدتر می‌کنند.'],en:['Talk to a psychologist or doctor about how you feel; depression is treatable with psychotherapy (e.g. cognitive-behavioural therapy) and, if needed, medicines.','Behavioural activation: do one or two small enjoyable or meaningful things each day, even if you do not feel like it.','Keep regular sleep, daylight and a 30-minute walk; avoid alcohol and drugs as they worsen mood.']},
+  T('نشانهٔ مهمی از افسردگی دیده نشد؛ روال خواب، فعالیت و ارتباط با دیگران را حفظ کنید.','No important signs of depression; keep your sleep, activity and social routine.'),['phq9','dep','phqfa']),
+ anx:R_({fa:['اگر نگرانی یا تنش روزها ادامه دارد، با روان‌شناس یا پزشک صحبت کنید؛ اضطراب با روان‌درمانی و در صورت لزوم دارو بهتر می‌شود.','تنفس آهسته: ۴ ثانیه دم، ۶ ثانیه بازدم، ۵ دقیقه، روزی چند بار؛ و تمرین «پایه‌گذاری»: ۵ چیز ببینید، ۴ چیز لمس کنید، ۳ صدا بشنوید.','کافئین و چای پرکیفیت عصر را کم کنید، اخبار را در زمان‌های مشخص و محدود ببینید و نگرانی‌ها را در یک «زمان نگرانی» ثابت یادداشت کنید.'],en:['If worry or tension lasts for days, talk to a psychologist or doctor; anxiety improves with psychotherapy and, if needed, medicines.','Slow breathing: in 4 seconds, out 6, for 5 minutes a few times a day; and grounding: name 5 things you see, 4 you touch, 3 you hear.','Cut afternoon caffeine, limit news to set times and write worries down in a fixed “worry time”.']},
+  T('نشانهٔ مهمی از اضطراب دیده نشد؛ روش‌های آرام‌سازی را ادامه دهید.','No important signs of anxiety; keep up relaxation habits.'),['gad7','anx','gadfa']),
+ wel:R_({fa:['بهزیستی شما پایین است؛ این معمولاً نشانهٔ اولیه است و با کارهای ساده بهتر می‌شود. اگر پایین ماند یا نمره‌ها بالا بود، با متخصص صحبت کنید.','هر روز یک کار برای بدن (حرکت)، یکی برای ذهن (کار مورد علاقه) و یکی برای ارتباط (گفت‌وگو با یک نفر) انجام دهید.','خواب کافی، غذای منظم و وقت گذراندن در طبیعت را جدی بگیرید؛ برای خودتان زمان استراحت بدون فشار بگذارید.'],en:['Your well-being is low; this is often an early signal and improves with simple steps. If it stays low or other scores are high, talk to a professional.','Each day do one thing for the body (movement), one for the mind (something you enjoy) and one for connection (talk to someone).','Take sleep, regular meals and time in nature seriously; schedule rest without pressure.']},
+  T('بهزیستی روانی شما مطلوب است؛ همین عادت‌ها را ادامه دهید.','Your well-being is good; keep these habits.'),['who5']),
+};
+
+const AR={"Calm Mind": "هدوء الذهن", "A simple check of mood, anxiety and well-being": "فحص بسيط للمزاج والقلق والرفاه النفسي", "Health and Lifestyle Research Center": "مركز أبحاث الصحة ونمط الحياة", "Supported by the Knowledge Translation Unit of the Faculty of Medical Sciences and the Health and Lifestyle Research Center, Tarbiat Modares University": "بدعم من وحدة ترجمة المعرفة في كلية العلوم الطبية ومركز أبحاث الصحة ونمط الحياة، جامعة تربية مدرس", "How are your mind and mood?": "كيف حال ذهنك ومزاجك؟", "22 short questions (about 7 minutes) check symptoms of depression, anxiety and well-being over the last two weeks and suggest simple, sourced steps. The tools are standard international scales: PHQ-9, GAD-7 and WHO-5.": "٢٢ سؤالاً قصيراً (نحو ٧ دقائق) تقيس أعراض الاكتئاب والقلق والرفاه النفسي خلال الأسبوعين الماضيين، وتقترح خطوات بسيطة موثقة بالمصادر. الأدوات مقاييس دولية معيارية: PHQ-9 وGAD-7 وWHO-5.", "This is not a diagnosis; it only shows whether it is worth talking to a psychologist or doctor. Your answers are not stored or sent anywhere.": "هذه الأداة ليست تشخيصاً؛ إنها تبيّن فقط ما إذا كان من المفيد التحدث إلى أخصائي نفسي أو طبيب. لا تُحفظ إجاباتك ولا تُرسل إلى أي جهة.", "If you are in crisis right now or thinking of harming yourself: call your local emergency number (in Iran: 115 medical, 123 social emergency) and talk to someone you trust.": "إذا كنت في أزمة الآن أو تفكر في إيذاء نفسك: اتصل برقم الطوارئ المحلي (في إيران: ١١٥ للطوارئ الطبية، ١٢٣ للطوارئ الاجتماعية) وتحدّث إلى شخص تثق به.", "Age (years)": "العمر (بالسنوات)", "This tool is for people aged 18 and over.": "هذه الأداة لمن بلغ ١٨ عاماً فأكثر.", "Age must be between 18 and 100.": "يجب أن يكون العمر بين ١٨ و١٠٠ عام.", "I am currently being treated for depression or anxiety": "أتلقى حالياً علاجاً من الاكتئاب أو القلق", "In this case use the result only to talk with your clinician, and do not change treatment on your own.": "في هذه الحالة استخدم النتيجة فقط للحوار مع معالجك، ولا تغيّر العلاج من تلقاء نفسك.", "Start": "ابدأ", "Next": "التالي", "Back": "السابق", "See my result": "عرض نتيجتي", "Question {a} of {b}": "السؤال {a} من {b}", "Over the last 2 weeks, how often have you been bothered by this?": "خلال الأسبوعين الماضيين، كم مرة أزعجك هذا الأمر؟", "Your three scales": "مقاييسك الثلاثة", "Suggestions (most important first)": "الاقتراحات (الأهم أولاً)", "Keep these up": "واصل هذه العادات", "No important signs": "لا توجد علامات مهمة", "Worth attention; talk to a professional if it continues": "يستحق الانتباه؛ تحدّث إلى مختص إذا استمر", "Best to talk to a psychologist or doctor soon": "الأفضل التحدث قريباً إلى أخصائي نفسي أو طبيب", "This is a screening result, not a diagnosis. A high score means it is worth checking, not that illness is certain. These problems are treatable.": "هذه نتيجة فحص أولي وليست تشخيصاً. الدرجة المرتفعة تعني أن الأمر يستحق التحقق، لا أن المرض مؤكد. هذه المشكلات قابلة للعلاج.", "Minimal": "الحد الأدنى", "Mild": "خفيف", "Moderate": "متوسط", "Moderately severe": "متوسط الشدة إلى شديد", "Severe": "شديد", "Good": "جيد", "Needs attention": "يحتاج إلى انتباه", "Talk to a professional": "تحدّث إلى مختص", "Important": "مهم", "You said you have had thoughts of dying or harming yourself. You are not alone and help exists. Please talk to someone you trust (family, a friend, your doctor) today. If you feel in immediate danger call your local emergency number (in Iran: 115 medical, 123 social emergency).": "ذكرتَ أن لديك أفكاراً عن الموت أو إيذاء النفس. أنت لست وحدك والمساعدة متاحة. تحدّث اليوم إلى شخص تثق به (أحد أفراد الأسرة أو صديق أو طبيبك). وإذا شعرت بخطر فوري فاتصل برقم الطوارئ المحلي (في إيران: ١١٥ للطوارئ الطبية، ١٢٣ للطوارئ الاجتماعية).", "Your score is in the severe range; a prompt assessment by a psychiatrist or clinical psychologist is advised.": "درجتك في النطاق الشديد؛ يُنصح بتقييم سريع لدى طبيب نفسي أو أخصائي نفسي إكلينيكي.", "Question 9 was skipped, so the depression score may be slightly under-estimated.": "تم تخطي السؤال ٩، لذا قد تكون درجة الاكتئاب أقل قليلاً من الواقع.", "How difficult have these problems made your daily life?": "إلى أي مدى جعلت هذه المشكلات حياتك اليومية صعبة؟", "Download PDF report (to show a professional)": "تنزيل تقرير PDF (لعرضه على مختص)", "Building PDF…": "جارٍ إنشاء PDF…", "The PDF could not be built or saved. Try again.": "تعذّر إنشاء PDF أو حفظه. حاول مرة أخرى.", "Direct download is not available in this view. The report pages are below: long-press or right-click a page to save it. You can also copy the report text.": "التنزيل المباشر غير متاح في هذا العرض. صفحات التقرير أدناه: اضغط مطولاً أو انقر بزر الفأرة الأيمن على الصفحة لحفظها. يمكنك أيضاً نسخ نص التقرير.", "Copy report text": "نسخ نص التقرير", "Start again": "ابدأ من جديد", "Method, evidence and limits": "المنهج والأدلة والحدود", "Three international scales are used: PHQ-9 (depressive symptoms; cut-offs 5, 10, 15, 20), GAD-7 (generalised anxiety; cut-offs 5, 10, 15) and WHO-5 (well-being; under 52% means low well-being and 28% or less needs assessment). Persian versions of the PHQ-9 and GAD-7 have been examined in Iranian studies. Suggestions follow WHO information on depression and anxiety and evidence on behavioural and psychological treatments.": "استُخدمت ثلاثة مقاييس دولية: PHQ-9 (أعراض الاكتئاب؛ حدود الفصل ٥ و١٠ و١٥ و٢٠)، وGAD-7 (القلق العام؛ ٥ و١٠ و١٥)، وWHO-5 (الرفاه؛ أقل من ٥٢٪ يعني رفاهاً منخفضاً و٢٨٪ أو أقل يحتاج إلى تقييم). دُرست النسخ الفارسية من PHQ-9 وGAD-7 في دراسات إيرانية. تستند الاقتراحات إلى معلومات منظمة الصحة العالمية عن الاكتئاب والقلق وإلى أدلة العلاجات السلوكية والنفسية.", "Limits: self-report; the item wording here is a plain Persian rendering and not the exact validated Persian forms; scores are for screening, not diagnosis; not suited to adolescents or acute crises. Never start or stop treatment or medicines because of this result.": "الحدود: تقرير ذاتي؛ صياغة البنود هنا ترجمة مبسطة ولا تطابق النسخ المعتمدة؛ الدرجات للفحص الأولي لا للتشخيص؛ لا تناسب المراهقين ولا الأزمات الحادة. لا تبدأ العلاج أو الدواء أو توقفه بناءً على هذه النتيجة.", "Sources": "المصادر", "This tool does not replace a professional visit. In a crisis or with thoughts of self-harm, call emergency services at once (115 or 123 in Iran).": "لا تغني هذه الأداة عن زيارة المختص. في الأزمات أو عند أفكار إيذاء النفس اتصل بالطوارئ فوراً (١١٥ أو ١٢٣ في إيران).", "Contact us": "اتصل بنا", "This app was built by the Healthy Lifestyle research group of the Health and Lifestyle Research Center.": "أعدّ هذا التطبيق فريق أبحاث نمط الحياة الصحي في مركز أبحاث الصحة ونمط الحياة.", "Address": "العنوان", "Faculty of Medical Sciences, Tarbiat Modares University": "كلية العلوم الطبية، جامعة تربية مدرس", "Email": "البريد", "Phone": "الهاتف", "Copy": "نسخ", "Copied": "تم النسخ", "Light": "فاتح", "Dark": "داكن", "Text size": "حجم النص", "Sensitive question; you may skip it": "سؤال حساس؛ يمكنك تخطيه", "Iranian sample": "عيّنة إيرانية", "of {n}": "من {n}", "Depression (PHQ-9)": "الاكتئاب (PHQ-9)", "Anxiety (GAD-7)": "القلق (GAD-7)", "Well-being (WHO-5)": "الرفاه (WHO-5)", "Depression": "الاكتئاب", "Anxiety": "القلق", "Daily impact": "الأثر اليومي", "Well-being": "الرفاه", "Talk to a psychologist or doctor about how you feel; depression is treatable with psychotherapy (e.g. cognitive-behavioural therapy) and, if needed, medicines.": "تحدّث إلى أخصائي نفسي أو طبيب عمّا تشعر به؛ الاكتئاب قابل للعلاج بالعلاج النفسي (مثل العلاج المعرفي السلوكي) وبالأدوية عند الحاجة.", "Behavioural activation: do one or two small enjoyable or meaningful things each day, even if you do not feel like it.": "التنشيط السلوكي: افعل كل يوم شيئاً أو شيئين صغيرين ممتعين أو ذوي معنى، حتى لو لم تكن لديك رغبة.", "Keep regular sleep, daylight and a 30-minute walk; avoid alcohol and drugs as they worsen mood.": "حافظ على نوم منتظم وضوء النهار ومشي ٣٠ دقيقة؛ وتجنب الكحول والمخدرات لأنها تزيد المزاج سوءاً.", "No important signs of depression; keep your sleep, activity and social routine.": "لا توجد علامات مهمة على الاكتئاب؛ حافظ على روتين نومك ونشاطك وتواصلك الاجتماعي.", "If worry or tension lasts for days, talk to a psychologist or doctor; anxiety improves with psychotherapy and, if needed, medicines.": "إذا استمر القلق أو التوتر أياماً فتحدّث إلى أخصائي نفسي أو طبيب؛ يتحسن القلق بالعلاج النفسي وبالأدوية عند الحاجة.", "Slow breathing: in 4 seconds, out 6, for 5 minutes a few times a day; and grounding: name 5 things you see, 4 you touch, 3 you hear.": "التنفس البطيء: شهيق ٤ ثوانٍ وزفير ٦ ثوانٍ لمدة ٥ دقائق عدة مرات يومياً؛ وتمرين التأريض: سمِّ ٥ أشياء تراها و٤ تلمسها و٣ تسمعها.", "Cut afternoon caffeine, limit news to set times and write worries down in a fixed “worry time”.": "قلل كافيين العصر، وحدّد أوقاتاً ثابتة لمتابعة الأخبار، ودوّن مخاوفك في «وقت قلق» محدد.", "No important signs of anxiety; keep up relaxation habits.": "لا توجد علامات مهمة على القلق؛ واصل عادات الاسترخاء.", "Your well-being is low; this is often an early signal and improves with simple steps. If it stays low or other scores are high, talk to a professional.": "رفاهك منخفض؛ وهذا غالباً إشارة مبكرة تتحسن بخطوات بسيطة. إذا بقي منخفضاً أو ارتفعت الدرجات الأخرى فتحدّث إلى مختص.", "Each day do one thing for the body (movement), one for the mind (something you enjoy) and one for connection (talk to someone).": "افعل كل يوم شيئاً للجسد (حركة)، وشيئاً للذهن (ما تحب)، وشيئاً للتواصل (حديث مع شخص).", "Take sleep, regular meals and time in nature seriously; schedule rest without pressure.": "اهتم بالنوم الكافي والوجبات المنتظمة وقضاء وقت في الطبيعة؛ وخصص وقتاً للراحة دون ضغط.", "Your well-being is good; keep these habits.": "رفاهك النفسي جيد؛ واصل هذه العادات.", "Little interest or pleasure in doing things": "اهتمام أو متعة قليلة في فعل الأشياء", "Not at all": "أبداً", "Several days": "عدة أيام", "More than half the days": "أكثر من نصف الأيام", "Nearly every day": "تقريباً كل يوم", "Feeling down, depressed or hopeless": "الشعور بالحزن أو الاكتئاب أو اليأس", "Trouble falling or staying asleep, or sleeping too much": "صعوبة في النوم أو الاستمرار فيه، أو النوم أكثر من اللازم", "Feeling tired or having little energy": "الشعور بالتعب أو قلة الطاقة", "Poor appetite or overeating": "ضعف الشهية أو الإفراط في الأكل", "Feeling bad about myself, or that I am a failure or have let myself or my family down": "الشعور بالسوء تجاه نفسي، أو أنني فاشل أو خذلت نفسي أو أسرتي", "Trouble concentrating on things, such as reading or watching television": "صعوبة التركيز على الأشياء، كالقراءة أو مشاهدة التلفاز", "Moving or speaking so slowly that others noticed; or the opposite, being so restless that I moved around more than usual": "التحرك أو الكلام ببطء شديد لدرجة لاحظها الآخرون؛ أو العكس، فرط الحركة والتململ أكثر من المعتاد", "Thoughts that I would be better off dead, or of hurting myself": "أفكار بأنه من الأفضل لو لم أكن موجوداً أو بإيذاء نفسي", "I prefer not to answer": "أفضّل عدم الإجابة", "Not difficult at all": "ليس صعباً على الإطلاق", "Somewhat difficult": "صعب إلى حد ما", "Very difficult": "صعب جداً", "Extremely difficult": "صعب للغاية", "Feeling nervous, anxious or on edge": "الشعور بالعصبية أو القلق أو التوتر", "Not being able to stop or control worrying": "عدم القدرة على إيقاف القلق أو السيطرة عليه", "Worrying too much about different things": "القلق المفرط بشأن أمور مختلفة", "Trouble relaxing": "صعوبة الاسترخاء", "Being so restless that it is hard to sit still": "فرط التململ بحيث يصعب الجلوس ساكناً", "Becoming easily annoyed or irritable": "الانزعاج بسهولة أو سرعة الانفعال", "Feeling afraid, as if something awful might happen": "الشعور بالخوف كأن شيئاً فظيعاً قد يحدث", "I have felt cheerful and in good spirits": "شعرت بالبهجة وحسن المزاج", "All of the time": "طوال الوقت", "Most of the time": "معظم الوقت", "More than half of the time": "أكثر من نصف الوقت", "Less than half of the time": "أقل من نصف الوقت", "Some of the time": "بعض الوقت", "At no time": "لم يحدث أبداً", "I have felt calm and relaxed": "شعرت بالهدوء والاسترخاء", "I have felt active and vigorous": "شعرت بالنشاط والحيوية", "I woke up feeling fresh and rested": "استيقظت وأنا أشعر بالانتعاش والراحة", "My daily life has been filled with things that interest me": "كانت حياتي اليومية مليئة بأشياء تهمني"};
+(function w(o){if(o&&typeof o==='object'){if(typeof o.en==='string'&&typeof o.fa==='string')o.ar=AR[o.en]||o.en;else if(Array.isArray(o.en)&&Array.isArray(o.fa))o.ar=o.en.map(x=>AR[x]||x);else for(const k in o)w(o[k]);}})([UI,DOMS,SECN,REC,QS]);
+// ====== Blood-pressure app overrides (fa/en/ar) on top of the shared scaffold ======
+const T3=(fa,en,ar)=>({fa,en,ar});
+const O3=(v,fa,en,ar)=>({v,t:{fa,en,ar}});
+Object.assign(UI,{
+ brand:T3('فشار خون','Blood Pressure','ضغط الدم'),
+ sub:T3('غربالگری ساده فشار خون و عوامل خطر قابل‌پیشگیری','A simple check of blood pressure and preventable risk factors','فحص بسيط لضغط الدم وعوامل الخطر القابلة للوقاية'),
+ h1:T3('فشار خونتان چطور است؟','How is your blood pressure?','كيف ضغط دمك؟'),
+ lead:T3('با ۱۳ پرسش کوتاه (حدود ۴ دقیقه) آخرین فشار خون اندازه‌گیری‌شده، پیگیری و دارو، عادت‌های مؤثر بر فشار خون، عوامل خطر و نشانه‌های هشدار را می‌سنجیم و راهکارهای ساده و منبع‌دار پیشنهاد می‌دهیم. ردهٔ فشار خون بر پایهٔ راهنمای ESH ۲۰۲۳ و تعریف سازمان جهانی بهداشت است.','13 short questions (about 4 minutes) check your last measured blood pressure, follow-up and medicines, habits that affect blood pressure, risk factors and warning signs, and suggest simple, sourced steps. Blood-pressure categories follow the 2023 ESH guideline and the WHO definition.','١٣ سؤالاً قصيراً (نحو ٤ دقائق) تقيس آخر قياس لضغط الدم والمتابعة والدواء والعادات المؤثرة على الضغط وعوامل الخطر وعلامات الإنذار، وتقترح خطوات بسيطة موثقة. تستند فئات ضغط الدم إلى إرشادات ESH ٢٠٢٣ وتعريف منظمة الصحة العالمية.'),
+ notDx:T3('این ابزار تشخیص نیست و فشارسنج را جایگزین نمی‌کند. تشخیص فشار خون بالا نیاز به اندازه‌گیری در دو روز مختلف و ارزیابی پزشک دارد. پاسخ‌های شما جایی ذخیره یا ارسال نمی‌شود.','This is not a diagnosis and does not replace measuring your blood pressure. Diagnosing hypertension needs readings on two different days and a clinician’s assessment. Your answers are not stored or sent anywhere.','هذه الأداة ليست تشخيصاً ولا تغني عن قياس ضغط الدم. يحتاج تشخيص ارتفاع الضغط إلى قياسات في يومين مختلفين وتقييم من الطبيب. لا تُحفظ إجاباتك ولا تُرسل إلى أي جهة.'),
+ crisis:T3('اگر فشار خون بالا همراه با درد قفسهٔ سینه، تنگی نفس، ضعف یا کرختی یک‌طرفهٔ بدن، اختلال گفتار یا سردرد ناگهانی و شدید است، فوراً با اورژانس (۱۱۵) تماس بگیرید.','If high blood pressure comes with chest pain, shortness of breath, one-sided weakness or numbness, trouble speaking or a sudden severe headache, call emergency services at once (115 in Iran).','إذا ترافق ارتفاع الضغط مع ألم في الصدر أو ضيق في التنفس أو ضعف أو خدر في جانب واحد أو اضطراب في الكلام أو صداع شديد مفاجئ فاتصل بالطوارئ فوراً (١١٥ في إيران).'),
+ dxMem:T3('پزشک به من گفته فشار خون بالا دارم','A doctor has told me I have high blood pressure','أخبرني الطبيب أنني مصاب بارتفاع ضغط الدم'),
+ dxMemNote:T3('در این صورت از نتیجه فقط برای گفت‌وگو با پزشک‌تان استفاده کنید و دارو را خودسرانه تغییر ندهید. هدف فشار برای شما را پزشک تعیین می‌کند.','In this case use the result only to talk with your doctor and do not change your medicine on your own. Your doctor sets your blood-pressure target.','في هذه الحالة استخدم النتيجة فقط للحوار مع طبيبك ولا تغيّر دواءك من تلقاء نفسك. الطبيب هو من يحدد هدف ضغطك.'),
+ qOf:T3('پرسش {a} از {b}','Question {a} of {b}','السؤال {a} من {b}'),
+ over2:T3('','',''),
+ funcT:T3('آخرین فشار گزارش‌شده توسط شما:','Last blood pressure you reported:','آخر ضغط دم أبلغتَ عنه:'),
+ domsT:T3('وضعیت فشار خون شما','Your blood pressure at a glance','ضغط دمك في لمحة'),
+ vGood:T3('نشانهٔ مهمی از مشکل فشار خون دیده نشد','No important blood-pressure problem','لا توجد مشكلة مهمة في ضغط الدم'),
+ vWarn:T3('فشار خون و عادت‌های شما به توجه نیاز دارد؛ اندازه‌گیری و اصلاح عادت‌ها را شروع کنید','Your blood pressure and habits need attention; start measuring and adjusting your habits','ضغط دمك وعاداتك يحتاجان إلى انتباه؛ ابدأ بالقياس وتعديل العادات'),
+ vBad:T3('بهتر است به‌زودی فشار خون‌تان را با پزشک یا مرکز بهداشت بررسی کنید','Best to have your blood pressure checked by a doctor or health centre soon','الأفضل فحص ضغط دمك قريباً لدى طبيب أو مركز صحي'),
+ vNote:T3('نتیجه «غربالگری» است نه تشخیص. فشار خون بالا معمولاً علامت ندارد و با کنترل منظم، دارو و اصلاح شیوهٔ زندگی قابل کنترل است.','This is a screening result, not a diagnosis. High blood pressure usually has no symptoms and can be controlled with regular checks, medicines and lifestyle changes.','هذه نتيجة فحص أولي وليست تشخيصاً. لا يسبب ارتفاع الضغط أعراضاً في الغالب، ويمكن التحكم فيه بالفحص المنتظم والدواء وتعديل نمط الحياة.'),
+ st:{ok:T3('مطلوب','Good','جيد'),att:T3('نیازمند توجه','Needs attention','يحتاج إلى انتباه'),ref:T3('بررسی پزشکی لازم است','Needs medical review','يحتاج إلى مراجعة طبية'),na:T3('نامشخص','Unknown','غير معروف')},
+ urgSev:T3('فشار ۱۸۰/۱۱۰ یا بیشتر، یا نشانه‌های هشدار همراه فشار بالا را همان روز با پزشک یا اورژانس (۱۱۵) در میان بگذارید؛ با درد قفسهٔ سینه، تنگی نفس یا ضعف یک‌طرفه بلافاصله ۱۱۵.','A reading of 180/110 or more, or warning signs with high blood pressure, should be raised with a doctor or emergency care (115) the same day; with chest pain, breathlessness or one-sided weakness call 115 at once.','يجب عرض قراءة ١٨٠/١١٠ أو أكثر، أو علامات الإنذار مع ارتفاع الضغط، على الطبيب أو الطوارئ (١١٥) في اليوم نفسه؛ ومع ألم الصدر أو ضيق النفس أو ضعف في جانب واحد اتصل بـ ١١٥ فوراً.'),
+ urgLife:T3('','',''),incNote:T3('برخی پرسش‌ها بی‌پاسخ ماند؛ نتیجه ممکن است کمی دقیق‌تر شود اگر به همهٔ پرسش‌ها پاسخ دهید.','Some questions were left unanswered; the result may be a little more accurate if you answer them all.','تُركت بعض الأسئلة دون إجابة؛ قد تكون النتيجة أدق قليلاً إذا أجبتَ عنها جميعاً.'),
+ localL:T3('شواهد بومی','Local evidence','أدلة محلية'),
+ pdf:T3('دریافت گزارش PDF (برای نشان دادن به پزشک)','Download PDF report (to show a doctor)','تنزيل تقرير PDF (لعرضه على الطبيب)'),
+ methodT:T3('روش، شواهد و محدودیت‌ها','Method, evidence and limits','المنهج والأدلة والحدود'),
+ methodP:T3('ردهٔ فشار خون بر پایهٔ جدول راهنمای ESH ۲۰۲۳ (مطلوب زیر ۱۲۰/۸۰؛ نرمال ۱۲۰–۱۲۹ و ۸۰–۸۴؛ نرمال‌بالا ۱۳۰–۱۳۹ و/یا ۸۵–۸۹؛ درجهٔ ۱ برابر ۱۴۰–۱۵۹ و/یا ۹۰–۹۹؛ درجهٔ ۲ برابر ۱۶۰–۱۷۹ و/یا ۱۰۰–۱۰۹؛ درجهٔ ۳ برابر ۱۸۰/۱۱۰ یا بیشتر؛ ردهٔ بالاتر از دو عدد ملاک است) و تعریف سازمان جهانی بهداشت (۱۴۰/۹۰ یا بیشتر در اندازه‌گیری دو روز مختلف). توصیه‌های شیوهٔ زندگی از برگهٔ حقایق فشار خون سازمان جهانی بهداشت است: نمک کمتر از ۵ گرم، میوه و سبزی، ۱۵۰ دقیقه فعالیت متوسط در هفته، ترک تنباکو و محدود کردن الکل. پرسش‌های عادت، عوامل خطر و نشانه‌ها را تیم برنامه بر پایهٔ همین منابع نوشته است.','Blood-pressure category follows the 2023 ESH guideline table (optimal below 120/80; normal 120–129 and 80–84; high-normal 130–139 and/or 85–89; grade 1 = 140–159 and/or 90–99; grade 2 = 160–179 and/or 100–109; grade 3 = 180/110 or more; the higher category of the two numbers counts) and the WHO definition (140/90 or more on two different days). Lifestyle advice follows the WHO hypertension fact sheet: salt under 5 g, fruit and vegetables, 150 minutes of moderate activity a week, no tobacco and limiting alcohol. The habit, risk-factor and warning-sign questions were written by the app team from these sources.','تستند فئة ضغط الدم إلى جدول إرشادات ESH ٢٠٢٣ (مثالي أقل من ١٢٠/٨٠؛ طبيعي ١٢٠–١٢٩ و٨٠–٨٤؛ طبيعي مرتفع ١٣٠–١٣٩ و/أو ٨٥–٨٩؛ الدرجة ١ = ١٤٠–١٥٩ و/أو ٩٠–٩٩؛ الدرجة ٢ = ١٦٠–١٧٩ و/أو ١٠٠–١٠٩؛ الدرجة ٣ = ١٨٠/١١٠ أو أكثر؛ وتُعتمد الفئة الأعلى بين الرقمين) وإلى تعريف منظمة الصحة العالمية (١٤٠/٩٠ أو أكثر في يومين مختلفين). وتتبع نصائح نمط الحياة نشرة الحقائق عن ارتفاع ضغط الدم لمنظمة الصحة العالمية: ملح أقل من ٥ غرامات، والفواكه والخضروات، و١٥٠ دقيقة من النشاط المعتدل أسبوعياً، وترك التبغ والحد من الكحول. صاغ فريق التطبيق أسئلة العادات وعوامل الخطر والعلامات استناداً إلى هذه المصادر.'),
+ limits:T3('محدودیت‌ها: خودگزارشی است؛ ردهٔ فشار خون بر پایهٔ عددی است که خودتان به یاد دارید و تشخیص نیست؛ همهٔ پرسش‌ها را تیم برنامه نوشته و پرسشنامهٔ استاندارد نیستند؛ هدف فشار برای افراد دیابتی، بیماران قلبی یا کلیوی را پزشک تعیین می‌کند؛ بزرگسالان ۱۸ سال و بالاتر.','Limits: self-report; the blood-pressure category is based on the number you remember and is not a diagnosis; all questions were written by the app team and are not standard questionnaires; the blood-pressure target for people with diabetes, heart or kidney disease is set by the doctor; adults 18 and over.','الحدود: تقرير ذاتي؛ تعتمد فئة ضغط الدم على الرقم الذي تتذكره وليست تشخيصاً؛ صاغ فريق التطبيق جميع الأسئلة وهي ليست استبيانات معيارية؛ يحدد الطبيب هدف الضغط لمرضى السكري أو القلب أو الكلى؛ للبالغين ١٨ عاماً فأكثر.'),
+ disc:T3('این ابزار جایگزین ویزیت پزشک نیست. با فشار بالا و درد قفسهٔ سینه، تنگی نفس یا ضعف یک‌طرفه بلافاصله ۱۱۵.','This tool does not replace a medical visit. With high blood pressure and chest pain, breathlessness or one-sided weakness, call 115 at once.','لا تغني هذه الأداة عن زيارة الطبيب. مع ارتفاع الضغط وألم الصدر أو ضيق النفس أو الضعف في جانب واحد اتصل بـ ١١٥ فوراً.'),
+});
+for(const k of Object.keys(DOMS))delete DOMS[k];
+Object.assign(DOMS,{
+ bp:{n:T3('آخرین فشار خون','Last blood pressure','آخر قياس لضغط الدم'),i:'pulse',max:4,th:[1,2]},
+ tx:{n:T3('پیگیری و دارو','Follow-up & medicines','المتابعة والدواء'),i:'pill',max:2,th:[1,2]},
+ life:{n:T3('عادت‌های مؤثر','Lifestyle habits','عادات نمط الحياة'),i:'diet',max:7,th:[1,4]},
+ risk:{n:T3('عوامل خطر','Risk factors','عوامل الخطر'),i:'heart',max:2,th:[1,3]},
+ wrn:{n:T3('نشانه‌های هشدار','Warning signs','علامات الإنذار'),i:'alert',max:2,th:[1,2]},
+});
+for(const k of Object.keys(SECN))delete SECN[k];
+Object.assign(SECN,{bp:T3('فشار خون','Blood pressure','ضغط الدم'),tx:T3('پیگیری','Follow-up','المتابعة'),life:T3('عادت‌ها','Habits','العادات'),risk:T3('عوامل خطر','Risk factors','عوامل الخطر'),wrn:T3('هشدار','Warning','إنذار')});
+for(const k of Object.keys(SRC))delete SRC[k];
+Object.assign(SRC,{
+ whoht:{t:'WHO. Hypertension – fact sheet.',u:'https://www.who.int/news-room/fact-sheets/detail/hypertension'},
+ esh:{t:'Mancia G, Kreutz R, Brunström M, et al. 2023 ESH Guidelines for the management of arterial hypertension. J Hypertens 2023;41(12):1874–2071.',u:'https://doi.org/10.1097/HJH.0000000000003480'},
+ whogl:{t:'WHO. Guideline for the pharmacological treatment of hypertension in adults. Geneva: WHO; 2021. ISBN 978-92-4-003398-6.',u:'https://www.who.int/publications-detail-redirect/9789240033986'},
+});
+const NO=['خیر','No','لا'],YES=['بله','Yes','نعم'];
+const Q=(id,dom,fa,en,ar,o,extra)=>Object.assign({id,dom,sec:dom,t:T3(fa,en,ar),o},extra||{});
+const yn=(a,b)=>[O3(a,...NO),O3(b,...YES)];
+const ny=(a,b)=>[O3(a,...YES),O3(b,...NO)];
+QS.length=0;
+QS.push(
+ Q('b1','bp','آخرین فشار خونی که اندازه گرفته‌اید چقدر بود؟ (اگر دو عدد در دو ردهٔ مختلف بود، ردهٔ بالاتر را انتخاب کنید)','What was your last measured blood pressure? (If the two numbers fall in different rows, choose the higher row)','ما كان آخر ضغط دم قست؟ (إذا وقع الرقمان في فئتين مختلفتين فاختر الأعلى)',[
+  O3(0,'کمتر از ۱۲۰ روی ۸۰','Below 120 over 80','أقل من ١٢٠ على ٨٠'),
+  O3(0,'۱۲۰ تا ۱۲۹ و ۸۰ تا ۸۴','120–129 and 80–84','١٢٠–١٢٩ و٨٠–٨٤'),
+  O3(1,'۱۳۰ تا ۱۳۹ و/یا ۸۵ تا ۸۹','130–139 and/or 85–89','١٣٠–١٣٩ و/أو ٨٥–٨٩'),
+  O3(2,'۱۴۰ تا ۱۵۹ و/یا ۹۰ تا ۹۹','140–159 and/or 90–99','١٤٠–١٥٩ و/أو ٩٠–٩٩'),
+  O3(3,'۱۶۰ تا ۱۷۹ و/یا ۱۰۰ تا ۱۰۹','160–179 and/or 100–109','١٦٠–١٧٩ و/أو ١٠٠–١٠٩'),
+  O3(4,'۱۸۰ روی ۱۱۰ یا بیشتر','180 over 110 or more','١٨٠ على ١١٠ أو أكثر'),
+  O3(-1,'نمی‌دانم یا هرگز اندازه نگرفته‌ام','I do not know or have never measured it','لا أعرف أو لم أقِسه قط')]),
+ Q('t1','tx','آیا پزشک تاکنون گفته که فشار خون بالا دارید؟','Has a doctor ever told you that you have high blood pressure?','هل أخبرك طبيب يوماً أن لديك ارتفاعاً في ضغط الدم؟',yn(0,0)),
+ Q('t2','tx','اگر برای فشار خون دارو تجویز شده، چطور مصرف می‌کنید؟','If blood-pressure medicine has been prescribed, how do you take it?','إذا وُصف لك دواء للضغط فكيف تتناوله؟',[O3(0,'دارو برایم تجویز نشده','No medicine prescribed','لم يُوصف لي دواء'),O3(0,'مرتب طبق دستور','Regularly as directed','بانتظام حسب التعليمات'),O3(2,'گاهی فراموش می‌کنم یا خودسرانه قطع کرده‌ام','I sometimes forget or have stopped it on my own','أنسى أحياناً أو أوقفته من تلقاء نفسي')]),
+ Q('l1','life','آیا اغلب روزها نمک اضافه روی غذا می‌ریزید یا غذای شور (ترشی، شورها، کنسرو، چیپس، فرآورده‌های گوشتی فرآوری‌شده) می‌خورید؟','Do you add salt at the table or eat salty foods (pickles, canned food, chips, processed meats) on most days?','هل تضيف الملح إلى الطعام أو تأكل أطعمة مالحة (مخللات، معلبات، شيبس، لحوم مصنعة) في معظم الأيام؟',yn(0,1)),
+ Q('l2','life','آیا هر روز میوه و سبزی کافی (حدود ۵ واحد؛ یک واحد = یک مشت) می‌خورید؟','Do you eat enough fruit and vegetables every day (about 5 portions; one portion is a handful)?','هل تتناول ما يكفي من الفواكه والخضروات يومياً (نحو ٥ حصص؛ الحصة قبضة يد)؟',ny(0,1)),
+ Q('l3','life','آیا بیش از ۳ بار در هفته غذای سرخ‌شده یا چرب (سرخ‌کردنی، کره و دنبه، فست‌فود) می‌خورید؟','Do you eat fried or fatty food (deep-fried food, butter, tail fat, fast food) more than 3 times a week?','هل تأكل أطعمة مقلية أو دسمة (مقليات، زبدة، ألية، وجبات سريعة) أكثر من ٣ مرات أسبوعياً؟',yn(0,1)),
+ Q('l4','life','آیا در هفته دست‌کم ۱۵۰ دقیقه فعالیت بدنی متوسط (مثل پیاده‌روی تند) دارید؟','Do you do at least 150 minutes of moderate physical activity a week (such as brisk walking)?','هل تمارس نشاطاً بدنياً معتدلاً (كالمشي السريع) لمدة ١٥٠ دقيقة أسبوعياً على الأقل؟',ny(0,1)),
+ Q('l5','life','آیا سیگار، قلیان یا تنباکوی دیگر مصرف می‌کنید؟','Do you use cigarettes, waterpipe (hookah) or other tobacco?','هل تدخن السجائر أو الشيشة أو تستخدم تبغاً آخر؟',yn(0,1)),
+ Q('l6','life','(پرسش حساس؛ می‌توانید رد شوید) آیا الکل مصرف می‌کنید؟','(Sensitive question; you may skip) Do you drink alcohol?','(سؤال حساس؛ يمكنك تخطيه) هل تشرب الكحول؟',[O3(0,...NO),O3(1,...YES),O3(-1,'ترجیح می‌دهم پاسخ ندهم','I prefer not to answer','أفضّل عدم الإجابة')],{sens:true}),
+ Q('l7','life','آیا اضافه‌وزن یا چاقی دارید؟ (نمایهٔ توده بدنی ۲۵ یا بیشتر؛ وزن به کیلوگرم تقسیم بر مجذور قد به متر)','Are you overweight or obese? (BMI 25 or more; weight in kg divided by height in metres squared)','هل لديك زيادة في الوزن أو سمنة؟ (مؤشر كتلة الجسم ٢٥ أو أكثر؛ الوزن بالكيلوغرام مقسوماً على مربع الطول بالمتر)',[O3(0,...NO),O3(1,...YES),O3(-1,'نمی‌دانم','I do not know','لا أعرف')]),
+ Q('r1','risk','آیا پدر، مادر یا برادر و خواهر شما فشار خون بالا یا سکتهٔ قلبی یا مغزی زودهنگام (قبل از ۵۵ سالگی در مردان و ۶۵ سالگی در زنان) داشته‌اند؟','Have your parents or siblings had high blood pressure, or an early heart attack or stroke (before 55 in men, 65 in women)?','هل أصيب والداك أو إخوتك بارتفاع ضغط الدم أو نوبة قلبية أو سكتة دماغية مبكرة (قبل ٥٥ عاماً للرجال و٦٥ للنساء)؟',yn(0,1)),
+ Q('r2','risk','آیا پزشک گفته دیابت، بیماری کلیه، بیماری قلبی یا سکتهٔ مغزی دارید؟','Has a doctor told you that you have diabetes, kidney disease, heart disease or a stroke?','هل أخبرك الطبيب أن لديك سكري أو مرض كلى أو مرض قلب أو سكتة دماغية؟',yn(0,1)),
+ Q('w1','wrn','آیا اخیراً سردرد ناگهانی و شدید، درد قفسهٔ سینه، تنگی نفس، تاری دید، ضعف یا کرختی یک‌طرفهٔ بدن یا گیجی داشته‌اید؟','Have you recently had a sudden severe headache, chest pain, shortness of breath, blurred vision, one-sided weakness or numbness, or confusion?','هل عانيت مؤخراً من صداع شديد مفاجئ أو ألم في الصدر أو ضيق في التنفس أو تشوش في الرؤية أو ضعف أو خدر في جانب واحد من الجسم أو تشوش ذهني؟',yn(0,2))
+);
+for(const k of Object.keys(REC))delete REC[k];
+const RS=(imp,keep,src)=>({imp,keep,src});
+Object.assign(REC,{
+ bp:RS({fa:['فشار خونتان را در شرایط درست اندازه بگیرید: ۵ دقیقه نشسته و آرام، پشت صاف، بازو هم‌سطح قلب، بدون چای، قهوه یا سیگار در ۳۰ دقیقهٔ پیش؛ دو بار با فاصلهٔ یک دقیقه و میانگین بگیرید.','تشخیص فشار خون بالا به اندازه‌گیری در دو روز مختلف نیاز دارد. برای ثبت، در خانه چند روز صبح و عصر بسنجید و برگه را نزد پزشک یا مرکز بهداشت ببرید (در ESH برای اندازه‌گیری خانگی ۱۳۵/۸۵ یا بیشتر نشانهٔ فشار بالاست).','فشار ۱۴۰/۹۰ یا بیشتر را حتماً به پزشک نشان دهید؛ در صورت دیابت، بیماری قلبی یا کلیوی، هدف معمولاً کمتر از ۱۳۰/۸۰ است و پزشک تعیین می‌کند.','اگر نمی‌دانید فشارتان چند است، همین هفته در مرکز بهداشت یا داروخانه اندازه بگیرید؛ بیشتر مبتلایان علامتی ندارند.'],en:['Measure under good conditions: seated and relaxed for 5 minutes, back supported, arm at heart level, no tea, coffee or cigarette in the previous 30 minutes; take two readings a minute apart and average them.','Diagnosing hypertension needs readings on two different days. At home, measure morning and evening for several days and bring the log to a doctor or health centre (ESH treats a home reading of 135/85 or more as high).','Show any reading of 140/90 or more to a doctor; with diabetes, heart or kidney disease the target is usually below 130/80 and the doctor sets it.','If you do not know your blood pressure, have it measured at a health centre or pharmacy this week; most people with high blood pressure have no symptoms.'],ar:['قِس ضغطك في ظروف سليمة: جالساً مسترخياً ٥ دقائق، والظهر مسنود، والذراع بمستوى القلب، دون شاي أو قهوة أو سجائر قبلها بـ ٣٠ دقيقة؛ خذ قراءتين بينهما دقيقة واحتسب المتوسط.','يحتاج تشخيص ارتفاع الضغط إلى قياسات في يومين مختلفين. قِس في المنزل صباحاً ومساءً لعدة أيام وأحضر السجل إلى الطبيب أو المركز الصحي (تعدّ ESH قراءة منزلية ١٣٥/٨٥ أو أكثر مرتفعة).','اعرض على الطبيب أي قراءة ١٤٠/٩٠ أو أكثر؛ ومع السكري أو أمراض القلب أو الكلى يكون الهدف عادة أقل من ١٣٠/٨٠ والطبيب هو من يحدده.','إذا كنت لا تعرف ضغطك فقِسه في مركز صحي أو صيدلية هذا الأسبوع؛ فمعظم المصابين بارتفاع الضغط لا تظهر عليهم أعراض.']},
+  T3('فشار خون شما در محدودهٔ مطلوب است؛ دست‌کم سالی یک بار اندازه بگیرید.','Your blood pressure is in a good range; measure it at least once a year.','ضغط دمك في نطاق جيد؛ قِسه مرة في السنة على الأقل.'),['esh','whoht']),
+ tx:RS({fa:['دارو را هرگز خودسرانه قطع یا کم و زیاد نکنید؛ فشار خون بدون علامت هم خطرناک است.','یادآور بگذارید یا از جعبهٔ دارویی هفتگی استفاده کنید؛ اگر عوارض دارد، با پزشک در میان بگذارید تا دارو عوض شود.','به‌طور منظم به پزشک یا مرکز بهداشت مراجعه کنید تا فشار و دارو بازبینی شود.'],en:['Never stop or change your medicine on your own; high blood pressure is dangerous even without symptoms.','Use reminders or a weekly pill box; if the medicine has side effects, tell your doctor so it can be changed.','Attend regular visits to a doctor or health centre so your blood pressure and medicines can be reviewed.'],ar:['لا توقف دواءك ولا تغيّره من تلقاء نفسك؛ فارتفاع الضغط خطير حتى دون أعراض.','استخدم تذكيرات أو علبة أدوية أسبوعية؛ وإذا كان للدواء آثار جانبية فأخبر طبيبك ليغيّره.','راجع الطبيب أو المركز الصحي بانتظام لمراجعة ضغطك وأدويتك.']},
+  T3('پیگیری و مصرف دارو مناسب است.','Follow-up and medicine use look fine.','المتابعة وتناول الدواء جيدان.'),['whogl','whoht']),
+ life:RS({fa:['نمک را به کمتر از ۵ گرم در روز (حدود یک قاشق چای‌خوری، معادل کمتر از ۲ گرم سدیم) برسانید: نمکدان را از سفره بردارید و ترشی، شور، کنسرو و چیپس را کم کنید.','میوه و سبزی بیشتر و چربی‌های سیر و ترانس کمتر؛ آب را نوشیدنی اصلی کنید.','دست‌کم ۱۵۰ دقیقه فعالیت متوسط در هفته (مثلاً ۳۰ دقیقه، ۵ روز) و در ۲ روز یا بیشتر تمرین قدرتی؛ کمتر بنشینید.','تنباکو (سیگار و قلیان) را کنار بگذارید و الکل را کم یا قطع کنید؛ در صورت اضافه‌وزن، کاهش وزن حتی چند کیلو فشار را پایین می‌آورد.'],en:['Bring salt below 5 g a day (about one teaspoon, i.e. under 2 g of sodium): take the salt shaker off the table and cut pickles, salty foods, canned food and chips.','More fruit and vegetables, less saturated and trans fat; make water your main drink.','At least 150 minutes of moderate activity a week (for example 30 minutes on 5 days) plus strength training on 2 or more days; sit less.','Stop tobacco (cigarettes and waterpipe) and cut down or stop alcohol; if overweight, losing even a few kilograms lowers blood pressure.'],ar:['اخفض الملح إلى أقل من ٥ غرامات يومياً (نحو ملعقة صغيرة، أي أقل من ٢ غرام صوديوم): أزل الملاحة عن المائدة وقلل المخللات والأطعمة المالحة والمعلبات والشيبس.','أكثر من الفواكه والخضروات وقلل الدهون المشبعة والمتحولة؛ واجعل الماء مشروبك الأساسي.','١٥٠ دقيقة على الأقل من النشاط المعتدل أسبوعياً (مثلاً ٣٠ دقيقة ٥ أيام) مع تمارين قوة يومين أو أكثر؛ وقلل الجلوس.','أقلع عن التبغ (السجائر والشيشة) وقلل الكحول أو توقف عنه؛ وإن كان وزنك زائداً فإن خسارة بضعة كيلوغرامات تخفض الضغط.']},
+  T3('عادت‌های شما برای فشار خون مناسب است؛ ادامه دهید.','Your habits are good for blood pressure; keep them up.','عاداتك مناسبة لضغط الدم؛ واصلها.'),['whoht']),
+ risk:RS({fa:['سابقهٔ خانوادگی یا بیماری‌های همراه (دیابت، کلیه، قلب) خطر شما را بالا می‌برد؛ فشار خون را دست‌کم سالی یک بار (یا بیشتر طبق نظر پزشک) اندازه بگیرید.','قند، چربی خون و کلیه را طبق نظر پزشک چک کنید؛ هدف فشار در شما ممکن است پایین‌تر از ۱۳۰/۸۰ باشد.'],en:['Family history or related conditions (diabetes, kidney, heart disease) raise your risk; measure your blood pressure at least once a year (or more often as your doctor advises).','Check blood sugar, blood lipids and kidney function as your doctor advises; your blood-pressure target may be below 130/80.'],ar:['يرفع التاريخ العائلي أو الأمراض المصاحبة (السكري، الكلى، القلب) خطرك؛ قِس ضغطك مرة في السنة على الأقل (أو أكثر حسب نصيحة الطبيب).','افحص سكر الدم ودهونه ووظائف الكلى كما ينصح الطبيب؛ وقد يكون هدف ضغطك أقل من ١٣٠/٨٠.']},
+  T3('عامل خطر قابل‌توجهی گزارش نشد.','No notable risk factor reported.','لم يُذكر عامل خطر ملحوظ.'),['whoht','whogl']),
+ wrn:RS({fa:['این نشانه‌ها همراه فشار بالا می‌تواند اورژانس باشد؛ همان لحظه با ۱۱۵ تماس بگیرید یا به نزدیک‌ترین اورژانس بروید.','تا رسیدن کمک، بنشینید یا دراز بکشید و رانندگی نکنید؛ فشار را بارها اندازه نگیرید و دارو اضافه نخورید مگر پزشک گفته باشد.'],en:['These signs with high blood pressure can be an emergency; call 115 at once or go to the nearest emergency department.','Until help arrives, sit or lie down and do not drive; do not repeatedly re-measure or take extra medicine unless a doctor told you to.'],ar:['قد تكون هذه العلامات مع ارتفاع الضغط حالة طارئة؛ اتصل بـ ١١٥ فوراً أو اذهب إلى أقرب طوارئ.','إلى أن تصل المساعدة اجلس أو استلقِ ولا تقد السيارة؛ ولا تكرر القياس كثيراً ولا تتناول دواءً إضافياً إلا بتعليمات الطبيب.']},
+  T3('نشانهٔ هشداری گزارش نشد.','No warning signs reported.','لم تُذكر علامات إنذار.'),['whoht']),
+});
+// ====== logic ======
+const CONTACT={email:'hhlrctmu@gmail.com',tel:'02182883550'};
+const FS=[1,1.15,1.3];
+let S={lang:'fa',step:'intro',qi:0,age:'',who:'self',dxMem:false,fs:0,ans:{},sw:{run:false,ms:0,t0:0,id:0}};
+let theme='auto';
+const L=o=>o[S.lang];
+const fmt=n=>new Intl.NumberFormat(LANGS[S.lang].loc,{maximumFractionDigits:0}).format(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const $=s=>document.querySelector(s);
+const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const NQ=QS.filter(q=>q.type!=='words').length;
+const qNum=i=>QS.slice(0,i+1).filter(q=>q.type!=='words').length;
+const answered=q=>q.type==='words'||S.ans[q.id]!==undefined;
+const val=q=>{const i=S.ans[q.id];return i===undefined?undefined:q.o[i].v;};
+function compute(){
+  const D={};
+  for(const k of Object.keys(DOMS)){
+    const qs=QS.filter(q=>q.dom===k),sum=qs.reduce((s,q)=>{const v=val(q);return s+(v>0?v:0);},0),th=DOMS[k].th;
+    let st=sum>=th[1]?'ref':sum>=th[0]?'att':'ok';
+    if(k==='bp'){const v=val(qs[0]);st=v===undefined||v<0?'na':v>=2?'ref':v===1?'att':'ok';}
+    D[k]={score:sum,lvl:0,st};
+  }
+  const ks=Object.keys(D),assessedK=ks.filter(k=>D[k].st!=='na'),R=ks.filter(k=>D[k].st==='ref').length,A=ks.filter(k=>D[k].st==='att').length;
+  const bv=val(QS.find(q=>q.id==='b1')),wv=val(QS.find(q=>q.id==='w1'));
+  const fl={life:false,sev:bv===4||wv>0,skip:bv<0};
+  const vk=(R>=1||fl.sev)?'vBad':(A>=1)?'vWarn':'vGood';
+  return {D,okN:ks.filter(k=>D[k].st==='ok').length,assessed:assessedK.length,R,A,vk,fl,order:[...ks.filter(k=>D[k].st==='ref'),...ks.filter(k=>D[k].st==='att')],ok:ks.filter(k=>D[k].st==='ok')};
+}
+const vcls=vk=>({vGood:'good',vWarn:'warn',vBad:'bad'}[vk]);
+const stcls=s=>({ok:'good',att:'warn',ref:'bad',na:'muted'}[s]);
+const sticon=s=>({ok:'ok',att:'alert',ref:'alert',na:'info'}[s]);
+const ageOk=()=>{const a=Number(S.age);return Number.isInteger(a)&&a>=18&&a<=100;};
+// ====== views ======
+function footerHtml(){
+  return `<div class="kt"><b>${esc(L(UI.kt))}</b></div>
+  <section class="card contact" id="contact" aria-labelledby="ct"><svg class="clogo" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+  <div class="stack" style="gap:8px;min-width:0"><h2 id="ct" style="margin:0">${esc(L(UI.contactT))}</h2>
+  <div class="cname">${esc(L(UI.center))}</div><p class="hint" style="margin:0">${esc(L(UI.builtBy))}</p>
+  <div class="crow">${ic('pin')}<span class="ck">${esc(L(UI.addrL))}</span><span class="cv">${esc(L(UI.addr))}</span><span></span></div>
+  <div class="crow">${ic('mail')}<span class="ck">${esc(L(UI.emailL))}</span><a class="cv" dir="ltr" style="text-align:start" href="mailto:${CONTACT.email}">${CONTACT.email}</a><button type="button" class="cp" data-act="copy" data-v="email">${esc(L(UI.copy))}</button></div>
+  <div class="crow">${ic('phone')}<span class="ck">${esc(L(UI.telL))}</span><a class="cv" dir="ltr" style="text-align:start" href="tel:${CONTACT.tel}">021-82883550</a><button type="button" class="cp" data-act="copy" data-v="tel">${esc(L(UI.copy))}</button></div>
+  </div></section><p class="fine">${esc(L(UI.disc))}</p>`;
+}
+function chrome(){
+  const d=document.documentElement;d.setAttribute('lang',S.lang);d.setAttribute('dir',LANGS[S.lang].dir);
+  d.style.setProperty('--fs',FS[S.fs]);
+  if(theme==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',theme);
+  $('#brandName').textContent=L(UI.brand);$('#brandSub').textContent=L(UI.center);document.title=L(UI.brand);
+  $('#sizeSeg').setAttribute('aria-label',L(UI.sizeL));
+  $('#sizeSeg').innerHTML=['A','A+','A++'].map((t,i)=>`<button type="button" data-act="fs" data-v="${i}" aria-pressed="${i===S.fs}" aria-label="${esc(L(UI.sizeL))} ${i+1}" dir="ltr">${t}</button>`).join('');
+  $('#langSeg').innerHTML=Object.keys(LANGS).map(k=>`<button type="button" data-act="lang" data-v="${k}" aria-pressed="${k===S.lang}" lang="${k}">${LANGS[k].n}</button>`).join('');
+  const isDark=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+  $('#themeSeg').innerHTML=['light','dark'].map(k=>`<button type="button" data-act="theme" data-v="${k}" aria-pressed="${(k==='dark')===isDark}">${L(UI.theme[k])}</button>`).join('');
+  $('#foot').innerHTML=footerHtml();
+}
+const FROMQ={
+ bp:{fa:'برگرفته از: ردهٔ‌بندی فشار خون ESH ۲۰۲۳ (Mancia و همکاران) و تعریف سازمان جهانی بهداشت؛ گویه را تیم برنامه تدوین کرده است و پرسشنامهٔ استاندارد نیست',en:'Source: 2023 ESH blood-pressure categories (Mancia et al.) and the WHO definition; the item was written by the app team and is not a standard questionnaire',ar:'المصدر: فئات ضغط الدم في ESH ٢٠٢٣ (Mancia وآخرون) وتعريف منظمة الصحة العالمية؛ صاغ فريق التطبيق هذا البند وهو ليس استبياناً معيارياً'},
+ tx:{fa:'برگرفته از: راهنمای درمان دارویی فشار خون سازمان جهانی بهداشت (۲۰۲۱) و برگهٔ حقایق فشار خون؛ گویه را تیم برنامه تدوین کرده است و پرسشنامهٔ استاندارد نیست',en:'Source: WHO guideline on pharmacological treatment of hypertension (2021) and the hypertension fact sheet; the item was written by the app team and is not a standard questionnaire',ar:'المصدر: إرشادات منظمة الصحة العالمية للعلاج الدوائي لارتفاع الضغط (٢٠٢١) ونشرة الحقائق؛ صاغ فريق التطبيق هذا البند وهو ليس استبياناً معيارياً'},
+ life:{fa:'برگرفته از: توصیه‌های شیوهٔ زندگی در برگهٔ حقایق فشار خون سازمان جهانی بهداشت؛ گویه را تیم برنامه تدوین کرده است و پرسشنامهٔ استاندارد نیست',en:'Source: lifestyle recommendations in the WHO hypertension fact sheet; the item was written by the app team and is not a standard questionnaire',ar:'المصدر: توصيات نمط الحياة في نشرة منظمة الصحة العالمية عن ارتفاع الضغط؛ صاغ فريق التطبيق هذا البند وهو ليس استبياناً معيارياً'},
+ risk:{fa:'برگرفته از: عوامل خطر در برگهٔ حقایق فشار خون سازمان جهانی بهداشت؛ گویه را تیم برنامه تدوین کرده است و پرسشنامهٔ استاندارد نیست',en:'Source: risk factors in the WHO hypertension fact sheet; the item was written by the app team and is not a standard questionnaire',ar:'المصدر: عوامل الخطر في نشرة منظمة الصحة العالمية عن ارتفاع الضغط؛ صاغ فريق التطبيق هذا البند وهو ليس استبياناً معيارياً'},
+ wrn:{fa:'برگرفته از: نشانه‌های هشدار فشار خون بسیار بالا در برگهٔ حقایق سازمان جهانی بهداشت؛ گویه را تیم برنامه تدوین کرده است و پرسشنامهٔ استاندارد نیست',en:'Source: warning signs of very high blood pressure in the WHO fact sheet; the item was written by the app team and is not a standard questionnaire',ar:'المصدر: علامات الإنذار لارتفاع الضغط الشديد في نشرة منظمة الصحة العالمية؛ صاغ فريق التطبيق هذا البند وهو ليس استبياناً معيارياً'}};
+const fromTxt=q=>{const o=FROMQ[q.sec];return o?L(o):'';};
+const usedTxt=()=>L({fa:'منابع پرسش‌ها: جدول ردهٔ‌بندی فشار خون ESH ۲۰۲۳ (Mancia و همکاران)، تعریف و برگهٔ حقایق فشار خون سازمان جهانی بهداشت و راهنمای درمان دارویی WHO ۲۰۲۱. همهٔ پرسش‌ها را تیم برنامه بر پایهٔ این منابع نوشته و پرسشنامهٔ استاندارد نیستند.',en:'Sources of the questions: the 2023 ESH blood-pressure category table (Mancia et al.), the WHO definition and hypertension fact sheet and the 2021 WHO pharmacological-treatment guideline. All questions were written by the app team from these sources and are not standard questionnaires.',ar:'مصادر الأسئلة: جدول فئات ضغط الدم في ESH ٢٠٢٣ (Mancia وآخرون)، وتعريف منظمة الصحة العالمية ونشرتها عن ارتفاع الضغط، وإرشادات العلاج الدوائي لمنظمة الصحة العالمية ٢٠٢١. صاغ فريق التطبيق جميع الأسئلة استناداً إلى هذه المصادر وهي ليست استبيانات معيارية.'});
+function introView(){
+  $('#app').innerHTML=`<section class="stack"><h1>${esc(L(UI.h1))}</h1><p class="lead">${esc(L(UI.lead))}</p>
+  <div class="notice">${ic('info')}<span>${esc(L(UI.notDx))}</span></div>
+  <div class="notice" style="border-color:var(--bad)">${ic('alert')}<span>${esc(L(UI.crisis))}</span></div></section>
+  <section class="card stack">
+  <div class="field"><label for="age">${esc(L(UI.ageL))}</label><input id="age" type="number" inputmode="numeric" min="18" max="100" value="${esc(S.age)}" autocomplete="off"><div class="hint" id="ageHint">${esc(S.age!==''&&!ageOk()?L(UI.ageNote):L(UI.ageHint))}</div></div>
+  <label class="opt ${S.dxMem?'on':''}"><input type="checkbox" id="dxMem" ${S.dxMem?'checked':''}><span>${esc(L(UI.dxMem))}</span></label>
+  ${S.dxMem?`<div class="notice">${ic('info')}<span>${esc(L(UI.dxMemNote))}</span></div>`:''}
+  <div class="row"><button type="button" class="btn fwd" id="startBtn" data-act="start" ${ageOk()?'':'disabled'}>${esc(L(UI.start))}${ic('arrow')}</button></div></section>`;
+}
+function swText(){const ms=S.sw.ms,s=Math.floor(ms/1000),t=Math.floor(ms%1000/100);return fmt(s)+(S.lang==='fa'?'٫':'.')+fmt(t);}
+function qView(){
+  const q=QS[S.qi],last=S.qi===QS.length-1,pct=Math.round(100*S.qi/QS.length);
+  const body=`<div class="meta"><span class="chip">${ic(DOMS[q.dom].i)}${esc(L(SECN[q.sec]))}</span><span>${esc(fill(L(UI.qOf),{a:fmt(S.qi+1),b:fmt(NQ)}))}</span></div>
+    ${q.sec==='zzz'?`<p class="hint" style="margin:10px 0 0">${esc(L(UI.over2))}</p>`:''}
+    ${q.sens?`<div class="notice sens" style="margin-top:10px">${ic('alert')}<span>${esc(L(UI.sensNote))}</span></div>`:''}
+    <p class="hint" style="margin:8px 0 0">${esc(fromTxt(q))}</p>
+    <h2 id="qh" tabindex="-1" style="margin-top:10px">${esc(L(q.t))}</h2>
+    <div class="opts" role="radiogroup" aria-labelledby="qh">${q.o.map((o,i)=>`<label class="opt ${S.ans[q.id]===i?'on':''}"><input type="radio" name="q" value="${i}" ${S.ans[q.id]===i?'checked':''}><span>${esc(L(o.t))}</span></label>`).join('')}</div>`;
+  $('#app').innerHTML=`<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
+  <section class="card">${body}</section>
+  <div class="row between"><button type="button" class="btn ghost back" data-act="prev">${ic('arrow')}${esc(L(UI.prev))}</button>
+  <button type="button" class="btn fwd" id="nextBtn" data-act="next" ${answered(q)?'':'disabled'}>${esc(L(last?UI.finish:UI.next))}${ic('arrow')}</button></div>`;
+}
+const srcLinks=keys=>`<div class="src">${esc(L(UI.src))}: ${[...new Set(keys)].map(k=>`<a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(SRC[k].t.split('. ')[0].slice(0,60))}…</a>${SRC[k].local?`<span class="loc">${esc(L(UI.localL))}</span>`:''}`).join(' · ')}</div>`;
+const scoreTxt=(k,R)=>'';
+const lvlTxt=(k,R)=>L(UI.st[R.D[k].st]);
+const chipTxt=(k,R)=>(scoreTxt(k,R)?scoreTxt(k,R)+' · ':'')+lvlTxt(k,R);
+function resultView(){
+  const R=compute();window.__R=R;
+  const urg=[];if(R.fl.sev)urg.push(L(UI.urgSev));
+  const notes=[];if(S.dxMem)notes.push(L(UI.dxMemNote));if(R.fl.skip)notes.push(L(UI.incNote));
+  const fq=QS.find(q=>q.id==='b1'),fi=S.ans.b1;
+  const recs=R.order.map(k=>{const r=REC[k],cls=R.D[k].st==='ref'?'bad':'warn';
+    return `<article class="rec ${cls}"><h3>${ic(DOMS[k].i)}${esc(L(DOMS[k].n))} <span class="verdict v-${cls}">${ic('alert')}${esc(L(UI.st[R.D[k].st]))}</span></h3><ul>${L(r.imp).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${srcLinks(r.src)}</article>`;}).join('');
+  const keeps=R.ok.map(k=>`<li><b>${esc(L(DOMS[k].n))}:</b> ${esc(L(REC[k].keep))}</li>`).join('');
+  $('#app').innerHTML=`<section class="card"><div class="verdict v-${vcls(R.vk)}" style="margin-bottom:8px">${ic(R.vk==='vGood'?'ok':'alert')}${esc(L(UI[R.vk]))}</div><p class="hint" style="margin:0">${esc(L(UI.vNote))}</p></section>
+  ${urg.map(t=>`<div class="notice" style="border-color:var(--bad)" role="alert">${ic('alert')}<span><b>${esc(L(UI.urgT))}:</b> ${esc(t)}</span></div>`).join('')}
+  ${notes.map(t=>`<div class="notice">${ic('info')}<span>${esc(t)}</span></div>`).join('')}
+  <section class="card stack"><h2 style="margin:0">${esc(L(UI.domsT))}</h2><p class="hint" style="margin:0">${esc(usedTxt())}</p><div class="doms">${Object.keys(DOMS).map(k=>{const s=R.D[k].st,c=stcls(s),pct=s==='ok'?15:s==='att'?60:90;
+   return `<div class="dom">${ic(DOMS[k].i)}<b>${esc(L(DOMS[k].n))}</b><span class="st v-${c}">${ic(sticon(s))}${esc(chipTxt(k,R))}</span><div class="bar"><i style="width:${Math.max(3,pct)}%;background:var(--${c})"></i></div></div>`;}).join('')}</div>
+   ${fi!==undefined?`<p class="hint" style="margin:0">${esc(L(UI.funcT))} ${esc(L(fq.o[fi].t))}</p>`:''}</section>
+  ${recs?`<section class="card"><h2>${esc(L(UI.recT))}</h2>${recs}</section>`:''}
+  ${keeps?`<section class="card"><h2>${ic('ok')} ${esc(L(UI.keepT))}</h2><ul style="margin:0;padding-inline-start:22px">${keeps}</ul></section>`:''}
+  <section class="card stack"><div id="pdfMsg" aria-live="polite" class="hint"></div><div class="row"><button type="button" class="btn gold" id="pdfBtn" data-act="pdf">${ic('dl')}${esc(L(UI.pdf))}</button><button type="button" class="btn ghost" data-act="again">${ic('redo')}${esc(L(UI.again))}</button></div></section>
+  <details><summary>${ic('info')}&nbsp;${esc(L(UI.methodT))}</summary><p style="margin-top:12px">${esc(L(UI.methodP))}</p><p>${esc(L(UI.limits))}</p>
+   <h3 style="margin-top:10px">${esc(L(UI.src))}</h3><ol class="src" style="padding-inline-start:22px">${Object.keys(SRC).map(k=>`<li><span dir="ltr">${esc(SRC[k].t)}</span> <a href="${SRC[k].u}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(SRC[k].u)}</a>${SRC[k].local?` <span class="loc">${esc(L(UI.localL))}</span>`:''}</li>`).join('')}</ol></details>`;
+}
+
+function render(){chrome();if(S.step==='intro')introView();else if(S.step==='q')qView();else resultView();}
+// ====== PDF ======
+function makePdf(jpegs,wpx,hpx,title,lang){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length;};
+  const obj=(n,head,stream)=>{offs[n]=len;push(n+' 0 obj\n'+head+'\n');if(stream){push('stream\n');push(stream);push('\nendstream\n');}push('endobj\n');};
+  const N=jpegs.length;
+  push('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R /Lang ('+lang+') >>');
+  obj(2,'<< /Type /Pages /Kids ['+jpegs.map((_,i)=>(3+3*i)+' 0 R').join(' ')+'] /Count '+N+' >>');
+  jpegs.forEach((j,i)=>{const pg=3+3*i,ct=pg+1,im=pg+2,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(pg,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+ct+' 0 R >>');
+    obj(ct,'<< /Length '+cs.length+' >>',enc.encode(cs));
+    obj(im,'<< /Type /XObject /Subtype /Image /Width '+wpx+' /Height '+hpx+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+j.length+' >>',j);});
+  const hex=t=>'FEFF'+[...t].map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('');
+  obj(3+3*N,'<< /Title <'+hex(title)+'> >>');const total=4+3*N,xr=len;
+  push('xref\n0 '+total+'\n0000000000 65535 f \n');
+  for(let n=1;n<total;n++)push(String(offs[n]).padStart(10,'0')+' 00000 n \n');
+  push('trailer\n<< /Size '+total+' /Root 1 0 R /Info '+(3+3*N)+' 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+  const out=new Uint8Array(len);let p=0;for(const u of parts){out.set(u,p);p+=u.length;}
+  return out.buffer;
+}
+async function buildPdf(){
+  const R=window.__R||compute(),rtl=LANGS[S.lang].dir==='rtl',W=1240,H=1754,M=90,F='Vazirmatn, Tahoma, sans-serif';
+  await Promise.all(['400','700','800'].map(w=>document.fonts.load(`${w} 24px Vazirmatn`,'ابجد abc 123')));
+  const pages=[];let cv,ctx,y;
+  const newPage=()=>{cv=document.createElement('canvas');cv.width=W;cv.height=H;ctx=cv.getContext('2d');ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);pages.push(cv);y=M;};
+  const col={ok:'#1C7437',att:'#8F5600',ref:'#B3261E',na:'#4D6252'};
+  function text(str,o={}){
+    const size=o.size||26,weight=o.weight||400,color=o.color||'#13261A',r=o.rtl===undefined?rtl:o.rtl,lh=size*1.65,ind=o.indent||0;
+    ctx.font=`${weight} ${size}px ${F}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';
+    const maxW=W-2*M-ind,x=r?W-M-ind:M+ind,lines=[];let cur='';
+    for(const word of String(str).split(' ')){let w=word;
+      while(ctx.measureText(w).width>maxW){let i=w.length;while(i>1&&ctx.measureText(w.slice(0,i)).width>maxW)i--;if(cur){lines.push(cur);cur='';}lines.push(w.slice(0,i));w=w.slice(i);}
+      const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}
+    if(cur)lines.push(cur);
+    for(const ln of lines){if(y+lh>H-M){newPage();ctx.font=`${weight} ${size}px ${F}`;ctx.fillStyle=color;ctx.direction=r?'rtl':'ltr';ctx.textAlign=r?'right':'left';}
+      ctx.fillText(ln,x,y+size);y+=lh;}
+    y+=o.gap||0;
+  }
+  newPage();
+  try{
+    const raw=document.getElementById('emblem').innerHTML.replace(/var\(--logo-g\)/g,'#1E6332').replace(/var\(--logo-y\)/g,'#C2921C');
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 195 215 170" width="430" height="340">${raw}</svg>`;
+    const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+    ctx.drawImage(img,rtl?W-M-150:M,y,150,119);y+=134;
+  }catch(e){}
+  text(L(UI.center),{size:24,weight:700,color:'#C2921C',gap:4});
+  ctx.fillStyle='#C2921C';ctx.fillRect(M,y,W-2*M,3);y+=20;
+  text(L(UI.brand),{size:46,weight:800,color:'#A8401F',gap:4});
+  text(new Date().toLocaleDateString(LANGS[S.lang].loc,{year:'numeric',month:'long',day:'numeric'})+' · '+L(UI.ageL)+': '+fmt(Number(S.age)),{size:22,color:'#4D6252',gap:20});
+  text(L(UI[R.vk]),{size:32,weight:700,color:col[R.vk==='vGood'?'ok':R.vk==='vWarn'?'att':'ref'],gap:4});
+  text(L(UI.vNote),{size:21,color:'#4D6252',gap:16});
+    if(R.fl.sev)text('! '+L(UI.urgSev),{size:22,weight:700,color:'#B3261E',gap:8});
+  text(L(UI.domsT),{size:32,weight:800,gap:6});text(usedTxt(),{size:19,color:'#4D6252',gap:10});
+  for(const k of Object.keys(DOMS)){const s=R.D[k].st;
+    if(y+60>H-M)newPage();
+    ctx.font=`700 25px ${F}`;ctx.fillStyle='#13261A';ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left';ctx.fillText(L(DOMS[k].n),rtl?W-M:M,y+25);
+    ctx.fillStyle=col[s];ctx.textAlign=rtl?'left':'right';ctx.fillText(chipTxt(k,R),rtl?M:W-M,y+25);y+=48;}
+  y+=14;text(L(UI.recT),{size:32,weight:800,gap:8});
+  for(const k of R.order){
+    text(`${L(DOMS[k].n)} — ${L(UI.st[R.D[k].st])}`,{size:27,weight:800,color:col[R.D[k].st]});
+    for(const t of L(REC[k].imp))text('• '+t,{size:23,gap:4});
+    for(const s of new Set(REC[k].src)){text(SRC[s].t,{size:17,color:'#4D6252',rtl:false});text(SRC[s].u,{size:17,color:'#A8401F',rtl:false,gap:4});}
+    y+=10;}
+  y+=10;text(L(UI.methodT),{size:28,weight:800});text(L(UI.methodP),{size:20,color:'#4D6252',gap:6});text(L(UI.limits),{size:20,color:'#4D6252',gap:10});
+  text(L(UI.disc),{size:21,weight:700,gap:18});
+  text(L(UI.kt),{size:21,weight:700,color:'#A8401F',gap:10});
+  text(L(UI.contactT),{size:28,weight:800,color:'#A8401F'});
+  text(L(UI.center),{size:23,weight:700});text(L(UI.builtBy),{size:20,color:'#4D6252'});
+  text(`${L(UI.addrL)}: ${L(UI.addr)}`,{size:21});
+  text(`${L(UI.emailL)}: ${CONTACT.email}`,{size:21,rtl:false});text(`${L(UI.telL)}: ${CONTACT.tel}`,{size:21,rtl:false});
+  window.__pages=pages;
+  const jpegs=pages.map(c=>{const b=atob(c.toDataURL('image/jpeg',0.9).split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;});
+  return makePdf(jpegs,W,H,L(UI.brand),S.lang);
+}
+function reportText(){
+  const R=window.__R||compute(),o=[L(UI.brand)+' · '+L(UI.center),L(UI[R.vk])];
+  for(const k of Object.keys(DOMS))o.push('- '+L(DOMS[k].n)+': '+chipTxt(k,R));
+  o.push('');for(const k of R.order){o.push(L(DOMS[k].n));L(REC[k].imp).forEach(t=>o.push('• '+t));[...new Set(REC[k].src)].forEach(x=>o.push('  '+SRC[x].t+' — '+SRC[x].u));o.push('');}
+  o.push(L(UI.disc));return o.join('\n');
+}
+function showFallback(msg){
+  const imgs=(window.__pages||[]).map((c,i)=>'<img alt="'+esc(L(UI.brand))+' '+(i+1)+'" src="'+c.toDataURL('image/jpeg',0.85)+'" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;margin-top:10px">').join('');
+  msg.innerHTML='<div class="notice">'+ic('info')+'<span>'+esc(L(UI.dlFallback))+'</span></div><div class="row" style="margin-top:10px"><button type="button" class="btn ghost" data-act="copyreport">'+esc(L(UI.copyReport))+'</button></div>'
+   +'<textarea id="rtext" readonly rows="6" dir="auto" style="width:100%;margin-top:10px;font:inherit;font-size:.8rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px">'+esc(reportText())+'</textarea>'+imgs;
+}
+async function doPdf(){
+  const msg=$('#pdfMsg'),btn=$('#pdfBtn');btn.disabled=true;msg.textContent=L(UI.pdfBusy);
+  try{
+    const dl=await (window.claude&&window.claude.use?window.claude.use('downloads'):null);
+    const buf=await buildPdf(),name='bp-report-'+new Date().toISOString().slice(0,10)+'.pdf';
+    if(!dl&&!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='';return;}
+    if(dl){try{await dl.save({filename:name,data:buf});msg.textContent='';return;}catch(e){if(e&&e.code==='declined'){msg.textContent='';return;}}}
+    showFallback(msg);
+  }catch(e){msg.textContent=L(UI.pdfFail)+' ['+String((e&&(e.code||e.message))||e).slice(0,70)+']';}
+  finally{btn.disabled=false;}
+}
+// ====== events ======
+function swStop(){clearInterval(S.sw.id);S.sw.run=false;}
+function go(step){swStop();S.step=step;render();try{window.scrollTo(0,0);}catch(e){}const h=$('#qh');if(h)h.focus({preventScroll:true});}
+const save=(k,v)=>{try{localStorage.setItem(k,v);}catch(_){}};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+  if(a==='lang'){S.lang=v;save('sl_lang',v);render();}
+  else if(a==='theme'){theme=v;save('sl_theme',v);render();}
+  else if(a==='fs'){S.fs=Number(v);save('sl_fs',v);render();}
+  else if(a==='who'){S.who=v;render();}
+  else if(a==='start'){S.qi=0;go('q');}
+  else if(a==='prev'){if(S.qi===0)go('intro');else{S.qi--;go('q');}}
+  else if(a==='next'){if(S.qi===QS.length-1)go('result');else{S.qi++;go('q');}}
+  else if(a==='again'){S.ans={};S.qi=0;S.sw={run:false,ms:0,t0:0,id:0};go('intro');}
+  else if(a==='sw'){
+    if(v==='start'){S.sw.run=true;S.sw.t0=performance.now()-S.sw.ms;S.sw.id=setInterval(()=>{S.sw.ms=performance.now()-S.sw.t0;const t=$('#swt');if(t)t.textContent=swText();},100);}
+    else if(v==='stop'){S.sw.ms=performance.now()-S.sw.t0;swStop();}
+    else{swStop();S.sw.ms=0;}
+    render();
+  }
+  else if(a==='pdf')doPdf();
+  else if(a==='copyreport'){Promise.resolve().then(()=>navigator.clipboard.writeText(reportText())).then(()=>{b.textContent=L(UI.copied);}).catch(()=>{const t=$('#rtext');if(t){t.focus();t.select();}});}
+  else if(a==='copy'){const txt=CONTACT[v];Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent=L(UI.copied);setTimeout(()=>{b.textContent=L(UI.copy);},1500);}).catch(()=>{});}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='q'){const q=QS[S.qi];S.ans[q.id]=Number(t.value);document.querySelectorAll('.opt').forEach(l=>l.classList.toggle('on',l.contains(t)));$('#nextBtn').disabled=false;}
+  else if(t.id==='dxMem'){S.dxMem=t.checked;render();}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='age'){S.age=t.value;$('#startBtn').disabled=!ageOk();$('#ageHint').textContent=(S.age!==''&&!ageOk())?L(UI.ageNote):L(UI.ageHint);}
+});
+try{const l=localStorage.getItem('sl_lang');if(l&&LANGS[l])S.lang=l;const f=Number(localStorage.getItem('sl_fs'));if(f>=0&&f<3)S.fs=f;const th=localStorage.getItem('sl_theme');if(th==='light'||th==='dark')theme=th;}catch(_){}
+render();
+
+</script>
+
+<script src="../assets/bridge.js" data-tool="bp"></script>
+</body></html>
