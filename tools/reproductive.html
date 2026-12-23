@@ -191,7 +191,6 @@ const T=fa=>({fa});
 const UI={
  brand:T('مراقبت آگاهانه'),
  center:T('مرکز پژوهشی سلامت و سبک زندگی'),
- kt:T('با پشتیبانی واحد ترجمان دانش دانشکده علوم پزشکی و مرکز پژوهشی سلامت و سبک زندگی، دانشگاه تربیت مدرس'),
  h1:T('سلامت باروری؛ آگاهانه مراقبت کنیم'),
  lead:T('دو ارزیابی کوتاه برای بانوان بالای ۱۸ سال: «پیشگیری از عفونت‌های منتقله جنسی (دانش، باور آسیب‌پذیری، خودکارآمدی و قصد)» و «خودکارآمدی در انجام غربالگری سرطان دهانهٔ رحم (پاپ‌اسمیر)». گویه‌ها از ابزارهای اعتبارسنجی‌شدهٔ فارسی گرفته شده‌اند و بعد از پاسخ، توضیح علمی و منبع می‌گیرید.'),
  notDx:T('این ابزار تشخیص یا درمان نیست و فقط آگاهی و اعتمادبه‌نفس شما را می‌سنجد و آموزش می‌دهد. پاسخ‌های شما جایی ذخیره یا ارسال نمی‌شود و هیچ اطلاعات شخصی (مثل سابقهٔ جنسی) پرسیده نمی‌شود.'),
@@ -358,8 +357,7 @@ const RECS={
 const PAPREC={items:['اگر هنوز غربالگری نکرده‌اید یا مطمئن نیستید آخرین‌بار کِی بوده، از ماما یا پزشک بپرسید؛ فاصلهٔ غربالگری به سن و روش (پاپ‌اسمیر یا آزمایش HPV) بستگی دارد.','سازمان جهانی بهداشت آزمایش HPV را از ۳۰ سالگی توصیه می‌کند؛ در راهنمای آمریکا پاپ‌اسمیر هر ۳ سال از ۲۱ تا ۲۹ سالگی و سپس ترکیب‌های دیگر تا ۶۵ سالگی است. برنامهٔ مورد قبول کشور خودتان را از مرکز بهداشت بپرسید.','سرطان دهانهٔ رحم با غربالگری منظم و درمان ضایعات پیش‌سرطانی تا حد زیادی قابل پیشگیری است.','هر خونریزی غیرعادی (بین دوره‌ها، بعد از رابطه یا پس از یائسگی) را سریعاً به پزشک نشان دهید؛ منتظر نوبت غربالگری نمانید.'],src:['whocc','whoccg','uspstf']};
 // ====== views ======
 function footerHtml(){
-  return `<div class="kt"><b>${esc(L(UI.kt))}</b></div>
-  <section class="card contact" id="contact" aria-labelledby="ct"><svg class="clogo" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
+  return `<section class="card contact" id="contact" aria-labelledby="ct"><svg class="clogo" viewBox="0 0 215 170" aria-hidden="true"><use href="#emblem"/></svg>
   <div class="stack" style="gap:8px;min-width:0"><h2 id="ct" style="margin:0">${esc(L(UI.contactT))}</h2>
   <div class="cname">${esc(L(UI.center))}</div><p class="hint" style="margin:0">${esc(L(UI.builtBy))}</p>
   <div class="crow">${ic('pin')}<span class="ck">${esc(L(UI.addrL))}</span><span class="cv">${esc(L(UI.addr))}</span><span></span></div>
@@ -492,7 +490,6 @@ async function buildPdf(){
   for(const k of Object.keys(SRC)){text(SRC[k].t,{size:16,color:'#4D6252',rtl:false});if(SRC[k].u)text(SRC[k].u,{size:16,color:'#8E2447',rtl:false,gap:4});}
   y+=10;text(L(UI.methodT),{size:28,weight:800});text(L(UI.methodP),{size:20,color:'#4D6252',gap:6});text(L(UI.limits),{size:20,color:'#4D6252',gap:10});
   text(L(UI.disc),{size:21,weight:700,gap:18});
-  text(L(UI.kt),{size:21,weight:700,color:'#8E2447',gap:10});
   text(L(UI.contactT),{size:28,weight:800,color:'#8E2447'});
   text(L(UI.center),{size:23,weight:700});text(L(UI.builtBy),{size:20,color:'#4D6252'});
   text(`${L(UI.addrL)}: ${L(UI.addr)}`,{size:21});
