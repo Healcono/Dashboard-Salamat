@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>داشبورد ارزیابی سلامت</title>
   <style>
+    @font-face { font-family: 'Vazirmatn'; src: url(assets/fonts/vazirmatn-var.woff2) format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
     :root {
       --ink: #123126;
       --muted: #6d7d75;
@@ -21,7 +22,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: "BNazanin", "B Nazanin", Tahoma, "Segoe UI", sans-serif;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
       color: var(--ink);
       background:
         radial-gradient(circle at 12% 8%, rgba(198, 161, 90, .10), transparent 22rem),
@@ -223,8 +224,59 @@
     body.dark .consent-bar { background: #2b2a1c; color: #f1e7c8; border-color: #57502f; }
     .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
   </style>
+<!-- splash:start -->
+<style>
+/* Splash: once per visit; any tap or key skips it. */
+.splash{display:none}
+.show-splash{overflow:hidden}
+.show-splash .splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;cursor:pointer;direction:rtl;font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(70vmax 60vmax at 50% 42%,#fffefa,#f5f3ed 58%,#e9efea);animation:s-out .9s ease 5.2s forwards}
+.splash.bye{animation:s-out .5s ease forwards!important}
+.splash .in{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 26px;animation:s-breathe 6s ease-out both}
+.splash p{margin:0}
+.splash .say{font-weight:500;font-size:clamp(20px,5.5vw,30px);line-height:1.9;max-width:17em;text-wrap:balance}
+.splash .say span{display:inline-block;animation:s-word 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(2.6s + var(--w)*.14s)}
+@keyframes s-draw{from{stroke-dashoffset:101}to{stroke-dashoffset:0}}
+@keyframes s-fade{from{opacity:0}to{opacity:1}}
+@keyframes s-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes s-word{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes s-breathe{from{transform:scale(.975)}to{transform:scale(1.01)}}
+@keyframes s-out{to{opacity:0;visibility:hidden}}
+.splash .ring{width:min(54vw,36vh,260px);height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.splash .base{stroke:#dde4df;stroke-width:3}
+.splash .val{stroke:#c6a15a;stroke-width:3;stroke-dasharray:101;animation:s-draw 2.2s cubic-bezier(.45,0,.25,1) .3s both}
+.splash .dot{fill:#fffefa;stroke:#c6a15a;stroke-width:2.4;transform-box:fill-box;transform-origin:center;animation:s-dot .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(.45s + var(--b)*.18s)}
+.splash .heart{stroke:#244f3d;stroke-width:1.35;stroke-dasharray:101;animation:s-draw 1.9s cubic-bezier(.45,0,.25,1) .7s both}
+.splash .pulse{stroke:#c6a15a;stroke-width:1.35;stroke-dasharray:101 200;animation:s-draw 1.1s cubic-bezier(.45,0,.25,1) 2s both,s-fade .1s linear 2s both}
+.splash .app{color:#244f3d;font-weight:800;font-size:clamp(22px,6vw,32px);line-height:1.6;margin-top:clamp(18px,3.6vh,32px)!important;animation:s-rise 1s cubic-bezier(.2,.8,.2,1) 2.1s both}
+.splash .say{color:#6d7d75;font-size:clamp(17px,4.6vw,23px)}
+@keyframes s-dot{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.splash .in,.splash .in *{animation:none!important}.show-splash .splash{animation:s-out .3s linear 2.5s forwards}}
+</style>
+<script>
+// Decided before first paint, so the page never flashes under the splash. Skipped on links to an inner page.
+try{if(/^(#\/?)?$/.test(location.hash)&&!sessionStorage.getItem('ds-splash')){sessionStorage.setItem('ds-splash','1');document.documentElement.classList.add('show-splash')}}catch(e){}
+</script>
+<!-- splash:end -->
 </head>
 <body>
+<!-- splash:start -->
+<div class="splash" id="splash" aria-hidden="true"><div class="in">
+ <svg class="ring" viewBox="0 0 200 200"><circle class="base" cx="100" cy="100" r="80"/><circle class="val" cx="100" cy="100" r="80" pathLength="100" transform="rotate(-90 100 100)"/><circle class="dot" style="--b:0" cx="100.0" cy="20.0" r="4.6"/><circle class="dot" style="--b:1" cx="147.0" cy="35.3" r="4.6"/><circle class="dot" style="--b:2" cx="176.1" cy="75.3" r="4.6"/><circle class="dot" style="--b:3" cx="176.1" cy="124.7" r="4.6"/><circle class="dot" style="--b:4" cx="147.0" cy="164.7" r="4.6"/><circle class="dot" style="--b:5" cx="100.0" cy="180.0" r="4.6"/><circle class="dot" style="--b:6" cx="53.0" cy="164.7" r="4.6"/><circle class="dot" style="--b:7" cx="23.9" cy="124.7" r="4.6"/><circle class="dot" style="--b:8" cx="23.9" cy="75.3" r="4.6"/><circle class="dot" style="--b:9" cx="53.0" cy="35.3" r="4.6"/>
+  <g transform="translate(55 55) scale(3.75)"><path class="heart" pathLength="100" d="M12 21c-5-3-8-7-8-12a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 5-3 9-8 12z"/><path class="pulse" pathLength="100" d="M7.5 12h3l1.2-3 2 6 1.3-3h2"/></g></svg>
+ <p class="app">داشبورد ارزیابی سلامت</p>
+ <p class="say"><span style="--w:0">حال</span> <span style="--w:1">خوب،</span> <span style="--w:2">از</span> <span style="--w:3">شناختن</span> <span style="--w:4">خود</span> <span style="--w:5">آغاز</span> <span style="--w:6">می‌شود</span></p>
+</div></div>
+<script>
+{
+const s=document.getElementById('splash'),r=document.documentElement;
+if(r.classList.contains('show-splash')){
+ const done=()=>{r.classList.remove('show-splash');s.remove();removeEventListener('keydown',skip)},skip=()=>s.classList.add('bye');
+ s.addEventListener('animationend',e=>{if(e.target===s)done()});
+ s.addEventListener('click',skip);addEventListener('keydown',skip);setTimeout(done,9000);
+}else s.remove();
+}
+</script>
+<!-- splash:end -->
   <div class="shell">
     <header class="topbar">
       <div class="brand">
