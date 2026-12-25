@@ -561,6 +561,8 @@ if(r.classList.contains('show-splash')){
     if (!d || d.src !== 'healcono-dash' || !TOOLS.some(t => t.id === d.tool)) return;
     if (!Object.values(frames).some(f => f.contentWindow === e.source)) return;
     if (d.type === 'home') { goHome(); return; }
+    if (d.type === 'theme') { setDark(!!d.dark); return; }
+    if (d.type === 'theme?') { tellTheme(e.source); return; }
     if (d.type === 'asking') {
       const f = frames[d.tool]; if (d.on) f.dataset.asking = '1'; else delete f.dataset.asking;
       if (d.tool === current) { document.body.classList.toggle('asking', !!d.on); window.scrollTo(0, 0); }
@@ -607,10 +609,15 @@ if(r.classList.contains('show-splash')){
 
   // ---------- theme ----------
   const themeBtn = document.getElementById('themeBtn');
-  themeBtn.addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    themeBtn.setAttribute('aria-pressed', String(document.body.classList.contains('dark')));
-  });
+  const isDark = () => document.body.classList.contains('dark');
+  const tellTheme = w => w.postMessage({ src: 'healcono-dash', type: 'theme', dark: isDark() }, location.origin && location.origin !== 'null' ? location.origin : '*');
+  // one look for the dashboard and every assessment open in it
+  function setDark(on) {
+    document.body.classList.toggle('dark', on);
+    themeBtn.setAttribute('aria-pressed', String(on));
+    Object.values(frames).forEach(f => { if (f.contentWindow) tellTheme(f.contentWindow); });
+  }
+  themeBtn.addEventListener('click', () => setDark(!isDark()));
 
   // legacy links from the old single-file version (#section-1 ... #section-10)
   const legacy = location.hash.match(/^#section-(\d+)$/);

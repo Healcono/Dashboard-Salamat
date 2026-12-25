@@ -6,6 +6,8 @@
  *   The dashboard stores the summary only if the user agreed to it.
  * - The tool's "back to home" link returns to the dashboard instead of loading it
  *   inside the frame.
+ * - Light and dark: inside the dashboard a tool always has the dashboard's look, and
+ *   choosing light or dark in the tool changes the dashboard too.
  * Opened on its own (not inside the dashboard), a tool works exactly as before.
  */
 (function () {
@@ -24,6 +26,19 @@
     var a = e.target.closest && e.target.closest('a[aria-label="بازگشت به صفحه اصلی"]');
     if (a) { e.preventDefault(); send({ type: 'home' }); }
   }, true);
+
+  // `theme` and render() belong to the tool's own script
+  function follow(dark) {
+    var t = dark ? 'dark' : 'light';
+    if (theme !== t) { theme = t; render(); }
+  }
+  try { follow(window.parent.document.body.classList.contains('dark')); } catch (e) { send({ type: 'theme?' }); }
+  window.addEventListener('message', function (e) {
+    if (e.source === window.parent && e.data && e.data.src === 'healcono-dash' && e.data.type === 'theme') follow(e.data.dark);
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('[data-act="theme"]')) send({ type: 'theme', dark: theme === 'dark' });
+  });
 
   function line(n) {
     try { return String(reportText()).split('\n')[n] || ''; } catch (e) { return ''; }
