@@ -28,9 +28,9 @@
   var SECTION = { sleep: { ais: { area: 'ins', cut: 6, src: { fa: 'مقیاس بی‌خوابی آتن (AIS)', en: 'Athens Insomnia Scale (AIS)', ar: 'مقياس أثينا للأرق (AIS)' } } } };
 
   var W = {
-    fa: { more: 'اندازهٔ متن، زبان و زمینه', done: 'این بخش تمام شد', low: 'کمتر از {n}', high: '{n} و بالاتر', note: 'این نتیجه بر پایهٔ {s} است؛ برای غربالگری است، نه تشخیص، و جای مشاوره با پزشک را نمی‌گیرد. نتیجهٔ کامل و راهکارها در پایان می‌آید.', go: 'ادامه: {s}', tree: 'تصویر نتیجهٔ شما', strong: 'نقطهٔ قوت', first: 'گام بعدی', tick: 'همهٔ بخش‌ها خوب است؛ همین‌طور ادامه دهید.' },
-    en: { more: 'Text size, language and theme', done: 'This section is complete', low: 'Below {n}', high: '{n} or above', note: 'This result is based on the {s}. It is a screening result, not a diagnosis, and does not replace a doctor. The full result and advice come at the end.', go: 'Continue: {s}', tree: 'Your result in a picture', strong: 'Strength', first: 'Next step', tick: 'Every area looks good; keep going.' },
-    ar: { more: 'حجم النص واللغة والمظهر', done: 'اكتمل هذا القسم', low: 'أقل من {n}', high: '{n} فأكثر', note: 'تستند هذه النتيجة إلى {s}؛ وهي للفحص الأولي وليست تشخيصًا ولا تغني عن استشارة الطبيب. تظهر النتيجة الكاملة والنصائح في النهاية.', go: 'متابعة: {s}', tree: 'نتيجتك في صورة', strong: 'نقطة قوة', first: 'الخطوة التالية', tick: 'كل الأقسام جيدة؛ واصل هكذا.' }
+    fa: { done: 'این بخش تمام شد', low: 'کمتر از {n}', high: '{n} و بالاتر', note: 'این نتیجه بر پایهٔ {s} است؛ برای غربالگری است، نه تشخیص، و جای مشاوره با پزشک را نمی‌گیرد. نتیجهٔ کامل و راهکارها در پایان می‌آید.', go: 'ادامه: {s}', tree: 'تصویر نتیجهٔ شما', strong: 'نقطهٔ قوت', first: 'گام بعدی', tick: 'همهٔ بخش‌ها خوب است؛ همین‌طور ادامه دهید.' },
+    en: { done: 'This section is complete', low: 'Below {n}', high: '{n} or above', note: 'This result is based on the {s}. It is a screening result, not a diagnosis, and does not replace a doctor. The full result and advice come at the end.', go: 'Continue: {s}', tree: 'Your result in a picture', strong: 'Strength', first: 'Next step', tick: 'Every area looks good; keep going.' },
+    ar: { done: 'اكتمل هذا القسم', low: 'أقل من {n}', high: '{n} فأكثر', note: 'تستند هذه النتيجة إلى {s}؛ وهي للفحص الأولي وليست تشخيصًا ولا تغني عن استشارة الطبيب. تظهر النتيجة الكاملة والنصائح في النهاية.', go: 'متابعة: {s}', tree: 'نتيجتك في صورة', strong: 'نقطة قوة', first: 'الخطوة التالية', tick: 'كل الأقسام جيدة؛ واصل هكذا.' }
   };
   /* Closing sentence of each result: its real basis, and that it does not replace a doctor. "A good picture" is said only
      where the whole result comes from published instruments; `mix` and `guide` say plainly what the rest rests on. */
@@ -59,8 +59,7 @@
   css.textContent = [
     /* short header while answering */
     '[data-hc=q] header.top{flex-wrap:nowrap;padding-block:10px 8px;border-bottom-width:2px}[data-hc=q] .emb{width:42px;height:34px}[data-hc=q] .bn{font-size:1.02rem}[data-hc=q] .bs{display:none}',
-    '[data-hc=q] .tools{flex-wrap:nowrap}[data-hc=q] .tools .seg{display:none}[data-hc=q].hc-open header.top,[data-hc=q].hc-open .tools{flex-wrap:wrap}[data-hc=q].hc-open .tools .seg{display:inline-flex}',
-    '.hc-more{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);font-weight:700;font-size:.95rem;cursor:pointer;padding:0}[data-hc=q] .hc-more{display:block}',
+    '.tools .seg{display:none!important}',
     /* the growing branch */
     '.hc-vine{display:block;width:100%;height:auto;overflow:visible}[dir=rtl] .hc-vine{transform:scaleX(-1)}.hc-vine .new{animation:hcgrow .5s ease-out both;transform-box:fill-box}@keyframes hcgrow{from{transform:scale(0)}to{transform:scale(1)}}',
     '.hc-bar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}',
@@ -86,10 +85,13 @@
   ].join('');
   document.head.appendChild(css);
 
-  var root = document.documentElement, home = document.querySelector('.tools a'), more = document.createElement('button');
-  more.type = 'button'; more.className = 'hc-more'; more.textContent = 'Aa'; more.setAttribute('aria-expanded', 'false');
-  more.onclick = function () { more.setAttribute('aria-expanded', String(root.classList.toggle('hc-open'))); };
-  if (home) home.insertAdjacentElement('afterend', more);
+  /* One quiet header everywhere: no buttons for text size, language or light and dark. Persian, normal size; the browser's and
+     the phone's own zoom do the rest, and the dashboard's icon sets light or dark (bridge.js). An earlier choice kept in this
+     browser is passed over, so nobody is left in it. The English and Arabic texts stay in the tools. */
+  S.lang = 'fa';
+  if ('fs' in S) S.fs = 0;
+  if (window.parent === window) theme = 'light';
+  var root = document.documentElement;
 
   var el = function (html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; };
   function after(name, fn) {
@@ -145,7 +147,7 @@
   }
 
   after('qView', function (app) {
-    view('q'); more.title = w('more'); more.setAttribute('aria-label', w('more'));
+    view('q');
     var q = current(), all = list();
     if (pending) return sectionView(app);
     var card = app.querySelector('.card'), bar = app.querySelector('.walk') || app.querySelector('.progress');
@@ -209,7 +211,6 @@
     var defs = SECTION[TOOL], from = defs && asked()[lastQi];
     pending = defs && step === 'q' && S.qi > lastQi && defs[from.sec] && from.sec !== current().sec ? from.sec : null;
     lastQi = step === 'q' ? S.qi : 0;
-    root.classList.remove('hc-open');
     return go0.apply(this, arguments);
   };
 
