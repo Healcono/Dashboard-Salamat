@@ -2,7 +2,8 @@
  * Bridge between each assessment tool (tools/*.html) and the dashboard (index.html).
  *
  * - When a tool shows its result, a short summary (level + one-line headline) is sent
- *   to the dashboard with postMessage. Individual answers are never sent or stored.
+ *   to the dashboard with postMessage, with the names of the advice given (window.HC_TIPS)
+ *   for «برنامهٔ من». Individual answers are never sent or stored.
  *   The dashboard stores the summary only if the user agreed to it.
  * - The tool's "back to home" link returns to the dashboard instead of loading it
  *   inside the frame.
@@ -79,10 +80,10 @@
     try {
       var s = summarize();
       if (!s || !s.headline) return;
-      var key = s.level + '|' + s.headline;
+      var tips = (window.HC_TIPS || []).slice(0, 30), key = s.level + '|' + s.headline + '|' + tips;
       if (key === last) return;
       last = key;
-      send({ type: 'result', level: s.level, headline: s.headline.slice(0, 220) });
+      send({ type: 'result', level: s.level, headline: s.headline.slice(0, 220), tips: tips });
     } catch (e) { /* a summary must never break the tool */ }
   }
 

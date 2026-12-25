@@ -220,6 +220,18 @@
     .prio li { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; border-radius: 13px; background: var(--soft); font-size: 13px; line-height: 1.8; }
     .prio li a { color: inherit; text-decoration: none; display: block; flex: 1; }
     .prio li b { display: block; }
+    .plan h3 { margin: 18px 0 8px; font-size: 15px; }
+    .plan > p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .plan ul, .plan ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .plan li { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border-radius: 16px; background: var(--soft); line-height: 1.9; }
+    .plan li b { display: block; font-size: 15px; }
+    .plan li b + b { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+    .plan li small { display: block; color: var(--muted); font-size: 12.5px; }
+    .plan li small a { color: inherit; }
+    .plan li .art { flex: none; width: 46px; height: 46px; padding: 4px; border-radius: 13px; background: var(--s); }
+    .plan .first li { background: transparent; border: 1.5px solid #d39a2c; }
+    .plan .first li.safe { border-color: #c2453b; }
+    .plan .plan-end { margin-top: 14px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; margin-top: 8px; }
     .lv-ok { background: #3d8a5f; } .lv-att { background: #d39a2c; } .lv-ref { background: #c2453b; } .lv-info { background: #6b7f99; } .lv-due { background: #7a6bb0; }
     .badge { font-size: 10.5px; border-radius: 99px; padding: 5px 9px; background: #f1f4f2; color: var(--muted); white-space: nowrap; }
@@ -344,13 +356,21 @@ if(r.classList.contains('show-splash')){
           </span>
         </div>
         <div id="pAgeHint" class="choice" style="color:var(--muted)">این برنامه برای ۱۸ سال و بالاتر است.</div>
-        <label class="choice"><input type="radio" name="store" value="local" checked> این اطلاعات و خلاصهٔ نتیجه‌ها روی همین دستگاه ذخیره شود (پاسخ‌های تک‌تک پرسش‌ها هرگز ذخیره یا ارسال نمی‌شود).</label>
+        <label class="choice"><input type="radio" name="store" value="local" checked> این اطلاعات، خلاصهٔ نتیجه‌ها و موضوع توصیه‌ها روی همین دستگاه ذخیره شود (پاسخ‌های تک‌تک پرسش‌ها هرگز ذخیره یا ارسال نمی‌شود).</label>
         <label class="choice"><input type="radio" name="store" value="session"> چیزی ذخیره نشود؛ فقط تا وقتی این صفحه باز است.</label>
         <div class="row">
           <button class="btn primary" id="pSave" type="button">ادامه</button>
           <button class="btn ghost" id="pSkip" type="button">بعداً</button>
         </div>
       </details>
+
+      <section class="panel plan" id="planPanel" aria-labelledby="planTitle" hidden>
+        <h2 id="planTitle">برنامهٔ من</h2>
+        <p id="planFrom"></p>
+        <div id="planFirst"></div>
+        <div id="planSteps"></div>
+        <p class="plan-end">این برنامه از پاسخ‌های خود شما و منبع‌های علمی زیر هر توصیه ساخته شده است، ولی جای مشاوره با پزشک را نمی‌گیرد.</p>
+      </section>
 
       <section class="panel" id="prioPanel" aria-labelledby="prioTitle" hidden>
         <h2 id="prioTitle">اولویت‌های شما</h2>
@@ -373,7 +393,7 @@ if(r.classList.contains('show-splash')){
 
   <section class="section-host" id="sectionHost" hidden aria-label="ابزار ارزیابی">
     <div class="consent-bar" id="consentBar" role="region" aria-label="ذخیرهٔ نتیجه" hidden>
-      <span>نتیجهٔ این ارزیابی در کارنامهٔ شما ذخیره شود؟ فقط خلاصهٔ نتیجه و فقط روی همین دستگاه.</span>
+      <span>نتیجهٔ این ارزیابی در کارنامهٔ شما ذخیره شود؟ فقط خلاصهٔ نتیجه و موضوع توصیه‌ها، و فقط روی همین دستگاه.</span>
       <span class="row" style="margin:0">
         <button class="btn primary" type="button" data-consent="local">ذخیره روی این دستگاه</button>
         <button class="btn ghost" type="button" data-consent="session">فقط همین بار</button>
@@ -391,6 +411,10 @@ if(r.classList.contains('show-splash')){
   </footer>
 
   <script src="assets/art.js"></script>
+  <script src="assets/advice/sleep.js"></script>
+  <script src="assets/advice/activity.js"></script>
+  <script src="assets/advice/bp.js"></script>
+  <script src="assets/plan.js"></script>
   <script>
   'use strict';
   const TOOLS = [{"id": "activity", "title": "فعالیت بدنی", "desc": "ارزیابی سطح فعالیت، حرکت و تناسب بدنی", "kw": "فعالیت بدنی ورزش حرکت پیاده روی", "months": 3}, {"id": "nutrition", "title": "تغذیه سالم", "desc": "بررسی کیفیت غذا، تنوع و عادات تغذیه‌ای", "kw": "تغذیه سالم خوراک میوه سبزی غذا", "months": 3}, {"id": "sleep", "title": "خواب آرام", "desc": "بررسی مدت، کیفیت و عادات خواب شبانه", "kw": "خواب آرام استراحت بی خوابی", "months": 3}, {"id": "lifestyle", "title": "سبک زندگی", "desc": "دیده‌بان عادات روزمره، استرس و رفتارهای سلامتی", "kw": "سبک زندگی سیگار دخانیات الکل عادت", "months": 3}, {"id": "mind", "title": "آرامش ذهن", "desc": "ارزیابی سطح استرس و سلامت روانی روزانه", "kw": "آرامش ذهن روانی استرس اضطراب افسردگی", "months": 3}, {"id": "diabetes", "title": "ریسک دیابت", "desc": "بررسی عوامل خطر و احتمال بروز دیابت", "kw": "ریسک دیابت قند خون", "months": 12}, {"id": "bp", "title": "فشار خون", "desc": "بررسی سلامت قلب و عروق و عوامل خطر", "kw": "فشار خون قلب پرفشاری", "months": 12}, {"id": "oral", "title": "سلامت دهان", "desc": "ارزیابی سلامت دندان‌ها، لثه و مراقبت روزانه", "kw": "سلامت دهان دندان لثه", "months": 12}, {"id": "reproductive", "title": "سلامت باروری", "desc": "بررسی آگاهی، عادات و نیازهای سلامت باروری", "kw": "سلامت باروری زنان پاپ اسمیر عفونت", "months": 12}, {"id": "ageing", "title": "سالمندی سالم", "desc": "ارزیابی حرکت، تعادل، حافظه و استقلال روزانه", "kw": "سالمندی سالم سالمند پیری تعادل حافظه", "months": 12}];
@@ -453,6 +477,23 @@ if(r.classList.contains('show-splash')){
     if (next) { btn.href = '#/tool/' + next.id; btn.textContent = (state.results[next.id] ? 'تکرار ' : 'شروع با ') + next.title; }
   }
 
+  // ---------- my plan: what this person's own results call for (assets/plan.js) ----------
+  function renderPlan() {
+    const plan = hcPlan(state.results), used = TOOLS.filter(t => state.results[t.id] && (state.results[t.id].tips || []).length);
+    const title = t => esc(TOOLS.find(x => x.id === t).title);
+    const refs = list => `<small>منبع: ${[...new Map(list.map(s => [s.u, s])).values()].map(s => `<a href="${s.u}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(s.n)}</a>`).join(' · ')}</small>`;
+    const item = x => `<li class="${x.kind}" style="--s:${HC_ART[x.tool].s}">${hcArt(x.tool)}<span><b>${esc(x.step)}</b>${x.care ? `<small>${esc(x.care)}</small>` : ''}<small>${title(x.tool)}: ${esc(x.about)}</small>${refs(x.src)}</span></li>`;
+    // what belongs to the doctor is gathered in one card per assessment
+    const doctor = plan.first.filter(x => x.kind === 'doctor'), talk = [...new Set(doctor.map(x => x.tool))].map(t => {
+      const list = doctor.filter(x => x.tool === t);
+      return `<li style="--s:${HC_ART[t].s}">${hcArt(t)}<span><small>${title(t)}، برای گفت‌وگو با پزشک</small>${list.map(x => `<b>${esc(x.step)}</b>`).join('')}${refs(list.flatMap(x => x.src))}</span></li>`;
+    }).join('');
+    document.getElementById('planPanel').hidden = !(plan.first.length || plan.steps.length);
+    document.getElementById('planFrom').textContent = 'از پاسخ‌های شما در: ' + used.map(t => t.title).join('، ');
+    document.getElementById('planFirst').innerHTML = plan.first.length ? `<h3>اول این‌ها</h3><ul class="first">${plan.first.filter(x => x.kind === 'safe').map(item).join('')}${talk}</ul>` : '';
+    document.getElementById('planSteps').innerHTML = (plan.steps.length ? `<h3>${plan.steps.length > 1 ? fa(['', '', 'دو', 'سه'][plan.steps.length]) + ' قدم کوچک' : 'یک قدم کوچک'} برای این هفته</h3><ol>${plan.steps.map(item).join('')}</ol>` : '') + (plan.wait ? `<p style="margin-top:10px">${esc(plan.wait)}</p>` : '');
+  }
+
   // ---------- render ----------
   const cardsEl = document.getElementById('cards');
   function render() {
@@ -463,6 +504,8 @@ if(r.classList.contains('show-splash')){
     document.getElementById('heroTitle').textContent = done ? 'کارنامهٔ سلامت شما' : 'از کجا شروع کنیم؟';
 
     document.getElementById('profilePanel').hidden = !!(state.profile || state.skipped);
+
+    renderPlan();
 
     // priorities: talk-to-professional first, then needs-attention, then due repeats
     const items = [];
@@ -569,6 +612,7 @@ if(r.classList.contains('show-splash')){
     }
     if (d.type !== 'result' || !LEVEL[d.level]) return;
     const entry = { level: d.level, headline: String(d.headline || '').slice(0, 220), date: new Date().toISOString() };
+    if (Array.isArray(d.tips)) entry.tips = d.tips.filter(x => /^[a-zA-Z0-9]{1,20}$/.test(x)).slice(0, 30);
     if (state.store) { state.results[d.tool] = entry; persist(); }
     else { pending = { tool: d.tool, entry }; document.getElementById('consentBar').hidden = false; }
   });
