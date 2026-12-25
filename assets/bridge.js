@@ -80,7 +80,7 @@
     try {
       var s = summarize();
       if (!s || !s.headline) return;
-      var tips = (window.HC_TIPS || []).slice(0, 30), key = s.level + '|' + s.headline + '|' + tips;
+      var tips = (window.HC_TIPS || []).slice(0, 60), key = s.level + '|' + s.headline + '|' + tips;
       if (key === last) return;
       last = key;
       send({ type: 'result', level: s.level, headline: s.headline.slice(0, 220), tips: tips });

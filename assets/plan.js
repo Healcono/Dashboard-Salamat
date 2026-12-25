@@ -6,6 +6,7 @@
  */
 (function (root) {
   'use strict';
+  var FOOD = { fruit: 1, pulses: 1, nuts: 1, grain: 1, salt: 1, sugar: 1, fat: 1, meat: 1, fish: 1, meals: 1, weight: 1 };
   function buildPlan(results) {
     var A = root.HC_ADVICE || {}, WEIGHT = { ref: 0, att: 1, info: 2, ok: 3 }, all = [], notes = {};
     Object.keys(results).forEach(function (tool) {
@@ -13,20 +14,25 @@
       if (!a || !Array.isArray(r.tips)) return;
       r.tips.forEach(function (id, n) {
         var t = Object.prototype.hasOwnProperty.call(a.tips, id) && a.tips[id];
-        if (!t) return;
+        if (!t || t.noPlan) return;
         if (t.kind === 'note') { notes[id] = true; return; }
         all.push({ tool: tool, id: id, kind: t.kind, topic: t.topic || tool + ':' + id, step: t.step, about: t.about, n: n, w: WEIGHT[r.level], src: t.src.map(function (s) { return a.src[s]; }) });
       });
     });
     var has = function (tool, id) { return all.some(function (x) { return x.tool === tool && x.id === id; }); };
-    var first = all.filter(function (x) { return x.kind === 'safe'; }).concat(all.filter(function (x) { return x.kind === 'doctor'; }));
-    var habits = all.filter(function (x) { return x.kind === 'habit'; }), EXERCISE = { move: 1, strength: 1 };
+    var first = all.filter(function (x) { return x.kind === 'safe'; }).concat(all.filter(function (x) { return x.kind === 'doctor'; }))
+      .filter(function (x, i, l) { return l.map(function (y) { return y.step; }).indexOf(x.step) === i; }); // the same sentence from two assessments is said once
+    var habits = all.filter(function (x) { return x.kind === 'habit'; }), EXERCISE = { move: 1, strength: 1, balance: 1 };
 
     // very high blood pressure or warning signs: the doctor before any new exercise
     var wait = notes.noExercise && habits.some(function (x) { return EXERCISE[x.topic]; });
     if (notes.noExercise) habits = habits.filter(function (x) { return !EXERCISE[x.topic]; });
-    // insomnia: "stay in bed less, wake at a fixed time" is the treatment, so the hours goal stays in the sleep result only
-    if (has('sleep', 'cbti')) habits = habits.filter(function (x) { return !(x.tool === 'sleep' && /^dur/.test(x.id)); });
+    // insomnia: "stay in bed less, wake at a fixed time" is the treatment, so the hours goal stays in the assessments' own results only
+    if (has('sleep', 'cbti')) habits = habits.filter(function (x) { return x.topic !== 'hours'; });
+    // a medical diet: food changes only with the doctor or dietitian
+    if (notes.ownDiet) habits = habits.filter(function (x) { return !FOOD[x.topic]; });
+    // underweight, unintended weight loss or poor appetite: no weight-loss step before the doctor has seen it
+    if (has('lifestyle', 'thin') || has('ageing', 'wtDoc') || has('ageing', 'appDoc')) habits = habits.filter(function (x) { return x.topic !== 'weight'; });
 
     var tools = habits.map(function (x) { return x.tool; }).filter(function (t, i, l) { return l.indexOf(t) === i; });
     tools.sort(function (x, y) { return WEIGHT[results[x].level] - WEIGHT[results[y].level]; });

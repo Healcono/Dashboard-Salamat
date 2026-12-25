@@ -230,7 +230,7 @@
     var name = function (k, r) { return '<b class="' + (r ? 'r' : '') + '">' + esc(L(DOMS[k].n)) + '<small>' + ic(R.D[k].st === 'ok' ? 'ok' : 'alert') + ' ' + (R.D[k].st === 'ok' ? w('strong') : esc(L(UI.st[R.D[k].st]))) + '</small></b>'; };
     var rtl = root.dir === 'rtl';
     for (var i = 0; i < ks.length; i += 2) out += name(ks[i], true) + leaf(ks[i], rtl) + '<i class="stem' + (i ? '' : ' top') + '"></i>' + (ks[i + 1] ? leaf(ks[i + 1], !rtl) + name(ks[i + 1]) : '<i></i><i></i>');
-    var step = R.order[0], tip = step && REC[step] && L(REC[step].imp)[0];
+    var step = R.order[0], tip = typeof HC_NEXT === 'string' ? HC_NEXT : step && REC[step] && L(REC[step].imp)[0];
     var box = el('<section class="card hc-card"><div class="in"><h2 style="margin:0">' + w('tree') + '</h2><div class="hc-tree">' + out + '</div><p class="hc-first">' + (tip ? '<b>' + w('first') + ':</b> ' + esc(tip) : w('tick')) + '</p></div></section>');
     doms.closest('.card').insertAdjacentElement('beforebegin', box);
   });

@@ -411,9 +411,16 @@ if(r.classList.contains('show-splash')){
   </footer>
 
   <script src="assets/art.js"></script>
-  <script src="assets/advice/sleep.js"></script>
   <script src="assets/advice/activity.js"></script>
+  <script src="assets/advice/nutrition.js"></script>
+  <script src="assets/advice/sleep.js"></script>
+  <script src="assets/advice/lifestyle.js"></script>
+  <script src="assets/advice/mind.js"></script>
   <script src="assets/advice/bp.js"></script>
+  <script src="assets/advice/diabetes.js"></script>
+  <script src="assets/advice/oral.js"></script>
+  <script src="assets/advice/reproductive.js"></script>
+  <script src="assets/advice/ageing.js"></script>
   <script src="assets/plan.js"></script>
   <script>
   'use strict';
@@ -612,7 +619,7 @@ if(r.classList.contains('show-splash')){
     }
     if (d.type !== 'result' || !LEVEL[d.level]) return;
     const entry = { level: d.level, headline: String(d.headline || '').slice(0, 220), date: new Date().toISOString() };
-    if (Array.isArray(d.tips)) entry.tips = d.tips.filter(x => /^[a-zA-Z0-9]{1,20}$/.test(x)).slice(0, 30);
+    if (Array.isArray(d.tips)) entry.tips = d.tips.filter(x => /^[a-zA-Z0-9]{1,20}$/.test(x)).slice(0, 60);
     if (state.store) { state.results[d.tool] = entry; persist(); }
     else { pending = { tool: d.tool, entry }; document.getElementById('consentBar').hidden = false; }
   });

@@ -473,7 +473,7 @@ const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 const $=s=>document.querySelector(s);
 const app=()=>$('#app');
 const CONTACT={email:'hhlrctmu@gmail.com',tel:'02182883550'};
-const recItems=k=>{const a=L(REC[k].imp).slice(),old=Number(S.age)>=65;if(old&&k==='act')a.push(L(UI.act65));if(old&&k==='sleep')a.push(L(UI.sleep65));return a;};
+let recItems=k=>{const a=L(REC[k].imp).slice(),old=Number(S.age)>=65;if(old&&k==='act')a.push(L(UI.act65));if(old&&k==='sleep')a.push(L(UI.sleep65));return a;};
 const ic=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const ld=str=>S.lang==='en'?str:str.replace(/\d/g,d=>new Intl.NumberFormat(LANGS[S.lang].loc,{useGrouping:false}).format(+d));
 function footerHtml(){
@@ -747,6 +747,8 @@ render();
 <script src="../assets/art.js"></script>
 <script src="../assets/tool-art.js" data-tool="lifestyle"></script>
 <script src="../assets/q-art/lifestyle.js"></script>
+<script src="../assets/advice/lifestyle.js"></script>
+<script src="../assets/advice.js" data-tool="lifestyle"></script>
 <script src="../assets/q-look.js" data-tool="lifestyle"></script>
 <script src="../assets/bridge.js" data-tool="lifestyle"></script>
 </body></html>
