@@ -229,6 +229,11 @@
     .card.faded { opacity: .62; }
     .consent-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; background: #fffaf0; border: 1px solid #ecd9ad; font-size: 13px; line-height: 1.8; color: #3b2f12; }
     .consent-bar[hidden] { display: none; }
+    /* while questions are being answered the assessment has the whole window; its own home button leads back */
+    body.asking { overflow: hidden; }
+    body.asking .shell, body.asking .back-bar { display: none; }
+    body.asking .section-host { width: 100%; margin: 0; }
+    body.asking .section-frame { height: 100vh; height: 100dvh; min-height: 0; border-radius: 0; }
     .back-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .settings { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
     .linkbtn { background: none; border: 0; color: var(--green-2); cursor: pointer; font-size: 11.5px; text-decoration: underline; }
@@ -528,6 +533,7 @@ if(r.classList.contains('show-splash')){
     const m = location.hash.match(/^#\/tool\/([a-z]+)$/);
     const id = m && TOOLS.some(t => t.id === m[1]) ? m[1] : null;
     current = id;
+    document.body.classList.toggle('asking', !!(id && frames[id] && frames[id].dataset.asking));
     Object.entries(frames).forEach(([k, f]) => { f.hidden = k !== id; });
     document.getElementById('consentBar').hidden = true;
     if (id) {
@@ -555,6 +561,11 @@ if(r.classList.contains('show-splash')){
     if (!d || d.src !== 'healcono-dash' || !TOOLS.some(t => t.id === d.tool)) return;
     if (!Object.values(frames).some(f => f.contentWindow === e.source)) return;
     if (d.type === 'home') { goHome(); return; }
+    if (d.type === 'asking') {
+      const f = frames[d.tool]; if (d.on) f.dataset.asking = '1'; else delete f.dataset.asking;
+      if (d.tool === current) { document.body.classList.toggle('asking', !!d.on); window.scrollTo(0, 0); }
+      return;
+    }
     if (d.type !== 'result' || !LEVEL[d.level]) return;
     const entry = { level: d.level, headline: String(d.headline || '').slice(0, 220), date: new Date().toISOString() };
     if (state.store) { state.results[d.tool] = entry; persist(); }

@@ -81,6 +81,7 @@
     '.hc-sec{text-align:center}.hc-sec .art{width:84px;height:84px}.hc-sec h2{font-size:1.32rem;margin:2px 0 0!important}.hc-sec h2:focus{outline:none}.hc-gauge{width:min(100%,330px);height:auto;margin:4px auto 0;display:block}.hc-gauge text{fill:var(--ink);font-weight:700}.hc-gauge .m{fill:var(--muted);font-weight:400}.hc-sec .btn{margin-top:14px}',
     '.hc-tree{display:grid;grid-template-columns:1fr 62px 8px 62px 1fr;align-items:center;margin:14px 0 4px}.hc-tree b{font-size:.92rem;line-height:1.5}.hc-tree small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}.hc-tree .r{text-align:end}.hc-tree>svg{width:62px;height:58px;display:block}.hc-tree .stem{align-self:stretch;background:#8A9A6B;min-height:74px}.hc-tree .stem.top{border-radius:9px 9px 0 0}',
     '.hc-tree .flip{transform:scaleX(-1)}.hc-tree .good{color:var(--good)}.hc-tree .warn{color:var(--gold)}.hc-tree .bad{color:var(--bad)}.hc-first{margin:10px 0 0;padding:12px 16px;border-radius:16px;background:var(--accent-soft)}',
+    '@media(min-width:600px){.hc-pic{height:190px}.hc-vine{height:52px}}',
     '@media(prefers-reduced-motion:reduce){.hc-vine .new{animation:none}}'
   ].join('');
   document.head.appendChild(css);
@@ -133,8 +134,18 @@
   var list = function () { return asked().filter(function (q) { return typeof hid !== 'function' || !hid(q); }); };
   var current = function () { return asked()[S.qi]; };
 
+  /* Tells the dashboard around this page when questions are being answered, so that it can step aside. */
+  var asking = null;
+  function view(name) {
+    root.dataset.hc = name;
+    var on = name === 'q';
+    if (on === asking || window.parent === window) return;
+    asking = on;
+    window.parent.postMessage({ src: 'healcono-dash', type: 'asking', tool: TOOL, on: on }, location.origin && location.origin !== 'null' ? location.origin : '*');
+  }
+
   after('qView', function (app) {
-    root.dataset.hc = 'q'; more.title = w('more'); more.setAttribute('aria-label', w('more'));
+    view('q'); more.title = w('more'); more.setAttribute('aria-label', w('more'));
     var q = current(), all = list();
     if (pending) return sectionView(app);
     var card = app.querySelector('.card'), bar = app.querySelector('.walk') || app.querySelector('.progress');
@@ -168,6 +179,7 @@
   function fit(app) {
     var pic = app.querySelector('.hc-pic'), next = document.getElementById('nextBtn'), last = app.querySelector('.opts .opt:last-child, .field');
     if (!pic || !next || !last) return;
+    pic.style.height = '';
     var bar = next.parentNode.offsetHeight, top = last.getBoundingClientRect().bottom + window.pageYOffset, over = top + bar + 6 - window.innerHeight, h = pic.getBoundingClientRect().height;
     if (over > 0) pic.style.height = Math.max(76, h - over) + 'px';
   }
@@ -190,6 +202,8 @@
     document.getElementById('hcGo').onclick = function () { pending = null; go('q'); };
   }
 
+  window.addEventListener('resize', function () { if (root.dataset.hc === 'q') fit(document.getElementById('app')); });
+
   var go0 = window.go;
   window.go = function (step) {
     var defs = SECTION[TOOL], from = defs && asked()[lastQi];
@@ -199,10 +213,10 @@
     return go0.apply(this, arguments);
   };
 
-  after('introView', function () { root.dataset.hc = 'intro'; lastDone = 0; });
+  after('introView', function () { view('intro'); lastDone = 0; });
 
   after('resultView', function (app) {
-    root.dataset.hc = 'result';
+    view('result');
     var foot = app.querySelector('#pdfBtn').closest('.card') || app.querySelector('details');
     foot.insertAdjacentElement('beforebegin', el('<div class="hc-end" role="note">' + ic('info') + '<p>' + esc(closing()) + '</p></div>'));
     var R = window.__R, doms = app.querySelector('.doms');
